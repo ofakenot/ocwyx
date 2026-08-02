@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocwyx Digital</title>
+    <title>Ocwyx</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
 
@@ -123,6 +123,86 @@
             background: rgba(255, 255, 255, 0.08);
             color: #ff6900;
             transform: translateX(2px);
+        }
+
+        /* Modal Customizado de Em Construção */
+        .construction-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .construction-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .construction-modal__content {
+            background: rgba(18, 18, 18, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            max-width: 380px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+            transform: scale(0.92) translateY(12px);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .construction-modal.active .construction-modal__content {
+            transform: scale(1) translateY(0);
+        }
+        .construction-modal__icon {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+            animation: pulseIcon 2s infinite ease-in-out;
+        }
+        @keyframes pulseIcon {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.1); opacity: 1; }
+        }
+        .construction-modal__content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        .construction-modal__content p {
+            font-size: 0.875rem;
+            color: #9ca3af;
+            line-height: 1.5;
+            margin-bottom: 1.75rem;
+        }
+        .construction-modal__btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 0.65rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+        .construction-modal__btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #ff6900;
         }
 
         /* Seção 1: Parallax Hero */
@@ -325,11 +405,11 @@
             <details class="nav-dropdown">
                 <summary class="nav-button">Ativos Digitais</summary>
                 <div class="nav-dropdown__menu">
-                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">usernames raros</a>
-                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">unban instagram</a>
+                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">Usernames Raros</a>
+                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">Unban Instagram</a>
                 </div>
             </details>
-            <a href="#" onclick="alert('Newsletter em construção!'); return false;" class="nav-button">Newsletter</a>
+            <a href="#" id="newsletterBtn" class="nav-button">Newsletter</a>
         </div>
     </nav>
 
@@ -373,8 +453,45 @@
     <span>all rights reserved</span> <span class="footer__tag">@ocwyx</span>
 </footer>
 
+<!-- Modal Customizado de Em Construção -->
+<div id="constructionModal" class="construction-modal">
+    <div class="construction-modal__content">
+        <div class="construction-modal__icon"></div>
+        <h3>Newsletter em Construção</h3>
+        <p>Estamos preparando um conteúdo exclusivo para você. Volte em breve.</p>
+        <button id="closeModalBtn" class="construction-modal__btn">Entendido</button>
+    </div>
+</div>
+
 <script>
     document.addEventListener("DOMContentLoaded", () => {
+        // Lógica do Modal Customizado da Newsletter
+        const newsletterBtn = document.getElementById('newsletterBtn');
+        const constructionModal = document.getElementById('constructionModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        if (newsletterBtn && constructionModal) {
+            newsletterBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                constructionModal.classList.add('active');
+            });
+        }
+
+        if (closeModalBtn && constructionModal) {
+            closeModalBtn.addEventListener('click', () => {
+                constructionModal.classList.remove('active');
+            });
+        }
+
+        // Fecha ao clicar fora do modal
+        if (constructionModal) {
+            constructionModal.addEventListener('click', (e) => {
+                if (e.target === constructionModal) {
+                    constructionModal.classList.remove('active');
+                }
+            });
+        }
+
         // Fecha o dropdown ao clicar fora
         document.addEventListener('click', (e) => {
             const dropdown = document.querySelector('.nav-dropdown');
