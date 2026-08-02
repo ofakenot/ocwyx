@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ocwyx - Site Completo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Glass no Topo da Primeira Seção */
+        .navbar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.75rem 3rem;
+            z-index: 50;
+            background: transparent;
+        }
+        .navbar__brand {
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            text-decoration: none;
+            text-transform: lowercase;
+        }
+        .navbar__links {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+        .nav-button {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            text-decoration: none;
+            color: #ffffff;
+            padding: 0.55rem 1.15rem;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-button:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.25);
+            color: #ff6900;
+            transform: translateY(-2px);
+        }
+
+        /* Seção 1: Parallax Hero */
+        .parallax {
+            position: relative;
+            width: 100%;
+            background-color: #000000;
+        }
+        .parallax__header {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #000000;
+        }
+        .parallax__visuals {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: #000000;
+        }
+        .parallax__layers {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            background-color: #000000;
+        }
+        .parallax__layer-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            will-change: transform;
+        }
+        .parallax__layer-title {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            will-change: transform;
+        }
+        .parallax__title-wrapper {
+            transform: translateY(-8vh);
+        }
+        .parallax__title {
+            font-size: 7.5vw;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+            color: #ffffff;
+            line-height: 1;
+            user-select: none;
+        }
+        .parallax__fade {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 20vh;
+            background: linear-gradient(to top, #000000, transparent);
+            z-index: 20;
+            pointer-events: none;
+        }
+        .parallax__content {
+            position: relative;
+            padding: 10vh 5vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000000;
+        }
+        .osmo-icon-svg {
+            width: 80px;
+            height: 80px;
+            color: #ffffff;
+        }
+
+        /* Seção 2: Word Reveal Story (Centralizado com Título Separado) */
+        .container-wrapper {
+            max-width: 65rem;
+            margin: 0 auto;
+            padding: 4rem 2rem 3rem 2rem;
+            min-height: auto;
+            background-color: #000000;
+        }
+        .story-space {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2.5rem;
+            background-color: #000000;
+            text-align: center;
+        }
+        .story-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.03em;
+            text-align: center;
+        }
+        .story-paragraphs-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            width: 100%;
+            align-items: center;
+        }
+        .story-paragraph {
+            font-size: clamp(2rem, 4.5vw, 3.75rem);
+            font-weight: 600;
+            line-height: 1.35;
+            text-align: center;
+        }
+        .word {
+            transition: color 0.15s ease-out, opacity 0.15s ease-out;
+            opacity: 0.35;
+            color: #4b5563;
+        }
+        .word.revealed {
+            opacity: 1;
+            color: #ffffff;
+        }
+
+        /* Seção 3: Bloim Animation Background (Unicorn Studio) */
+        .bloim-animation-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-color: #000000;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Rodapé com Efeito Pixação (Graffiti style) */
+        .footer {
+            width: 100%;
+            padding: 2.5rem 2rem;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+            color: #888888;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            gap: 0.5rem;
+        }
+        .footer__tag {
+            font-family: 'Permanent Marker', cursive, sans-serif;
+            font-size: 1.4rem;
+            color: #ff6900;
+            text-transform: lowercase;
+            letter-spacing: 0.08em;
+            transform: rotate(-3deg) translateY(2px);
+            display: inline-block;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Media Query específica para dispositivos móveis */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1.25rem 1rem;
+            }
+            .navbar__links {
+                gap: 0.4rem;
+            }
+            .nav-button {
+                padding: 0.45rem 0.85rem;
+                font-size: 0.75rem;
+            }
+            .container-wrapper {
+                padding: 2.5rem 1.25rem 2rem 1.25rem;
+                min-height: auto;
+            }
+            .story-space {
+                gap: 1.5rem;
+            }
+            .story-paragraphs-container {
+                gap: 1.5rem;
+            }
+            .story-paragraph {
+                font-size: 1.45rem;
+                line-height: 1.5;
+            }
+            .parallax__title {
+                font-size: 12vw;
+            }
+            .bloim-animation-container {
+                height: 45vh;
+            }
+            .footer {
+                padding: 2rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+
+    <!-- GSAP, Lenis & Unicorn Studio CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.5.2/dist/unicornStudio.umd.js" async></script>
+</head>
+<body>
+
+    <!-- Seção 1: Parallax Hero com Navbar Glass Transparente no Topo -->
+    <div class="parallax" id="parallaxRef">
+        <nav class="navbar">
+            <a href="#" class="navbar__brand">ocwyx</a>
+            <div class="navbar__links">
+                <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer" class="nav-button">Ativos Digitais</a>
+                <a href="https://ocwyx.substack.com" target="_blank" rel="noopener noreferrer" class="nav-button">Newsletter</a>
+            </div>
+        </nav>
+        <section class="parallax__header">
+            <div class="parallax__visuals">
+                <div data-parallax-layers class="parallax__layers">
+                    <!-- Camada 1: Céu -->
+                    <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795be09b462b2e8ebf71_osmo-parallax-layer-3.webp" loading="eager" data-parallax-layer="1" alt="Céu" class="parallax__layer-img" />
+                    
+                    <!-- Camada 2: Montanha -->
+                    <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795b4d5ac529e7d3a562_osmo-parallax-layer-2.webp" loading="eager" data-parallax-layer="2" alt="Montanha" class="parallax__layer-img" />
+
+                    
+                    <!-- Camada 4: Rapaz em primeiro plano -->
+                    <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795bb5aceca85011ad83_osmo-parallax-layer-1.webp" loading="eager" data-parallax-layer="4" alt="Rapaz" class="parallax__layer-img" />
+                </div>
+                <div class="parallax__fade"></div>
+            </div>
+        </section>
+        <section class="parallax__content">
+            <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 160 160" fill="none" class="osmo-icon-svg">
+                <path d="M94.8284 53.8578C92.3086 56.3776 88 54.593 88 51.0294V0H72V59.9999C72 66.6273 66.6274 71.9999 60 71.9999H0V87.9999H51.0294C54.5931 87.9999 56.3777 92.3085 53.8579 94.8283L18.3431 130.343L29.6569 141.657L65.1717 106.142C67.684 103.63 71.9745 105.396 72 108.939V160L88.0001 160L88 99.9999C88 93.3725 93.3726 87.9999 100 87.9999H160V71.9999H108.939C105.407 71.9745 103.64 67.7091 106.12 65.1938L106.142 65.1716L141.657 29.6568L130.343 18.3432L94.8284 53.8578Z" fill="currentColor"></path>
+            </svg>
+        </section>
+    </div>
+
+    <!-- Seção 2: Word Reveal Storytelling com Título Separado e Centralizado -->
+    <div class="container-wrapper" id="scrollContainer">
+        <div class="story-space">
+            <h2 class="story-title">@ocwyx</h2>
+            <div id="storyParagraphs" class="story-paragraphs-container"></div>
+        </div>
+    </div>
+
+    <!-- Seção 3: Bloim Animation Background (Unicorn Studio - projectId: 9tVO0xGS8DIar1DF4Sqc) -->
+    <div class="bloim-animation-container">
+        <div data-us-project="9tVO0xGS8DIar1DF4Sqc" style="width: 100%; height: 100%;"></div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <span>all rights reserved</span> <span class="footer__tag">@ocwyx</span>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Inicializa o Unicorn Studio
+            if (window.UnicornStudio) {
+                window.UnicornStudio.init();
+            } else {
+                window.addEventListener('load', () => {
+                    if (window.UnicornStudio) {
+                        window.UnicornStudio.init();
+                    }
+                });
+            }
+
+            // 1. Inicialização do Lenis (Scroll Suave)
+            const lenis = new Lenis({
+                lerp: 0.1,
+                smoothWheel: true
+            });
+
+            // 2. Inicialização do Parallax (GSAP + ScrollTrigger)
+            gsap.registerPlugin(ScrollTrigger);
+
+            const parallaxRef = document.getElementById('parallaxRef');
+            const triggerElement = parallaxRef?.querySelector('[data-parallax-layers]');
+
+            if (triggerElement) {
+                const tl = gsap.timeline({
+                    scrollTrigger: {
+                        trigger: triggerElement,
+                        start: "0% 0%",
+                        end: "100% 0%",
+                        scrub: 0
+                    }
+                });
+
+                const layers = [
+                    { layer: "1", yPercent: 70 },
+                    { layer: "2", yPercent: 55 },
+                    { layer: "3", yPercent: 40 },
+                    { layer: "4", yPercent: 10 }
+                ];
+
+                layers.forEach((layerObj, idx) => {
+                    tl.to(
+                        triggerElement.querySelectorAll(`[data-parallax-layer="${layerObj.layer}"]`),
+                        {
+                            yPercent: layerObj.yPercent,
+                            ease: "none"
+                        },
+                        idx === 0 ? undefined : "<"
+                    );
+                });
+            }
+
+            // Sincroniza Lenis com o GSAP Ticker
+            lenis.on('scroll', ScrollTrigger.update);
+            gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+            gsap.ticker.lagSmoothing(0);
+
+            // 3. Inicialização da Animação de Revelação de Texto por Scroll
+            const storySegments = [
+                "A internet deveria servir para nos evoluir, não para alienar",
+                "A maioria usa isso aqui só como distração; eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática",
+                "Se você também quer usar a rede a seu favor em vez de só gastar tempo, está no lugar certo"
+            ];
+
+            const storyParagraphsContainer = document.getElementById('storyParagraphs');
+            const allWords = [];
+
+            storySegments.forEach(segment => {
+                const p = document.createElement('p');
+                p.className = 'story-paragraph';
+                const segmentWords = segment.split(' ');
+                
+                segmentWords.forEach(word => {
+                    const span = document.createElement('span');
+                    span.className = 'word';
+                    span.textContent = word + ' ';
+                    p.appendChild(span);
+                    allWords.push(span);
+                });
+                
+                storyParagraphsContainer.appendChild(p);
+            });
+
+            const totalWords = allWords.length;
+            const containerRef = document.getElementById('scrollContainer');
+            let lastRevealedCount = -1;
+
+            const handleScroll = (scrollYPos) => {
+                if (!containerRef) return;
+
+                const rect = containerRef.getBoundingClientRect();
+                const windowHeight = window.innerHeight;
+                
+                const containerTop = rect.top + scrollYPos;
+                const animationStart = containerTop - windowHeight * 0.5;
+                const animationEnd = containerTop + rect.height - windowHeight;
+                const scrollDistance = animationEnd - animationStart;
+                
+                let progress = (scrollYPos - animationStart) / scrollDistance;
+                progress = Math.max(0, Math.min(1, progress));
+                
+                const wordsToReveal = progress === 1 ? totalWords : Math.floor(progress * totalWords);
+
+                if (wordsToReveal !== lastRevealedCount) {
+                    lastRevealedCount = wordsToReveal;
+                    allWords.forEach((span, index) => {
+                        if (index < wordsToReveal) {
+                            span.classList.add('revealed');
+                        } else {
+                            span.classList.remove('revealed');
+                        }
+                    });
+                }
+            };
+
+            // Escuta o scroll do Lenis de forma direta e otimizada
+            lenis.on('scroll', (e) => {
+                handleScroll(e.scroll);
+            });
+
+            // Executa na carga inicial
+            handleScroll(lenis.scroll);
+        });
+    </script>
+</body>
+</html>
