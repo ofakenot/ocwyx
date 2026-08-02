@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ocwyx - Site Completo</title>
+    <title>Ocwyx Digital</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
 
@@ -61,12 +61,68 @@
             font-weight: 500;
             box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
         }
         .nav-button:hover {
             background: rgba(255, 255, 255, 0.09);
             border-color: rgba(255, 255, 255, 0.25);
             color: #ff6900;
             transform: translateY(-2px);
+        }
+
+        /* Estilos do Dropdown Customizado */
+        .nav-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .nav-dropdown summary {
+            list-style: none;
+        }
+        .nav-dropdown summary::-webkit-details-marker {
+            display: none;
+        }
+        .nav-dropdown__menu {
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            right: 0;
+            min-width: 175px;
+            background: rgba(12, 12, 12, 0.92);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 0.5rem;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            z-index: 100;
+            animation: fadeInDropdown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeInDropdown {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-dropdown__menu a {
+            display: block;
+            padding: 0.55rem 0.85rem;
+            color: #d1d5db;
+            text-decoration: none;
+            font-size: 0.82rem;
+            font-weight: 500;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        .nav-dropdown__menu a:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ff6900;
+            transform: translateX(2px);
         }
 
         /* Seção 1: Parallax Hero */
@@ -108,30 +164,6 @@
             object-fit: cover;
             will-change: transform;
         }
-        .parallax__layer-title {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 5;
-            will-change: transform;
-        }
-        .parallax__title-wrapper {
-            transform: translateY(-8vh);
-        }
-        .parallax__title {
-            font-size: 7.5vw;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -0.04em;
-            color: #ffffff;
-            line-height: 1;
-            user-select: none;
-        }
         .parallax__fade {
             position: absolute;
             bottom: 0;
@@ -156,7 +188,7 @@
             color: #ffffff;
         }
 
-        /* Seção 2: Word Reveal Story (Centralizado com Título Separado) */
+        /* Seção 2: Word Reveal Story */
         .container-wrapper {
             max-width: 65rem;
             margin: 0 auto;
@@ -203,7 +235,7 @@
             color: #ffffff;
         }
 
-        /* Seção 3: Bloim Animation Background (Unicorn Studio) */
+        /* Seção 3: Bloim Animation Background */
         .bloim-animation-container {
             position: relative;
             width: 100%;
@@ -216,7 +248,7 @@
             justify-content: center;
         }
 
-        /* Rodapé com Efeito Pixação (Graffiti style) */
+        /* Rodapé com Efeito Graffiti */
         .footer {
             width: 100%;
             padding: 2.5rem 2rem;
@@ -242,7 +274,7 @@
             text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.1);
         }
 
-        /* Media Query específica para dispositivos móveis */
+        /* Responsividade Mobile */
         @media (max-width: 768px) {
             .navbar {
                 padding: 1.25rem 1rem;
@@ -256,7 +288,6 @@
             }
             .container-wrapper {
                 padding: 2.5rem 1.25rem 2rem 1.25rem;
-                min-height: auto;
             }
             .story-space {
                 gap: 1.5rem;
@@ -267,9 +298,6 @@
             .story-paragraph {
                 font-size: 1.45rem;
                 line-height: 1.5;
-            }
-            .parallax__title {
-                font-size: 12vw;
             }
             .bloim-animation-container {
                 height: 45vh;
@@ -289,181 +317,193 @@
 </head>
 <body>
 
-    <!-- Seção 1: Parallax Hero com Navbar Glass Transparente no Topo -->
-    <div class="parallax" id="parallaxRef">
-        <nav class="navbar">
-            <a href="#" class="navbar__brand">ocwyx</a>
-            <div class="navbar__links">
-                <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer" class="nav-button">Ativos Digitais</a>
-                <a href="https://ocwyx.substack.com" target="_blank" rel="noopener noreferrer" class="nav-button">Newsletter</a>
-            </div>
-        </nav>
-        <section class="parallax__header">
-            <div class="parallax__visuals">
-                <div data-parallax-layers class="parallax__layers">
-                    <!-- Camada 1: Céu -->
-                    <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795be09b462b2e8ebf71_osmo-parallax-layer-3.webp" loading="eager" data-parallax-layer="1" alt="Céu" class="parallax__layer-img" />
-                    
-                    <!-- Camada 2: Montanha -->
-                    <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795b4d5ac529e7d3a562_osmo-parallax-layer-2.webp" loading="eager" data-parallax-layer="2" alt="Montanha" class="parallax__layer-img" />
-
-                    
-                    <!-- Camada 4: Rapaz em primeiro plano -->
-                    <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795bb5aceca85011ad83_osmo-parallax-layer-1.webp" loading="eager" data-parallax-layer="4" alt="Rapaz" class="parallax__layer-img" />
+<!-- Seção 1: Parallax Hero com Navbar Glass Transparente no Topo -->
+<div class="parallax" id="parallaxRef">
+    <nav class="navbar">
+        <a href="#" class="navbar__brand">ocwyx</a>
+        <div class="navbar__links">
+            <details class="nav-dropdown">
+                <summary class="nav-button">Ativos Digitais</summary>
+                <div class="nav-dropdown__menu">
+                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">usernames raros</a>
+                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">unban instagram</a>
                 </div>
-                <div class="parallax__fade"></div>
-            </div>
-        </section>
-        <section class="parallax__content">
-            <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 160 160" fill="none" class="osmo-icon-svg">
-                <path d="M94.8284 53.8578C92.3086 56.3776 88 54.593 88 51.0294V0H72V59.9999C72 66.6273 66.6274 71.9999 60 71.9999H0V87.9999H51.0294C54.5931 87.9999 56.3777 92.3085 53.8579 94.8283L18.3431 130.343L29.6569 141.657L65.1717 106.142C67.684 103.63 71.9745 105.396 72 108.939V160L88.0001 160L88 99.9999C88 93.3725 93.3726 87.9999 100 87.9999H160V71.9999H108.939C105.407 71.9745 103.64 67.7091 106.12 65.1938L106.142 65.1716L141.657 29.6568L130.343 18.3432L94.8284 53.8578Z" fill="currentColor"></path>
-            </svg>
-        </section>
-    </div>
-
-    <!-- Seção 2: Word Reveal Storytelling com Título Separado e Centralizado -->
-    <div class="container-wrapper" id="scrollContainer">
-        <div class="story-space">
-            <h2 class="story-title">@ocwyx</h2>
-            <div id="storyParagraphs" class="story-paragraphs-container"></div>
+            </details>
+            <a href="#" onclick="alert('Newsletter em construção!'); return false;" class="nav-button">Newsletter</a>
         </div>
+    </nav>
+
+    <section class="parallax__header">
+        <div class="parallax__visuals">
+            <div data-parallax-layers class="parallax__layers">
+                <!-- Camada 1: Céu -->
+                <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795be09b462b2e8ebf71_osmo-parallax-layer-3.webp" loading="eager" data-parallax-layer="1" alt="Céu" class="parallax__layer-img" />
+                
+                <!-- Camada 2: Montanha -->
+                <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795b4d5ac529e7d3a562_osmo-parallax-layer-2.webp" loading="eager" data-parallax-layer="2" alt="Montanha" class="parallax__layer-img" />
+                
+                <!-- Camada 4: Rapaz em primeiro plano -->
+                <img src="https://cdn.prod.website-files.com/671752cd4027f01b1b8f1c7f/6717795bb5aceca85011ad83_osmo-parallax-layer-1.webp" loading="eager" data-parallax-layer="4" alt="Rapaz" class="parallax__layer-img" />
+            </div>
+            <div class="parallax__fade"></div>
+        </div>
+    </section>
+    <section class="parallax__content">
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 160 160" fill="none" class="osmo-icon-svg">
+            <path d="M94.8284 53.8578C92.3086 56.3776 88 54.593 88 51.0294V0H72V59.9999C72 66.6273 66.6274 71.9999 60 71.9999H0V87.9999H51.0294C54.5931 87.9999 56.3777 92.3085 53.8579 94.8283L18.3431 130.343L29.6569 141.657L65.1717 106.142C67.684 103.63 71.9745 105.396 72 108.939V160L88.0001 160L88 99.9999C88 93.3725 93.3726 87.9999 100 87.9999H160V71.9999H108.939C105.407 71.9745 103.64 67.7091 106.12 65.1938L106.142 65.1716L141.657 29.6568L130.343 18.3432L94.8284 53.8578Z" fill="currentColor"></path>
+        </svg>
+    </section>
+</div>
+
+<!-- Seção 2: Word Reveal Storytelling -->
+<div class="container-wrapper" id="scrollContainer">
+    <div class="story-space">
+        <h2 class="story-title">@ocwyx</h2>
+        <div id="storyParagraphs" class="story-paragraphs-container"></div>
     </div>
+</div>
 
-    <!-- Seção 3: Bloim Animation Background (Unicorn Studio - projectId: 9tVO0xGS8DIar1DF4Sqc) -->
-    <div class="bloim-animation-container">
-        <div data-us-project="9tVO0xGS8DIar1DF4Sqc" style="width: 100%; height: 100%;"></div>
-    </div>
+<!-- Seção 3: Bloim Animation Background -->
+<div class="bloim-animation-container">
+    <div data-us-project="9tVO0xGS8DIar1DF4Sqc" style="width: 100%; height: 100%;"></div>
+</div>
 
-    <!-- Rodapé -->
-    <footer class="footer">
-        <span>all rights reserved</span> <span class="footer__tag">@ocwyx</span>
-    </footer>
+<!-- Rodapé -->
+<footer class="footer">
+    <span>all rights reserved</span> <span class="footer__tag">@ocwyx</span>
+</footer>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            // Inicializa o Unicorn Studio
-            if (window.UnicornStudio) {
-                window.UnicornStudio.init();
-            } else {
-                window.addEventListener('load', () => {
-                    if (window.UnicornStudio) {
-                        window.UnicornStudio.init();
-                    }
-                });
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Fecha o dropdown ao clicar fora
+        document.addEventListener('click', (e) => {
+            const dropdown = document.querySelector('.nav-dropdown');
+            if (dropdown && !dropdown.contains(e.target)) {
+                dropdown.removeAttribute('open');
             }
+        });
 
-            // 1. Inicialização do Lenis (Scroll Suave)
-            const lenis = new Lenis({
-                lerp: 0.1,
-                smoothWheel: true
+        // Inicializa o Unicorn Studio
+        if (window.UnicornStudio) {
+            window.UnicornStudio.init();
+        } else {
+            window.addEventListener('load', () => {
+                if (window.UnicornStudio) {
+                    window.UnicornStudio.init();
+                }
+            });
+        }
+
+        // 1. Inicialização do Lenis (Scroll Suave)
+        const lenis = new Lenis({
+            lerp: 0.1,
+            smoothWheel: true
+        });
+
+        // 2. Inicialização do Parallax (GSAP + ScrollTrigger)
+        gsap.registerPlugin(ScrollTrigger);
+
+        const parallaxRef = document.getElementById('parallaxRef');
+        const triggerElement = parallaxRef?.querySelector('[data-parallax-layers]');
+
+        if (triggerElement) {
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: triggerElement,
+                    start: "0% 0%",
+                    end: "100% 0%",
+                    scrub: 0
+                }
             });
 
-            // 2. Inicialização do Parallax (GSAP + ScrollTrigger)
-            gsap.registerPlugin(ScrollTrigger);
-
-            const parallaxRef = document.getElementById('parallaxRef');
-            const triggerElement = parallaxRef?.querySelector('[data-parallax-layers]');
-
-            if (triggerElement) {
-                const tl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: triggerElement,
-                        start: "0% 0%",
-                        end: "100% 0%",
-                        scrub: 0
-                    }
-                });
-
-                const layers = [
-                    { layer: "1", yPercent: 70 },
-                    { layer: "2", yPercent: 55 },
-                    { layer: "3", yPercent: 40 },
-                    { layer: "4", yPercent: 10 }
-                ];
-
-                layers.forEach((layerObj, idx) => {
-                    tl.to(
-                        triggerElement.querySelectorAll(`[data-parallax-layer="${layerObj.layer}"]`),
-                        {
-                            yPercent: layerObj.yPercent,
-                            ease: "none"
-                        },
-                        idx === 0 ? undefined : "<"
-                    );
-                });
-            }
-
-            // Sincroniza Lenis com o GSAP Ticker
-            lenis.on('scroll', ScrollTrigger.update);
-            gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-            gsap.ticker.lagSmoothing(0);
-
-            // 3. Inicialização da Animação de Revelação de Texto por Scroll
-            const storySegments = [
-                "A internet deveria servir para nos evoluir, não para alienar",
-                "A maioria usa isso aqui só como distração; eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática",
-                "Se você também quer usar a rede a seu favor em vez de só gastar tempo, está no lugar certo"
+            const layers = [
+                { layer: "1", yPercent: 70 },
+                { layer: "2", yPercent: 55 },
+                { layer: "3", yPercent: 40 },
+                { layer: "4", yPercent: 10 }
             ];
 
-            const storyParagraphsContainer = document.getElementById('storyParagraphs');
-            const allWords = [];
-
-            storySegments.forEach(segment => {
-                const p = document.createElement('p');
-                p.className = 'story-paragraph';
-                const segmentWords = segment.split(' ');
-                
-                segmentWords.forEach(word => {
-                    const span = document.createElement('span');
-                    span.className = 'word';
-                    span.textContent = word + ' ';
-                    p.appendChild(span);
-                    allWords.push(span);
-                });
-                
-                storyParagraphsContainer.appendChild(p);
+            layers.forEach((layerObj, idx) => {
+                tl.to(
+                    triggerElement.querySelectorAll(`[data-parallax-layer="${layerObj.layer}"]`),
+                    {
+                        yPercent: layerObj.yPercent,
+                        ease: "none"
+                    },
+                    idx === 0 ? undefined : "<"
+                );
             });
+        }
 
-            const totalWords = allWords.length;
-            const containerRef = document.getElementById('scrollContainer');
-            let lastRevealedCount = -1;
+        // Sincroniza Lenis com o GSAP Ticker
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+        gsap.ticker.lagSmoothing(0);
 
-            const handleScroll = (scrollYPos) => {
-                if (!containerRef) return;
+        // 3. Inicialização da Animação de Revelação de Texto por Scroll
+        const storySegments = [
+            "A internet deveria servir para nos evoluir, não para alienar",
+            "A maioria usa isso aqui só como distração; eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática",
+            "Se você também quer usar a rede a seu favor em vez de só gastar tempo, está no lugar certo"
+        ];
 
-                const rect = containerRef.getBoundingClientRect();
-                const windowHeight = window.innerHeight;
-                
-                const containerTop = rect.top + scrollYPos;
-                const animationStart = containerTop - windowHeight * 0.5;
-                const animationEnd = containerTop + rect.height - windowHeight;
-                const scrollDistance = animationEnd - animationStart;
-                
-                let progress = (scrollYPos - animationStart) / scrollDistance;
-                progress = Math.max(0, Math.min(1, progress));
-                
-                const wordsToReveal = progress === 1 ? totalWords : Math.floor(progress * totalWords);
+        const storyParagraphsContainer = document.getElementById('storyParagraphs');
+        const allWords = [];
 
-                if (wordsToReveal !== lastRevealedCount) {
-                    lastRevealedCount = wordsToReveal;
-                    allWords.forEach((span, index) => {
-                        if (index < wordsToReveal) {
-                            span.classList.add('revealed');
-                        } else {
-                            span.classList.remove('revealed');
-                        }
-                    });
-                }
-            };
-
-            // Escuta o scroll do Lenis de forma direta e otimizada
-            lenis.on('scroll', (e) => {
-                handleScroll(e.scroll);
+        storySegments.forEach(segment => {
+            const p = document.createElement('p');
+            p.className = 'story-paragraph';
+            const segmentWords = segment.split(' ');
+            
+            segmentWords.forEach(word => {
+                const span = document.createElement('span');
+                span.className = 'word';
+                span.textContent = word + ' ';
+                p.appendChild(span);
+                allWords.push(span);
             });
-
-            // Executa na carga inicial
-            handleScroll(lenis.scroll);
+            
+            storyParagraphsContainer.appendChild(p);
         });
-    </script>
+
+        const totalWords = allWords.length;
+        const containerRef = document.getElementById('scrollContainer');
+        let lastRevealedCount = -1;
+
+        const handleScroll = (scrollYPos) => {
+            if (!containerRef) return;
+
+            const rect = containerRef.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            const containerTop = rect.top + scrollYPos;
+            const animationStart = containerTop - windowHeight * 0.5;
+            const animationEnd = containerTop + rect.height - windowHeight;
+            const scrollDistance = animationEnd - animationStart;
+            
+            let progress = (scrollYPos - animationStart) / scrollDistance;
+            progress = Math.max(0, Math.min(1, progress));
+            
+            const wordsToReveal = progress === 1 ? totalWords : Math.floor(progress * totalWords);
+
+            if (wordsToReveal !== lastRevealedCount) {
+                lastRevealedCount = wordsToReveal;
+                allWords.forEach((span, index) => {
+                    if (index < wordsToReveal) {
+                        span.classList.add('revealed');
+                    } else {
+                        span.classList.remove('revealed');
+                    }
+                });
+            }
+        };
+
+        lenis.on('scroll', (e) => {
+            handleScroll(e.scroll);
+        });
+
+        handleScroll(lenis.scroll);
+    });
+</script>
 </body>
 </html>
