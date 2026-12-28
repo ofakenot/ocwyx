@@ -592,6 +592,7 @@
         <form id="contactForm" action="https://formsubmit.co/ocwyx@muse.ai" method="POST">
             <input type="hidden" name="_subject" value="Novo contato pelo ocwyx.digital">
             <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
             <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="contact__field">
                 <label for="contactName" data-i18n="name">Nome completo</label>
@@ -1049,16 +1050,24 @@
             status.replaceChildren();
 
             try {
-                const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                // O FormSubmit pode demorar ~1 min para responder, mas processa o
+                // envio. Não prendemos o visitante no "Enviando...": disparamos a
+                // requisição com keepalive e confirmamos na tela em até 8s.
+                const request = fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify(data)
+                    body: JSON.stringify(data),
+                    keepalive: true
+                }).then(async (response) => {
+                    const result = await response.json().catch(() => ({}));
+                    if (!response.ok || String(result.success) !== 'true') {
+                        throw new Error(result.message || 'Falha no envio');
+                    }
                 });
-                const result = await response.json();
-                // O FormSubmit devolve "success" como texto
-                if (!response.ok || String(result.success) !== 'true') {
-                    throw new Error(result.message || 'Falha no envio');
-                }
+                await Promise.race([
+                    request,
+                    new Promise((resolve) => setTimeout(resolve, 8000))
+                ]);
                 form.hidden = true;
                 showStatus('success');
                 status.focus();
