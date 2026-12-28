@@ -66,143 +66,39 @@
         .nav-button:hover {
             background: rgba(255, 255, 255, 0.09);
             border-color: rgba(255, 255, 255, 0.25);
-            color: #ff6900;
             transform: translateY(-2px);
         }
 
-        /* Estilos do Dropdown Customizado */
-        .nav-dropdown {
-            position: relative;
-            display: inline-block;
-        }
-        .nav-dropdown summary {
-            list-style: none;
-        }
-        .nav-dropdown summary::-webkit-details-marker {
-            display: none;
-        }
-        .nav-dropdown__menu {
-            position: absolute;
-            top: calc(100% + 0.5rem);
-            right: 0;
-            min-width: 175px;
-            background: rgba(12, 12, 12, 0.92);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 14px;
-            padding: 0.5rem;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-            z-index: 100;
-            animation: fadeInDropdown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        @keyframes fadeInDropdown {
-            from {
-                opacity: 0;
-                transform: translateY(-6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        .nav-dropdown__menu a {
-            display: block;
-            padding: 0.55rem 0.85rem;
-            color: #d1d5db;
-            text-decoration: none;
-            font-size: 0.82rem;
-            font-weight: 500;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-        .nav-dropdown__menu a:hover {
-            background: rgba(255, 255, 255, 0.08);
-            color: #ff6900;
-            transform: translateX(2px);
+        .nav-button:focus-visible,
+        .nav-lang:focus-within {
+            outline: 2px solid #ffffff;
+            outline-offset: 2px;
         }
 
-        /* Modal Customizado de Em Construção */
-        .construction-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
+        /* Seletor de idioma: o select real fica invisível por cima do botão */
+        .nav-lang {
+            position: relative;
+        }
+        .nav-lang::after {
+            content: '';
+            width: 0.35rem;
+            height: 0.35rem;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: translateY(-25%) rotate(45deg);
+        }
+        .nav-lang select {
+            position: absolute;
+            inset: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
+            font-size: 1rem;
             opacity: 0;
-            visibility: hidden;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .construction-modal.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .construction-modal__content {
-            background: rgba(18, 18, 18, 0.85);
-            backdrop-filter: blur(30px);
-            -webkit-backdrop-filter: blur(30px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-radius: 20px;
-            padding: 2.5rem 2rem;
-            max-width: 380px;
-            width: 90%;
-            text-align: center;
-            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
-            transform: scale(0.92) translateY(12px);
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .construction-modal.active .construction-modal__content {
-            transform: scale(1) translateY(0);
-        }
-        .construction-modal__icon {
-            font-size: 2.2rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-            animation: pulseIcon 2s infinite ease-in-out;
-        }
-        @keyframes pulseIcon {
-            0%, 100% { transform: scale(1); opacity: 0.9; }
-            50% { transform: scale(1.1); opacity: 1; }
-        }
-        .construction-modal__content h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.02em;
-        }
-        .construction-modal__content p {
-            font-size: 0.875rem;
-            color: #9ca3af;
-            line-height: 1.5;
-            margin-bottom: 1.75rem;
-        }
-        .construction-modal__btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #ffffff;
-            padding: 0.65rem 1.5rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
-            width: 100%;
         }
-        .construction-modal__btn:hover {
-            background: rgba(255, 255, 255, 0.15);
-            border-color: rgba(255, 255, 255, 0.3);
-            color: #ff6900;
+        .nav-lang option {
+            color: #ffffff;
+            background: #1c1c1e;
         }
 
         /* Seção 1: Parallax Hero */
@@ -315,6 +211,244 @@
             color: #ffffff;
         }
 
+        /* Formulário de Contato (vidro) */
+        .contact {
+            position: relative;
+            width: 100%;
+            padding: 6rem 2rem;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            overflow: hidden;
+        }
+        /* Luzes atrás do card: sem elas o vidro não teria o que desfocar */
+        .contact::before,
+        .contact::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            width: 340px;
+            height: 340px;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: contactLight 14s ease-in-out infinite alternate;
+        }
+        .contact::before {
+            top: 4%;
+            margin-left: -370px;
+            background: radial-gradient(circle, rgba(226, 232, 240, 0.6), rgba(148, 163, 184, 0.2) 45%, transparent 70%);
+        }
+        .contact::after {
+            bottom: 2%;
+            margin-left: 40px;
+            background: radial-gradient(circle, rgba(148, 163, 184, 0.6), rgba(71, 85, 105, 0.25) 45%, transparent 70%);
+            animation-delay: -7s;
+        }
+        @keyframes contactLight {
+            from { transform: translate(-16px, -12px); }
+            to { transform: translate(24px, 20px); }
+        }
+        .contact__card {
+            --x: 50%;
+            --y: 0%;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 460px;
+            padding: 2.5rem 2rem;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.08));
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 32px;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.45),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+                inset 0 0 24px rgba(255, 255, 255, 0.05),
+                0 30px 70px rgba(0, 0, 0, 0.55);
+        }
+        /* Reflexo que acompanha o cursor */
+        .contact__card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(340px circle at var(--x) var(--y), rgba(255, 255, 255, 0.16), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+        .contact__card:hover::before {
+            opacity: 1;
+        }
+        .contact__card > * {
+            position: relative;
+        }
+        .contact__title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+        .contact__intro {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #d1d5db;
+            margin-bottom: 1.75rem;
+        }
+        .contact__field {
+            margin-bottom: 1.1rem;
+        }
+        .contact__field label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #e5e7eb;
+            margin-bottom: 0.4rem;
+        }
+        .contact__field input,
+        .contact__ddi {
+            font: inherit;
+            font-size: 1rem;
+            color: #ffffff;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 16px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35), 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .contact__field input {
+            width: 100%;
+            min-width: 0;
+            padding: 0.8rem 1rem;
+            color-scheme: dark;
+        }
+        .contact__field input::placeholder {
+            color: #a3a9b5;
+        }
+        .contact__field input:hover,
+        .contact__ddi:hover {
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        .contact__field input:focus,
+        .contact__ddi:focus-within {
+            outline: none;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.18);
+        }
+        .contact__field input[aria-invalid="true"] {
+            border-color: #ff9f9f;
+        }
+        .contact__phone {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .contact__ddi {
+            position: relative;
+            flex: none;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0 0.85rem;
+            white-space: nowrap;
+        }
+        .contact__ddi::after {
+            content: '';
+            width: 0.4rem;
+            height: 0.4rem;
+            border: solid currentColor;
+            border-width: 0 1.5px 1.5px 0;
+            transform: translateY(-25%) rotate(45deg);
+        }
+        /* O select real fica invisível por cima, para o menu nativo abrir no toque */
+        .contact__ddi select {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            font-size: 1rem;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .contact__ddi option {
+            color: #ffffff;
+            background: #1c1c1e;
+        }
+        .contact__error {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            color: #ffb3b3;
+        }
+        .contact__error:not(:empty) {
+            margin-top: 0.4rem;
+        }
+        .contact__honey {
+            display: none;
+        }
+        .contact__btn {
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.9rem 1.5rem;
+            font: inherit;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 9999px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px rgba(0, 0, 0, 0.35);
+            cursor: pointer;
+            transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .contact__btn:hover {
+            background-color: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+        .contact__btn:active {
+            transform: scale(0.97);
+        }
+        .contact__btn:focus-visible {
+            outline: 2px solid #ffffff;
+            outline-offset: 3px;
+        }
+        .contact__btn:disabled {
+            opacity: 0.6;
+            cursor: wait;
+            transform: none;
+        }
+        .contact__note {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: #c3c8d1;
+        }
+        .contact__status {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            outline: none;
+        }
+        .contact__status:not(:empty) {
+            margin-top: 1rem;
+        }
+        .contact__status a {
+            color: #ffffff;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .contact::before,
+            .contact::after {
+                animation: none;
+            }
+            .contact__btn {
+                transition: none;
+            }
+        }
+        @media (prefers-reduced-transparency: reduce) {
+            .contact__card {
+                background: #1c1c1e;
+            }
+        }
+
         /* Seção 3: Bloim Animation Background */
         .bloim-animation-container {
             position: relative;
@@ -379,6 +513,12 @@
                 font-size: 1.45rem;
                 line-height: 1.5;
             }
+            .contact {
+                padding: 3rem 1.25rem;
+            }
+            .contact__card {
+                padding: 2rem 1.25rem;
+            }
             .bloim-animation-container {
                 height: 45vh;
             }
@@ -402,14 +542,15 @@
     <nav class="navbar">
         <a href="#" class="navbar__brand">ocwyx</a>
         <div class="navbar__links">
-            <details class="nav-dropdown">
-                <summary class="nav-button">Ativos Digitais</summary>
-                <div class="nav-dropdown__menu">
-                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">Usernames Raros</a>
-                    <a href="https://t.me/ocwyx" target="_blank" rel="noopener noreferrer">Unban Instagram</a>
-                </div>
-            </details>
-            <a href="#" id="newsletterBtn" class="nav-button">Newsletter</a>
+            <a href="#contato" id="applyBtn" class="nav-button" data-i18n="apply">Aplicar</a>
+            <div class="nav-button nav-lang">
+                <span id="langLabel" aria-hidden="true">PT</span>
+                <select id="langSelect" autocomplete="off" aria-label="Idioma" data-i18n-aria="language">
+                    <option value="pt" lang="pt-BR">Português</option>
+                    <option value="en" lang="en">English</option>
+                    <option value="es" lang="es">Español</option>
+                </select>
+            </div>
         </div>
     </nav>
 
@@ -443,6 +584,45 @@
     </div>
 </div>
 
+<!-- Formulário de Contato: envia as respostas por email via FormSubmit -->
+<section class="contact" id="contato">
+    <div class="contact__card">
+        <h2 class="contact__title" data-i18n="contactTitle">Vamos conversar</h2>
+        <p class="contact__intro" data-i18n="contactIntro">Deixe seus dados e eu entro em contato com você.</p>
+        <form id="contactForm" action="https://formsubmit.co/ocwyx@muse.ai" method="POST">
+            <input type="hidden" name="_subject" value="Novo contato pelo ocwyx.digital">
+            <input type="hidden" name="_template" value="table">
+            <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="contact__field">
+                <label for="contactName" data-i18n="name">Nome completo</label>
+                <input type="text" id="contactName" name="Nome completo" autocomplete="name" maxlength="120" aria-describedby="contactNameError" required>
+                <p class="contact__error" id="contactNameError"></p>
+            </div>
+            <div class="contact__field">
+                <label for="contactEmail" data-i18n="email">Email</label>
+                <input type="email" id="contactEmail" name="email" autocomplete="email" maxlength="254" placeholder="voce@exemplo.com" data-i18n-placeholder="emailPlaceholder" aria-describedby="contactEmailError" required>
+                <p class="contact__error" id="contactEmailError"></p>
+            </div>
+            <div class="contact__field">
+                <label for="contactWhatsapp">WhatsApp</label>
+                <div class="contact__phone">
+                    <div class="contact__ddi">
+                        <span id="contactDdiLabel" aria-hidden="true">BR +55</span>
+                        <select id="contactDdi" name="DDI" autocomplete="off" aria-label="País e DDI" data-i18n-aria="ddi">
+                            <option value="BR">Brasil (+55)</option>
+                        </select>
+                    </div>
+                    <input type="tel" id="contactWhatsapp" name="WhatsApp" autocomplete="tel-national" placeholder="(11) 91234-5678" maxlength="25" aria-describedby="contactWhatsappError" required>
+                </div>
+                <p class="contact__error" id="contactWhatsappError"></p>
+            </div>
+            <button type="submit" class="contact__btn" data-i18n="send">Enviar</button>
+            <p class="contact__note" data-i18n="note">Seus dados serão usados apenas para entrar em contato com você.</p>
+        </form>
+        <p class="contact__status" id="contactStatus" role="status" tabindex="-1"></p>
+    </div>
+</section>
+
 <!-- Seção 3: Bloim Animation Background -->
 <div class="bloim-animation-container">
     <div data-us-project="9tVO0xGS8DIar1DF4Sqc" style="width: 100%; height: 100%;"></div>
@@ -450,56 +630,146 @@
 
 <!-- Rodapé -->
 <footer class="footer">
-    <span>all rights reserved</span> <span class="footer__tag">@ocwyx</span>
+    <span data-i18n="rights">todos os direitos reservados</span> <span class="footer__tag">@ocwyx</span>
 </footer>
 
-<!-- Modal Customizado de Em Construção -->
-<div id="constructionModal" class="construction-modal">
-    <div class="construction-modal__content">
-        <div class="construction-modal__icon"></div>
-        <h3>Newsletter em Construção</h3>
-        <p>Estamos preparando um conteúdo exclusivo para você. Volte em breve.</p>
-        <button id="closeModalBtn" class="construction-modal__btn">Entendido</button>
-    </div>
-</div>
+<!-- Idiomas: textos do site em português, inglês e espanhol -->
+<script>
+    const I18N = {
+        pt: {
+            locale: 'pt-BR',
+            apply: 'Aplicar',
+            language: 'Idioma',
+            story: [
+                'A internet deveria servir para nos evoluir, não para alienar',
+                'A maioria usa isso aqui só como distração; eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática',
+                'Se você também quer usar a rede a seu favor em vez de só gastar tempo, está no lugar certo'
+            ],
+            contactTitle: 'Vamos conversar',
+            contactIntro: 'Deixe seus dados e eu entro em contato com você.',
+            name: 'Nome completo',
+            email: 'Email',
+            emailPlaceholder: 'voce@exemplo.com',
+            ddi: 'País e DDI',
+            phonePlaceholder: 'Seu número',
+            send: 'Enviar',
+            sending: 'Enviando...',
+            note: 'Seus dados serão usados apenas para entrar em contato com você.',
+            errName: 'Digite seu nome e sobrenome.',
+            errEmailEmpty: 'Digite seu email.',
+            errEmailAt: 'Falta o @ no email.',
+            errEmail: 'Confira o email. Exemplo: voce@exemplo.com',
+            errPhoneBR: 'Digite o DDD e o número.',
+            errPhone: 'Confira o número.',
+            success: 'Recebi seus dados. Em breve entro em contato!',
+            failure: 'Não foi possível enviar agora. Tente de novo ou me chame no',
+            rights: 'todos os direitos reservados'
+        },
+        en: {
+            locale: 'en',
+            apply: 'Apply',
+            language: 'Language',
+            story: [
+                'The internet should help us evolve, not numb us',
+                'Most people use it only as a distraction; I prefer to use it as leverage for my own growth and to share ideas that work in practice',
+                'If you also want the internet to work in your favor instead of just killing time, you are in the right place'
+            ],
+            contactTitle: "Let's talk",
+            contactIntro: "Leave your details and I'll get in touch with you.",
+            name: 'Full name',
+            email: 'Email',
+            emailPlaceholder: 'you@example.com',
+            ddi: 'Country and dialing code',
+            phonePlaceholder: 'Your number',
+            send: 'Send',
+            sending: 'Sending...',
+            note: 'Your details will only be used to contact you.',
+            errName: 'Enter your first and last name.',
+            errEmailEmpty: 'Enter your email.',
+            errEmailAt: 'The email is missing an @.',
+            errEmail: 'Check the email. Example: you@example.com',
+            errPhoneBR: 'Enter the area code and number.',
+            errPhone: 'Check the number.',
+            success: "I got your details. I'll be in touch soon!",
+            failure: "Couldn't send right now. Try again or message me on",
+            rights: 'all rights reserved'
+        },
+        es: {
+            locale: 'es',
+            apply: 'Aplicar',
+            language: 'Idioma',
+            story: [
+                'Internet debería servir para hacernos evolucionar, no para alienarnos',
+                'La mayoría lo usa solo como distracción; yo prefiero usarlo como palanca para mi desarrollo personal y para compartir ideas que funcionan en la práctica',
+                'Si tú también quieres usar la red a tu favor en vez de solo perder el tiempo, estás en el lugar correcto'
+            ],
+            contactTitle: 'Hablemos',
+            contactIntro: 'Deja tus datos y me pondré en contacto contigo.',
+            name: 'Nombre completo',
+            email: 'Correo electrónico',
+            emailPlaceholder: 'tu@ejemplo.com',
+            ddi: 'País y prefijo',
+            phonePlaceholder: 'Tu número',
+            send: 'Enviar',
+            sending: 'Enviando...',
+            note: 'Tus datos se usarán únicamente para contactarte.',
+            errName: 'Escribe tu nombre y apellido.',
+            errEmailEmpty: 'Escribe tu correo.',
+            errEmailAt: 'Falta la @ en el correo.',
+            errEmail: 'Revisa el correo. Ejemplo: tu@ejemplo.com',
+            errPhoneBR: 'Escribe el código de área y el número.',
+            errPhone: 'Revisa el número.',
+            success: 'Recibí tus datos. ¡Pronto me pondré en contacto!',
+            failure: 'No se pudo enviar ahora. Inténtalo de nuevo o escríbeme por',
+            rights: 'todos los derechos reservados'
+        }
+    };
+
+    const i18n = (() => {
+        const select = document.getElementById('langSelect');
+        const label = document.getElementById('langLabel');
+
+        // Idioma já escolhido, depois o do navegador; inglês para os demais
+        const detect = () => {
+            let saved = null;
+            try { saved = localStorage.getItem('lang'); } catch { /* armazenamento bloqueado */ }
+            if (Object.hasOwn(I18N, saved ?? '')) return saved;
+            const preferred = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase());
+            return preferred.find((l) => Object.hasOwn(I18N, l)) || 'en';
+        };
+
+        const api = {
+            lang: detect(),
+            t: (key) => I18N[api.lang][key],
+            // Guarda a chave no elemento, para o texto acompanhar a troca de idioma
+            setText: (el, key) => {
+                if (key) el.dataset.i18n = key; else delete el.dataset.i18n;
+                el.textContent = key ? api.t(key) : '';
+            }
+        };
+
+        const apply = () => {
+            document.documentElement.lang = api.t('locale');
+            document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = api.t(el.dataset.i18n); });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = api.t(el.dataset.i18nPlaceholder); });
+            document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', api.t(el.dataset.i18nAria)); });
+            select.value = api.lang;
+            label.textContent = api.lang.toUpperCase();
+        };
+
+        select.addEventListener('change', () => {
+            api.lang = select.value;
+            try { localStorage.setItem('lang', api.lang); } catch { /* armazenamento bloqueado */ }
+            apply();
+            document.dispatchEvent(new Event('i18n:change'));
+        });
+        apply();
+        return api;
+    })();
+</script>
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
-        // Lógica do Modal Customizado da Newsletter
-        const newsletterBtn = document.getElementById('newsletterBtn');
-        const constructionModal = document.getElementById('constructionModal');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-
-        if (newsletterBtn && constructionModal) {
-            newsletterBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                constructionModal.classList.add('active');
-            });
-        }
-
-        if (closeModalBtn && constructionModal) {
-            closeModalBtn.addEventListener('click', () => {
-                constructionModal.classList.remove('active');
-            });
-        }
-
-        // Fecha ao clicar fora do modal
-        if (constructionModal) {
-            constructionModal.addEventListener('click', (e) => {
-                if (e.target === constructionModal) {
-                    constructionModal.classList.remove('active');
-                }
-            });
-        }
-
-        // Fecha o dropdown ao clicar fora
-        document.addEventListener('click', (e) => {
-            const dropdown = document.querySelector('.nav-dropdown');
-            if (dropdown && !dropdown.contains(e.target)) {
-                dropdown.removeAttribute('open');
-            }
-        });
-
         // Inicializa o Unicorn Studio
         if (window.UnicornStudio) {
             window.UnicornStudio.init();
@@ -515,6 +785,12 @@
         const lenis = new Lenis({
             lerp: 0.1,
             smoothWheel: true
+        });
+
+        document.getElementById('applyBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            lenis.resize(); // a altura da página pode ter mudado com o texto ou o idioma
+            lenis.scrollTo('#contato');
         });
 
         // 2. Inicialização do Parallax (GSAP + ScrollTrigger)
@@ -558,32 +834,26 @@
         gsap.ticker.lagSmoothing(0);
 
         // 3. Inicialização da Animação de Revelação de Texto por Scroll
-        const storySegments = [
-            "A internet deveria servir para nos evoluir, não para alienar",
-            "A maioria usa isso aqui só como distração; eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática",
-            "Se você também quer usar a rede a seu favor em vez de só gastar tempo, está no lugar certo"
-        ];
-
         const storyParagraphsContainer = document.getElementById('storyParagraphs');
-        const allWords = [];
+        let allWords = [];
 
-        storySegments.forEach(segment => {
-            const p = document.createElement('p');
-            p.className = 'story-paragraph';
-            const segmentWords = segment.split(' ');
-            
-            segmentWords.forEach(word => {
-                const span = document.createElement('span');
-                span.className = 'word';
-                span.textContent = word + ' ';
-                p.appendChild(span);
-                allWords.push(span);
-            });
-            
-            storyParagraphsContainer.appendChild(p);
-        });
+        const renderStory = () => {
+            allWords = [];
+            storyParagraphsContainer.replaceChildren(...i18n.t('story').map(segment => {
+                const p = document.createElement('p');
+                p.className = 'story-paragraph';
+                segment.split(' ').forEach(word => {
+                    const span = document.createElement('span');
+                    span.className = 'word';
+                    span.textContent = word + ' ';
+                    p.appendChild(span);
+                    allWords.push(span);
+                });
+                return p;
+            }));
+        };
+        renderStory();
 
-        const totalWords = allWords.length;
         const containerRef = document.getElementById('scrollContainer');
         let lastRevealedCount = -1;
 
@@ -601,6 +871,7 @@
             let progress = (scrollYPos - animationStart) / scrollDistance;
             progress = Math.max(0, Math.min(1, progress));
             
+            const totalWords = allWords.length;
             const wordsToReveal = progress === 1 ? totalWords : Math.floor(progress * totalWords);
 
             if (wordsToReveal !== lastRevealedCount) {
@@ -620,7 +891,186 @@
         });
 
         handleScroll(lenis.scroll);
+
+        document.addEventListener('i18n:change', () => {
+            renderStory();
+            lastRevealedCount = -1;
+            handleScroll(window.scrollY);
+            ScrollTrigger.refresh();
+        });
     });
+</script>
+
+<!-- Formulário, separado para funcionar mesmo se as animações não carregarem -->
+<script>
+    (() => {
+        const form = document.getElementById('contactForm');
+        const card = form.closest('.contact__card');
+        const status = document.getElementById('contactStatus');
+        const button = form.querySelector('button[type="submit"]');
+        const nameInput = document.getElementById('contactName');
+        const emailInput = document.getElementById('contactEmail');
+        const whatsappInput = document.getElementById('contactWhatsapp');
+        const ddiSelect = document.getElementById('contactDdi');
+        const ddiLabel = document.getElementById('contactDdiLabel');
+
+        // País (ISO) + DDI
+        const DDI = Object.fromEntries((
+            'AF93 AL355 DZ213 AS1684 AD376 AO244 AI1264 AG1268 AR54 AM374 AW297 AU61 AT43 AZ994 BS1242 BH973 BD880 BB1246 ' +
+            'BY375 BE32 BZ501 BJ229 BM1441 BT975 BO591 BA387 BW267 BR55 VG1284 BN673 BG359 BF226 BI257 KH855 CM237 CA1 CV238 ' +
+            'KY1345 CF236 TD235 CL56 CN86 CO57 KM269 CG242 CD243 CK682 CR506 CI225 HR385 CU53 CW599 CY357 CZ420 DK45 DJ253 ' +
+            'DM1767 DO1 EC593 EG20 SV503 GQ240 ER291 EE372 SZ268 ET251 FK500 FO298 FJ679 FI358 FR33 GF594 PF689 GA241 GM220 ' +
+            'GE995 DE49 GH233 GI350 GR30 GL299 GD1473 GP590 GU1671 GT502 GN224 GW245 GY592 HT509 HN504 HK852 HU36 IS354 IN91 ' +
+            'ID62 IR98 IQ964 IE353 IL972 IT39 JM1 JP81 JO962 KZ7 KE254 KI686 XK383 KW965 KG996 LA856 LV371 LB961 LS266 LR231 ' +
+            'LY218 LI423 LT370 LU352 MO853 MG261 MW265 MY60 MV960 ML223 MT356 MH692 MQ596 MR222 MU230 MX52 FM691 MD373 MC377 ' +
+            'MN976 ME382 MS1664 MA212 MZ258 MM95 NA264 NR674 NP977 NL31 NC687 NZ64 NI505 NE227 NG234 KP850 MK389 MP1670 NO47 ' +
+            'OM968 PK92 PW680 PS970 PA507 PG675 PY595 PE51 PH63 PL48 PT351 PR1 QA974 RE262 RO40 RU7 RW250 KN1869 LC1758 ' +
+            'VC1784 WS685 SM378 ST239 SA966 SN221 RS381 SC248 SL232 SG65 SX1721 SK421 SI386 SB677 SO252 ZA27 KR82 SS211 ES34 ' +
+            'LK94 SD249 SR597 SE46 CH41 SY963 TW886 TJ992 TZ255 TH66 TL670 TG228 TO676 TT1868 TN216 TR90 TM993 TC1649 TV688 ' +
+            'UG256 UA380 AE971 GB44 US1 UY598 VI1340 UZ998 VU678 VA39 VE58 VN84 YE967 ZM260 ZW263'
+        ).split(' ').map((item) => [item.slice(0, 2), item.slice(2)]));
+
+        const renderCountries = () => {
+            const locale = i18n.t('locale');
+            const names = new Intl.DisplayNames([locale], { type: 'region' });
+            const current = ddiSelect.value;
+            ddiSelect.replaceChildren(...Object.entries(DDI)
+                .map(([iso, code]) => ({ iso, code, name: names.of(iso) }))
+                .sort((a, b) => (b.iso === 'BR') - (a.iso === 'BR') || a.name.localeCompare(b.name, locale))
+                .map(({ iso, code, name }) => new Option(`${name} (+${code})`, iso)));
+            ddiSelect.value = current;
+        };
+
+        const digitsOf = (text) => text.replace(/\D/g, '');
+
+        const updateDdi = () => {
+            const iso = ddiSelect.value;
+            ddiLabel.textContent = `${iso} +${DDI[iso]}`;
+            whatsappInput.placeholder = iso === 'BR' ? '(11) 91234-5678' : i18n.t('phonePlaceholder');
+        };
+
+        // Número colado ou autopreenchido com "+DDI": escolhe o país e mantém só o resto
+        const splitInternational = () => {
+            if (!whatsappInput.value.trim().startsWith('+')) return;
+            const digits = digitsOf(whatsappInput.value);
+            const matches = Object.keys(DDI)
+                .filter((iso) => digits.startsWith(DDI[iso]))
+                .sort((a, b) => DDI[b].length - DDI[a].length);
+            if (!matches.length) return;
+            const code = DDI[matches[0]];
+            if (DDI[ddiSelect.value] !== code) {
+                const main = { 1: 'US', 7: 'RU', 39: 'IT' }[code];
+                ddiSelect.value = main || matches[0];
+            }
+            whatsappInput.value = digits.slice(code.length);
+            updateDdi();
+        };
+
+        // Cada validador devolve a chave do aviso em I18N, ou vazio se estiver certo
+        const validators = new Map([
+            [nameInput, (value) => value.split(/\s+/).length >= 2 ? '' : 'errName'],
+            [emailInput, (value) => {
+                if (!value) return 'errEmailEmpty';
+                if (!value.includes('@')) return 'errEmailAt';
+                if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(value)) return 'errEmail';
+                return '';
+            }],
+            [whatsappInput, (value) => {
+                const count = digitsOf(value).length;
+                if (ddiSelect.value === 'BR') {
+                    return count === 10 || count === 11 ? '' : 'errPhoneBR';
+                }
+                return count >= 4 && count + DDI[ddiSelect.value].length <= 15 ? '' : 'errPhone';
+            }]
+        ]);
+
+        const validate = (input) => {
+            const errorKey = validators.get(input)(input.value.trim());
+            i18n.setText(document.getElementById(input.id + 'Error'), errorKey);
+            input.setAttribute('aria-invalid', String(Boolean(errorKey)));
+            return !errorKey;
+        };
+
+        // Os avisos aparecem no próprio campo, no lugar dos balões do navegador
+        form.noValidate = true;
+        whatsappInput.addEventListener('change', splitInternational);
+        validators.forEach((_, input) => {
+            input.addEventListener('blur', () => { if (input.value.trim()) validate(input); });
+            input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') validate(input); });
+        });
+        ddiSelect.addEventListener('change', () => {
+            updateDdi();
+            if (whatsappInput.value.trim()) validate(whatsappInput);
+        });
+        renderCountries();
+        updateDdi();
+        document.addEventListener('i18n:change', () => {
+            renderCountries();
+            updateDdi();
+        });
+
+        card.addEventListener('pointermove', (e) => {
+            const rect = card.getBoundingClientRect();
+            card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+            card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+        });
+
+        const showStatus = (key, withTelegram = false) => {
+            const text = document.createElement('span');
+            i18n.setText(text, key);
+            status.replaceChildren(text);
+            if (withTelegram) {
+                const link = document.createElement('a');
+                link.href = 'https://t.me/ocwyx';
+                link.target = '_blank';
+                link.rel = 'noopener noreferrer';
+                link.textContent = 'Telegram';
+                status.append(' ', link, '.');
+            }
+        };
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            splitInternational();
+            const invalid = [...validators.keys()].filter((input) => !validate(input));
+            if (invalid.length) {
+                invalid[0].focus();
+                return;
+            }
+
+            const data = Object.fromEntries(new FormData(form));
+            delete data.DDI;
+            data.email = data.email.trim();
+            data['País'] = new Intl.DisplayNames(['pt-BR'], { type: 'region' }).of(ddiSelect.value);
+            data.WhatsApp = `+${DDI[ddiSelect.value]} ${digitsOf(whatsappInput.value)}`;
+
+            button.disabled = true;
+            i18n.setText(button, 'sending');
+            status.replaceChildren();
+
+            try {
+                const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+                // O FormSubmit devolve "success" como texto
+                if (!response.ok || String(result.success) !== 'true') {
+                    throw new Error(result.message || 'Falha no envio');
+                }
+                form.hidden = true;
+                showStatus('success');
+                status.focus();
+            } catch (error) {
+                console.error('Formulário:', error);
+                showStatus('failure', true);
+            } finally {
+                button.disabled = false;
+                i18n.setText(button, 'send');
+            }
+        });
+    })();
 </script>
 </body>
 </html>
