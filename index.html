@@ -179,7 +179,6 @@
         }
         .phrase p { max-width: 13em; text-wrap: balance; }
         .phrase p:last-child { justify-self: end; text-align: right; font-style: italic; }
-        .phrase--caps { text-transform: uppercase; }
         .phrase--long p:last-child { max-width: 19em; }
 
         .js .journey { height: 1150vh; height: 1150svh; }
@@ -219,7 +218,6 @@
         .js .phrase p { position: absolute; }
         .js .phrase p:first-child { left: 0; top: 7.5rem; }
         .js .phrase p:last-child { right: 0; bottom: clamp(2.5rem, 9vh, 5.5rem); }
-        .js .phrase--caps p:first-child { top: auto; bottom: clamp(2.5rem, 9vh, 5.5rem); }
         .word { display: inline-block; will-change: transform; }
 
         /* Trocas */
@@ -280,11 +278,10 @@
         .contact__title {
             font-size: clamp(2.2rem, 3.8vw, 4.6rem);
             font-weight: 400;
-            line-height: 1.02;
+            line-height: 1.08;
+            text-wrap: balance;
             letter-spacing: -0.035em;
         }
-        .contact__title .word { display: block; }
-        .contact__title .word + .word { margin-left: 0.9em; }
         .contact__intro { max-width: 23rem; margin-top: 1.75rem; font-size: 1.05rem; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
         .contact__card {
             padding: clamp(1.5rem, 2.4vw, 2.25rem);
@@ -353,11 +350,9 @@
 
         @media (max-width: 760px) {
             .brand, .langs { top: 0.75rem; }
-            .phrase--caps p { max-width: 11em; }
             .js .phrase p:first-child { top: 5.5rem; }
-            .js .phrase--caps p:first-child { top: 5.5rem; bottom: auto; }
             .js .phrase:nth-of-type(1) p:last-child { bottom: calc(clamp(2rem, 6vh, 4rem) + 4rem); }
-            .contact__title .word + .word { margin-left: 0; }
+            .js .phrase:last-child p:first-child { max-width: 9.8em; }
             .footer { flex-wrap: nowrap; gap: 1rem; }
             .footer__rights { font-size: 0.8rem; }
             .swap { grid-template-columns: 1fr; font-size: 8vw; }
@@ -396,48 +391,48 @@
         <div class="stage">
             <p class="hint" id="hint"><span data-i18n="scroll">Role</span></p>
             <div class="phrase">
-                <p data-i18n="line0a">Alguns só passam.</p>
-                <p data-i18n="line0b">Outros descem até o fim.</p>
-            </div>
-            <div class="phrase phrase--caps">
-                <p data-i18n="line1a">O que você vê aqui é só a superfície,</p>
-                <p data-i18n="line1b">o resto não fica à mostra</p>
-            </div>
-            <div class="phrase phrase--long">
-                <p data-i18n="line2a">Para a maioria, isto é distração;</p>
-                <p data-i18n="line2b">para alguns, é uma alavanca</p>
-            </div>
-            <div class="phrase phrase--long">
-                <p data-i18n="feedA">O feed foi feito para você não sair;</p>
-                <p data-i18n="feedB">poucos perguntam quem ganha com isso</p>
-            </div>
-            <div class="phrase phrase--long">
-                <p data-i18n="stepsA">Existe um próximo degrau;</p>
-                <p data-i18n="stepsB">ele não aparece para quem só assiste</p>
-            </div>
-            <div class="phrase phrase--long">
-                <p data-i18n="talkA">As conversas que mudam tudo</p>
-                <p data-i18n="talkB">não acontecem nos comentários</p>
-            </div>
-            <div class="phrase phrase--long">
-                <p data-i18n="worldA">Todo mundo olha para a mesma tela;</p>
-                <p data-i18n="worldB">nem todo mundo vê a mesma coisa</p>
+                <p data-i18n="line0a">A internet deveria servir para nos evoluir,</p>
+                <p data-i18n="line0b">não para alienar</p>
             </div>
             <div class="phrase">
-                <p data-i18n="line3a">O que eu faço, eu não explico aqui;</p>
-                <p data-i18n="line3b">quem precisa saber, pergunta</p>
+                <p data-i18n="line1a">Olha a quantidade de coisa que passa na sua tela por dia,</p>
+                <p data-i18n="line1b">quanto disso você lembra agora?</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="line2a">A maioria usa isso aqui só como distração,</p>
+                <p data-i18n="line2b">eu prefiro usar como alavanca</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="feedA">Você abre só para ver uma coisa</p>
+                <p data-i18n="feedB">e quando percebe já foi uma hora</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="stepsA">Eu testo as coisas na prática,</p>
+                <p data-i18n="stepsB">o que funciona eu continuo usando</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="talkA">O que deu certo eu não posto aqui,</p>
+                <p data-i18n="talkB">prefiro trocar uma ideia</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="worldA">Dá para falar com qualquer pessoa do mundo por aqui,</p>
+                <p data-i18n="worldB">e quase todo mundo só fica rolando a tela</p>
+            </div>
+            <div class="phrase">
+                <p data-i18n="line3a">Se você também quer usar a rede a seu favor em vez de só gastar tempo,</p>
+                <p data-i18n="line3b">acho que a gente vai se entender</p>
             </div>
         </div>
     </section>
 
     <!-- Trocas: o hábito é riscado e o novo entra -->
     <section class="swaps">
-        <h2 class="swaps__title" data-i18n="swapsTitle">O que muda do outro lado</h2>
+        <h2 class="swaps__title" data-i18n="swapsTitle">Umas trocas simples</h2>
         <ul>
-            <li class="swap"><s data-i18n="swap1a">Ruído</s><strong data-i18n="swap1b">Sinal</strong></li>
-            <li class="swap"><s data-i18n="swap2a">Seguir</s><strong data-i18n="swap2b">Conduzir</strong></li>
-            <li class="swap"><s data-i18n="swap3a">Aparecer</s><strong data-i18n="swap3b">Ser lembrado</strong></li>
-            <li class="swap"><s data-i18n="swap4a">Correr atrás</s><strong data-i18n="swap4b">Ser procurado</strong></li>
+            <li class="swap"><s data-i18n="swap1a">Rolar a tela</s><strong data-i18n="swap1b">Trocar uma ideia</strong></li>
+            <li class="swap"><s data-i18n="swap2a">Salvar e esquecer</s><strong data-i18n="swap2b">Testar na prática</strong></li>
+            <li class="swap"><s data-i18n="swap3a">Olhar todo mundo</s><strong data-i18n="swap3b">Falar com alguém</strong></li>
+            <li class="swap"><s data-i18n="swap4a">Gastar tempo</s><strong data-i18n="swap4b">Usar a seu favor</strong></li>
         </ul>
     </section>
 
@@ -445,8 +440,8 @@
     <section class="contact" id="contato">
         <div class="contact__body">
             <div class="contact__call">
-                <h2 class="contact__title" id="contactTitle" data-i18n="contactTitle">Peça acesso</h2>
-                <p class="contact__intro" data-i18n="contactIntro">Você não desceu até aqui por acaso. Se quer saber o que existe do outro lado, o próximo passo é seu.</p>
+                <h2 class="contact__title" id="contactTitle" data-i18n="contactTitle">Quer trocar uma ideia?</h2>
+                <p class="contact__intro" data-i18n="contactIntro">Se alguma coisa aqui te chamou a atenção, deixa seu contato que eu falo com você.</p>
             </div>
             <div class="contact__card" id="contactCard">
         <form id="contactForm" action="https://formsubmit.co/ocwyx@muse.ai" method="POST">
@@ -477,7 +472,7 @@
                 </div>
                 <p class="contact__error" id="contactWhatsappError"></p>
             </div>
-            <button type="submit" class="pill contact__btn"><span data-i18n="send">Quero saber</span><span class="pill__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h12M8.5 3l5 5-5 5"/></svg></span></button>
+            <button type="submit" class="pill contact__btn"><span data-i18n="send">Mandar</span><span class="pill__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h12M8.5 3l5 5-5 5"/></svg></span></button>
             <p class="contact__note" data-i18n="note">Seus dados serão usados apenas para entrar em contato com você.</p>
         </form>
         <p class="contact__status" id="contactStatus" role="status" tabindex="-1"></p>
@@ -500,39 +495,39 @@
             language: 'Idioma',
             backToTop: 'Voltar ao topo',
             scroll: 'Role',
-            line0a: 'Alguns só passam.',
-            line0b: 'Outros descem até o fim.',
-            line1a: 'O que você vê aqui é só a superfície,',
-            line1b: 'o resto não fica à mostra',
-            line2a: 'Para a maioria, isto é distração;',
-            line2b: 'para alguns, é uma alavanca',
-            feedA: 'O feed foi feito para você não sair;',
-            feedB: 'poucos perguntam quem ganha com isso',
-            stepsA: 'Existe um próximo degrau;',
-            stepsB: 'ele não aparece para quem só assiste',
-            talkA: 'As conversas que mudam tudo',
-            talkB: 'não acontecem nos comentários',
-            worldA: 'Todo mundo olha para a mesma tela;',
-            worldB: 'nem todo mundo vê a mesma coisa',
-            swapsTitle: 'O que muda do outro lado',
-            swap1a: 'Ruído',
-            swap1b: 'Sinal',
-            swap2a: 'Seguir',
-            swap2b: 'Conduzir',
-            swap3a: 'Aparecer',
-            swap3b: 'Ser lembrado',
-            swap4a: 'Correr atrás',
-            swap4b: 'Ser procurado',
-            line3a: 'O que eu faço, eu não explico aqui;',
-            line3b: 'quem precisa saber, pergunta',
-            contactTitle: 'Peça acesso',
-            contactIntro: 'Você não desceu até aqui por acaso. Se quer saber o que existe do outro lado, o próximo passo é seu.',
+            line0a: 'A internet deveria servir para nos evoluir,',
+            line0b: 'não para alienar',
+            line1a: 'Olha a quantidade de coisa que passa na sua tela por dia,',
+            line1b: 'quanto disso você lembra agora?',
+            line2a: 'A maioria usa isso aqui só como distração,',
+            line2b: 'eu prefiro usar como alavanca',
+            feedA: 'Você abre só para ver uma coisa',
+            feedB: 'e quando percebe já foi uma hora',
+            stepsA: 'Eu testo as coisas na prática,',
+            stepsB: 'o que funciona eu continuo usando',
+            talkA: 'O que deu certo eu não posto aqui,',
+            talkB: 'prefiro trocar uma ideia',
+            worldA: 'Dá para falar com qualquer pessoa do mundo por aqui,',
+            worldB: 'e quase todo mundo só fica rolando a tela',
+            swapsTitle: 'Umas trocas simples',
+            swap1a: 'Rolar a tela',
+            swap1b: 'Trocar uma ideia',
+            swap2a: 'Salvar e esquecer',
+            swap2b: 'Testar na prática',
+            swap3a: 'Olhar todo mundo',
+            swap3b: 'Falar com alguém',
+            swap4a: 'Gastar tempo',
+            swap4b: 'Usar a seu favor',
+            line3a: 'Se você também quer usar a rede a seu favor em vez de só gastar tempo,',
+            line3b: 'acho que a gente vai se entender',
+            contactTitle: 'Quer trocar uma ideia?',
+            contactIntro: 'Se alguma coisa aqui te chamou a atenção, deixa seu contato que eu falo com você.',
             name: 'Nome completo',
             email: 'Email',
             emailPlaceholder: 'voce@exemplo.com',
             ddi: 'País e DDI',
             phonePlaceholder: 'Seu número',
-            send: 'Quero saber',
+            send: 'Mandar',
             sending: 'Enviando...',
             note: 'Seus dados serão usados apenas para entrar em contato com você.',
             errName: 'Digite seu nome e sobrenome.',
@@ -541,7 +536,7 @@
             errEmail: 'Confira o email. Exemplo: voce@exemplo.com',
             errPhoneBR: 'Digite o DDD e o número.',
             errPhone: 'Confira o número.',
-            success: 'Recebido. Agora é comigo.',
+            success: 'Recebi aqui. A gente se fala.',
             failure: 'Não foi possível enviar agora. Tente de novo ou me chame no',
             rights: 'todos os direitos reservados'
         },
@@ -550,39 +545,39 @@
             language: 'Language',
             backToTop: 'Back to top',
             scroll: 'Scroll',
-            line0a: 'Some just pass by.',
-            line0b: 'Others go all the way down.',
-            line1a: 'What you see here is only the surface,',
-            line1b: 'the rest is kept out of sight',
-            line2a: 'For most people, this is a distraction;',
-            line2b: 'for a few, it is leverage',
-            feedA: 'The feed was built so you never leave;',
-            feedB: 'few ask who profits from that',
-            stepsA: 'There is a next step;',
-            stepsB: 'it stays hidden from those who only watch',
-            talkA: 'The conversations that change everything',
-            talkB: 'do not happen in the comments',
-            worldA: 'Everyone looks at the same screen;',
-            worldB: 'not everyone sees the same thing',
-            swapsTitle: 'What changes on the other side',
-            swap1a: 'Noise',
-            swap1b: 'Signal',
-            swap2a: 'Follow',
-            swap2b: 'Lead',
-            swap3a: 'Be seen',
-            swap3b: 'Be remembered',
-            swap4a: 'Chase',
-            swap4b: 'Be sought after',
-            line3a: 'What I do, I do not explain here;',
-            line3b: 'those who need to know, ask',
-            contactTitle: 'Request access',
-            contactIntro: 'You did not come this far by accident. If you want to know what is on the other side, the next move is yours.',
+            line0a: 'The internet should help us evolve,',
+            line0b: 'not numb us',
+            line1a: 'Look at how much goes by on your screen every day,',
+            line1b: 'how much of it do you remember right now?',
+            line2a: 'Most people use this only as a distraction,',
+            line2b: "I'd rather use it as leverage",
+            feedA: 'You open it just to check one thing',
+            feedB: 'and before you know it an hour is gone',
+            stepsA: 'I try things out in practice,',
+            stepsB: 'what works I keep using',
+            talkA: "What worked for me I don't post here,",
+            talkB: "I'd rather talk about it",
+            worldA: 'You can talk to anyone in the world on here,',
+            worldB: 'and almost everyone just keeps scrolling',
+            swapsTitle: 'A few simple swaps',
+            swap1a: 'Scroll the feed',
+            swap1b: 'Trade ideas',
+            swap2a: 'Save and forget',
+            swap2b: 'Try it out',
+            swap3a: 'Watch everyone',
+            swap3b: 'Talk to someone',
+            swap4a: 'Kill time',
+            swap4b: 'Use it your way',
+            line3a: 'If you also want the internet to work in your favor instead of just killing time,',
+            line3b: "I think we'll get along",
+            contactTitle: 'Want to trade ideas?',
+            contactIntro: "If something here caught your attention, leave your contact and I'll talk to you.",
             name: 'Full name',
             email: 'Email',
             emailPlaceholder: 'you@example.com',
             ddi: 'Country and dialing code',
             phonePlaceholder: 'Your number',
-            send: 'I want to know',
+            send: 'Send it',
             sending: 'Sending...',
             note: 'Your details will only be used to contact you.',
             errName: 'Enter your first and last name.',
@@ -591,7 +586,7 @@
             errEmail: 'Check the email. Example: you@example.com',
             errPhoneBR: 'Enter the area code and number.',
             errPhone: 'Check the number.',
-            success: "Received. I'll take it from here.",
+            success: "Got it. We'll talk.",
             failure: "Couldn't send right now. Try again or message me on",
             rights: 'all rights reserved'
         },
@@ -600,39 +595,39 @@
             language: 'Idioma',
             backToTop: 'Volver arriba',
             scroll: 'Desliza',
-            line0a: 'Algunos solo pasan.',
-            line0b: 'Otros bajan hasta el final.',
-            line1a: 'Lo que ves aquí es solo la superficie,',
-            line1b: 'el resto no está a la vista',
-            line2a: 'Para la mayoría, esto es distracción;',
-            line2b: 'para algunos, es una palanca',
-            feedA: 'El feed fue hecho para que no salgas;',
-            feedB: 'pocos preguntan quién gana con eso',
-            stepsA: 'Existe un próximo escalón;',
-            stepsB: 'no aparece para quien solo mira',
-            talkA: 'Las conversaciones que lo cambian todo',
-            talkB: 'no ocurren en los comentarios',
-            worldA: 'Todos miran la misma pantalla;',
-            worldB: 'no todos ven lo mismo',
-            swapsTitle: 'Lo que cambia del otro lado',
-            swap1a: 'Ruido',
-            swap1b: 'Señal',
-            swap2a: 'Seguir',
-            swap2b: 'Liderar',
-            swap3a: 'Aparecer',
-            swap3b: 'Ser recordado',
-            swap4a: 'Perseguir',
-            swap4b: 'Ser buscado',
-            line3a: 'Lo que hago, no lo explico aquí;',
-            line3b: 'quien necesita saberlo, pregunta',
-            contactTitle: 'Pide acceso',
-            contactIntro: 'No bajaste hasta aquí por casualidad. Si quieres saber qué hay del otro lado, el próximo paso es tuyo.',
+            line0a: 'Internet debería servir para hacernos evolucionar,',
+            line0b: 'no para alienarnos',
+            line1a: 'Mira la cantidad de cosas que pasan por tu pantalla cada día,',
+            line1b: '¿cuánto de eso recuerdas ahora?',
+            line2a: 'La mayoría usa esto solo como distracción,',
+            line2b: 'yo prefiero usarlo como palanca',
+            feedA: 'Entras solo para ver una cosa',
+            feedB: 'y cuando te das cuenta ya pasó una hora',
+            stepsA: 'Yo pruebo las cosas en la práctica,',
+            stepsB: 'lo que funciona lo sigo usando',
+            talkA: 'Lo que me funcionó no lo publico aquí,',
+            talkB: 'prefiero conversarlo',
+            worldA: 'Por aquí puedes hablar con cualquier persona del mundo,',
+            worldB: 'y casi todos solo siguen deslizando la pantalla',
+            swapsTitle: 'Unos cambios simples',
+            swap1a: 'Deslizar sin parar',
+            swap1b: 'Hablar de ideas',
+            swap2a: 'Guardar y olvidar',
+            swap2b: 'Probarlo de verdad',
+            swap3a: 'Mirar a todos',
+            swap3b: 'Hablar con alguien',
+            swap4a: 'Perder el tiempo',
+            swap4b: 'Usarlo a tu favor',
+            line3a: 'Si tú también quieres usar la red a tu favor en vez de solo perder el tiempo,',
+            line3b: 'creo que nos vamos a entender',
+            contactTitle: '¿Hablamos de ideas?',
+            contactIntro: 'Si algo de aquí te llamó la atención, deja tu contacto y yo te hablo.',
             name: 'Nombre completo',
             email: 'Correo electrónico',
             emailPlaceholder: 'tu@ejemplo.com',
             ddi: 'País y prefijo',
             phonePlaceholder: 'Tu número',
-            send: 'Quiero saber',
+            send: 'Mandar',
             sending: 'Enviando...',
             note: 'Tus datos se usarán únicamente para contactarte.',
             errName: 'Escribe tu nombre y apellido.',
@@ -641,7 +636,7 @@
             errEmail: 'Revisa el correo. Ejemplo: tu@ejemplo.com',
             errPhoneBR: 'Escribe el código de área y el número.',
             errPhone: 'Revisa el número.',
-            success: 'Recibido. Ahora me toca a mí.',
+            success: 'Lo recibí. Hablamos.',
             failure: 'No se pudo enviar ahora. Inténtalo de nuevo o escríbeme por',
             rights: 'todos los derechos reservados'
         }
@@ -846,10 +841,10 @@
         const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
         const canvas = document.getElementById('scene');
         const small = Math.min(innerWidth, innerHeight) < 600;
-        const renderer = new THREE.WebGLRenderer({ canvas, antialias: !small, powerPreference: 'high-performance' });
-        let ratio = Math.min(devicePixelRatio, small ? 1.5 : 1.75);
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+        let ratio = Math.min(devicePixelRatio, 2);
         renderer.setPixelRatio(ratio);
-        const NIGHT = new THREE.Color('#050608');
+        const NIGHT = new THREE.Color().setRGB(0.0196, 0.0235, 0.0314);
         renderer.setClearColor(NIGHT);
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 200);
@@ -864,7 +859,7 @@
             uRes: { value: new THREE.Vector2(1, 1) }
         };
         const noise = /* glsl */`
-            #define OCT ${small ? 3 : 5}
+            #define OCT ${small ? 4 : 5}
             float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
             float vnoise(vec2 p) {
                 vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -913,16 +908,20 @@
                     vec2 q = vP.xz * 1.7;
                     float e = 0.06;
                     float n0 = fbm(q), nx = fbm(q + vec2(e, 0.0)), nz = fbm(q + vec2(0.0, e));
-                    vec3 n = normalize(vN + vec3(n0 - nx, 0.0, n0 - nz) * 5.0);
+                    vec3 n = normalize(vN + vec3(n0 - nx, 0.0, n0 - nz) * 6.5);
                     vec3 toL = uLight - vP;
                     float d2 = dot(toL, toL);
                     float key = max(dot(n, normalize(toL)), 0.0) * 62.0 / (18.0 + d2);
                     float pool = exp(-dot(vP.xz, vP.xz) * 0.022);
                     float rim = max(dot(n, normalize(vec3(-0.5, 0.45, -0.7))), 0.0) * 0.42;
                     rim *= smoothstep(9.0, 26.0, length(vP.xz));
-                    float light = (key * uPower + pool * 0.8 * uPower + rim) * (0.55 + 0.6 * n0);
+                    float light = (key * uPower + pool * 0.34 * uPower + rim) * (0.55 + 0.6 * n0);
                     vec3 col = mix(vec3(0.10, 0.115, 0.14), vec3(0.80, 0.86, 0.88), clamp(light, 0.0, 1.0)) * light;
-                    col = pow(col, vec3(0.62)) * 0.92;
+                    col = pow(col, vec3(0.74)) * 0.95;
+                    // brilho molhado: reflexo da luz nas irregularidades
+                    vec3 toEye = normalize(cameraPosition - vP);
+                    float wet = pow(max(dot(n, normalize(normalize(toL) + toEye)), 0.0), 70.0) * 210.0 / (20.0 + d2);
+                    col += vec3(0.66, 0.80, 1.0) * wet * uPower * (0.5 + n0) * mix(1.0, 0.35, uContour);
                     float h = vP.y * 1.5 + n0 * 0.35;
                     float line = 1.0 - smoothstep(0.0, 1.6, abs(fract(h) - 0.5) / fwidth(h));
                     float near = exp(-vD * 0.018);
@@ -937,7 +936,7 @@
         })));
 
         // Partículas: três formas, misturadas pela rolagem
-        const total = small ? 14000 : 34000;
+        const total = small ? 22000 : 44000;
         await document.fonts.load('600 300px "Host Grotesk"').catch(() => {});
         // Desenho em 2D vira lista de pontos centrada na origem
         const trace = (width, draw) => {
@@ -1053,7 +1052,6 @@
         const points = new THREE.Points(dust, new THREE.ShaderMaterial({
             uniforms: dustUniforms,
             transparent: true,
-            depthWrite: false,
             vertexShader: `
                 attribute vec3 aSign, aLoop, aSteps, aTalk, aGlobe, aColumn; attribute vec4 aSeed;
                 uniform float uTime, uToSign, uForm, uToColumn, uTurn, uSize; uniform vec3 uMouse, uWave; uniform vec2 uPush;
@@ -1097,7 +1095,7 @@
                     gl_PointSize = uSize * big / -mv.z;
                     vSpin = aSeed.w * 6.28 + t * (aSeed.x - 0.5) * 1.6;
                     vec3 out_ = normalize(p + 0.001);
-                    vShade = 0.34 + 0.66 * clamp(dot(out_, normalize(vec3(-0.3, 0.75, 0.6))) * 0.6 + 0.45, 0.0, 1.0) * (0.55 + 0.45 * aSeed.y);
+                    vShade = 0.22 + 0.78 * clamp(dot(out_, normalize(vec3(-0.3, 0.75, 0.6))) * 0.6 + 0.45, 0.0, 1.0) * (0.55 + 0.45 * aSeed.y);
                     vShade = mix(vShade, 0.62 + 0.38 * aSeed.y, max(m1, m2));
                     vBlue = step(0.955, aSeed.y);
                     vFade = mix(1.0, smoothstep(0.0, 0.06, lift) * (1.0 - smoothstep(0.7, 1.0, lift)), m2) * smoothstep(0.4, 3.0, -mv.z);
@@ -1105,30 +1103,41 @@
             fragmentShader: `
                 varying float vShade, vSpin, vBlue, vFade; uniform float uCalm;
                 void main() {
-                    vec2 p = gl_PointCoord - 0.5;
-                    p = mat2(cos(vSpin), -sin(vSpin), sin(vSpin), cos(vSpin)) * p;
-                    p.y *= 1.55;
-                    float d = length(p);
-                    float a = 1.0 - smoothstep(0.38, 0.5, d);
-                    if (a < 0.02) discard;
-                    vec3 col = mix(vec3(0.82, 0.88, 0.92) * vShade * (0.75 - p.y * 0.9), vec3(0.16, 0.26, 1.0) * 1.5, vBlue);
-                    gl_FragColor = vec4(col, a * vFade * uCalm);
+                    // cada ponto é uma pedra polida: normal de esfera achatada e reflexo de estúdio
+                    mat2 spin = mat2(cos(vSpin), -sin(vSpin), sin(vSpin), cos(vSpin));
+                    vec2 p = spin * (gl_PointCoord - 0.5) * 2.1;
+                    p.y *= 1.5;
+                    float d = dot(p, p);
+                    float a = 1.0 - smoothstep(0.82, 1.0, d);
+                    if (a < 0.3) discard;
+                    vec3 n = vec3(p * spin, sqrt(max(0.0, 1.0 - d)));
+                    n.y = -n.y;
+                    vec3 r = vec3(2.0 * n.z * n.xy, 2.0 * n.z * n.z - 1.0);
+                    float sky = smoothstep(-0.05, 0.6, r.y) + 0.35 * smoothstep(0.55, 0.9, -r.x) * step(r.y, 0.3);
+                    float spark = pow(max(dot(r, normalize(vec3(-0.35, 0.75, 0.55))), 0.0), 26.0);
+                    float edge = pow(1.0 - n.z, 3.0);
+                    vec3 steel = mix(vec3(0.075, 0.085, 0.11), vec3(0.98, 1.06, 1.16), sky) * vShade;
+                    steel += vec3(1.0, 1.05, 1.15) * spark * 3.2 * vShade + vec3(0.12, 0.20, 0.55) * edge * 0.5;
+                    vec3 gem = vec3(0.10, 0.20, 1.0) * (0.9 + sky * 1.3) + vec3(0.7, 0.8, 1.0) * spark;
+                    gl_FragColor = vec4(mix(steel, gem, vBlue), a * vFade * uCalm);
                 }`
         }));
         points.frustumCulled = false;
         scene.add(points);
 
         // Brilho atrás das partículas e feixe da coluna
-        const glowMaterial = (body) => new THREE.ShaderMaterial({
+        const glowMaterial = (body, tint = '0.62, 0.72, 0.80') => new THREE.ShaderMaterial({
             uniforms: { uPower: { value: 0 } },
-            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
             vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-            fragmentShader: `varying vec2 vUv; uniform float uPower; void main() { vec2 p = vUv * 2.0 - 1.0; ${body} gl_FragColor = vec4(vec3(0.62, 0.72, 0.80) * a * uPower, 1.0); }`
+            fragmentShader: `varying vec2 vUv; uniform float uPower; void main() { vec2 p = vUv * 2.0 - 1.0; ${body} gl_FragColor = vec4(vec3(${tint}) * a * uPower, 1.0); }`
         });
-        const halo = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), glowMaterial('float a = pow(max(0.0, 1.0 - length(p)), 2.6);'));
+        const halo = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), glowMaterial('float a = pow(max(0.0, 1.0 - length(p)), 2.6);', '0.30, 0.46, 0.95'));
         halo.position.set(0, 6.6, -1.5);
         const beam = new THREE.Mesh(new THREE.PlaneGeometry(9, 36), glowMaterial('float a = (exp(-p.x * p.x * 160.0) * 0.8 + exp(-p.x * p.x * 12.0) * 0.22) * (1.0 - smoothstep(0.1, 1.0, p.y)) * smoothstep(-1.0, -0.86, p.y);'));
         beam.position.set(0, 18, -0.4);
+        halo.renderOrder = -1; // atrás das partículas
+        beam.renderOrder = 1; // a luz passa por cima
         scene.add(halo, beam);
 
         // Câmera: posição, alvo e estado da cena em cada tela de rolagem
@@ -1161,6 +1170,59 @@
         };
 
         // Mouse e dedo: afastam as partículas, soltam uma onda e acendem o relevo
+        // Acabamento: a luz forte transborda em volta (bloom), contraste de filme e grão fino
+        const buffer = (samples = 0) => new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples, depthBuffer: samples > 0 });
+        const frame = buffer(small ? 2 : 4);
+        const mips = [buffer(), buffer(), buffer(), buffer(), buffer()];
+        const flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const pass = (fragment, extra = {}) => {
+            const material = new THREE.ShaderMaterial({
+                uniforms: { uMap: { value: null }, uStep: { value: new THREE.Vector2() }, uGlow: { value: null }, uTime: shared.uTime, uFirst: { value: 0 } },
+                vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+                fragmentShader: `varying vec2 vUv; uniform sampler2D uMap, uGlow; uniform vec2 uStep; uniform float uTime, uFirst; ${fragment}`,
+                depthTest: false, depthWrite: false, ...extra
+            });
+            const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+            quad.frustumCulled = false;
+            const run = (target, map) => {
+                material.uniforms.uMap.value = map.texture;
+                material.uniforms.uStep.value.set(1 / map.width, 1 / map.height);
+                renderer.setRenderTarget(target);
+                renderer.render(quad, flat);
+            };
+            run.first = (v) => { material.uniforms.uFirst.value = v; };
+            run.glow = (map) => { material.uniforms.uGlow.value = map.texture; };
+            return run;
+        };
+        const shrink = pass(`
+            vec3 tap(vec2 o) { vec3 c = min(texture2D(uMap, vUv + o * uStep).rgb, vec3(4.0)); float l = max(c.r, max(c.g, c.b)); return uFirst > 0.5 ? c * smoothstep(0.55, 1.1, l) : c; }
+            void main() { gl_FragColor = vec4(tap(vec2(0.0)) * 0.5 + (tap(vec2(-1.0)) + tap(vec2(1.0)) + tap(vec2(1.0, -1.0)) + tap(vec2(-1.0, 1.0))) * 0.125, 1.0); }`);
+        const grow = pass(`
+            vec3 tap(float x, float y) { return texture2D(uMap, vUv + vec2(x, y) * uStep).rgb; }
+            void main() { gl_FragColor = vec4((tap(-1.0, 0.0) + tap(1.0, 0.0) + tap(0.0, -1.0) + tap(0.0, 1.0)) / 12.0 * 2.0 + (tap(-1.0, -1.0) + tap(1.0, 1.0) + tap(1.0, -1.0) + tap(-1.0, 1.0)) / 12.0, 1.0); }`,
+            { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor, transparent: true });
+        const finish = pass(`
+            void main() {
+                vec3 c = texture2D(uMap, vUv).rgb + texture2D(uGlow, vUv).rgb * 0.34;
+                c *= 1.08;
+                c = clamp((c * (2.51 * c + 0.03)) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0);
+                vec2 v = vUv - 0.5;
+                c *= 1.0 - dot(v, v) * 0.55;
+                float grain = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 61.0, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+                gl_FragColor = vec4(c + grain * 0.012, 1.0);
+            }`);
+        const develop = () => {
+            shrink.first(1);
+            shrink(mips[0], frame);
+            shrink.first(0);
+            for (let i = 1; i < mips.length; i++) shrink(mips[i], mips[i - 1]);
+            renderer.autoClear = false;
+            for (let i = mips.length - 1; i > 0; i--) grow(mips[i - 1], mips[i]);
+            renderer.autoClear = true;
+            finish.glow(mips[0]);
+            finish(null, frame);
+        };
+
         const pointer = { x: 0, y: 0, sx: 0, sy: 0, mx: 0, my: 0, force: 0, held: false, touch: false, wave: null };
         const aim = (spot, touch) => {
             pointer.x = (spot.clientX / canvas.clientWidth) * 2 - 1;
@@ -1191,7 +1253,9 @@
             camera.aspect = w / h;
             camera.fov = w / h > 1 ? 40 : Math.min(66, 40 / Math.sqrt(w / h) * 1.05);
             camera.updateProjectionMatrix();
-            renderer.getDrawingBufferSize(shared.uRes.value);
+            const full = renderer.getDrawingBufferSize(shared.uRes.value);
+            frame.setSize(full.x, full.y);
+            mips.forEach((mip, i) => mip.setSize(Math.max(2, full.x >> (i + 1)), Math.max(2, full.y >> (i + 1))));
             dustUniforms.uSize.value = h * ratio * 0.19 * (40 / camera.fov);
         };
 
@@ -1213,8 +1277,8 @@
             dustUniforms.uToColumn.value = column_;
             dustUniforms.uTurn.value = turn + pointer.sx * 0.25;
             halo.material.uniforms.uPower.value = 0.26 * power * (1 - column_ * 0.6) * shared.uDim.value;
-            const calm = 1 - 0.75 * Math.min(1, Math.max(0, s - 14.1));
-            beam.material.uniforms.uPower.value = 0.8 * column_ * calm;
+            const calm = 1 - 0.85 * Math.min(1, Math.max(0, s - 14.1));
+            beam.material.uniforms.uPower.value = 1.25 * column_ * calm;
             dustUniforms.uCalm.value = calm;
             halo.quaternion.copy(camera.quaternion);
             beam.rotation.y = Math.atan2(camera.position.x, camera.position.z);
@@ -1233,7 +1297,9 @@
                 }
             }
             dustUniforms.uWave.value.z = typeof pointer.wave === 'number' ? time - pointer.wave : 9;
+            renderer.setRenderTarget(frame);
             renderer.render(scene, camera);
+            develop();
         };
 
         if (!journey.animated) {
@@ -1242,15 +1308,24 @@
             return;
         }
         const began = performance.now();
-        let before = began, slow = 0;
+        // Aparelho lento: baixa a resolução só se isso deixar a cena mais fluida.
+        // No modo de pouca energia o navegador trava em 30 quadros e baixar não adianta.
+        const sharpest = ratio, softest = Math.min(ratio, small ? 1.4 : 1);
+        let before = began, frames = 0, spent = 0, previous = 0, settled = false;
+        const setRatio = (value) => { ratio = value; renderer.setPixelRatio(ratio); sizeW = 0; };
         const loop = (now) => {
-            // aparelho lento: baixa a resolução da cena, não a fluidez
-            slow = now - before > 26 ? slow + 1 : Math.max(0, slow - 1);
+            const gap = now - before;
             before = now;
-            if (slow > 45 && ratio > 0.8) {
-                ratio = Math.max(0.8, ratio * 0.8);
-                renderer.setPixelRatio(ratio);
-                sizeW = slow = 0;
+            if (!settled && gap < 250 && now - began > 1500) {
+                frames++;
+                spent += gap;
+                if (frames === 50) {
+                    const average = spent / frames;
+                    frames = spent = 0;
+                    if (previous && average > previous * 0.88) { setRatio(sharpest); settled = true; }
+                    else if (average > 24 && ratio > softest) { previous = average; setRatio(Math.max(softest, ratio * 0.8)); }
+                    else previous = 0;
+                }
             }
             render((now - began) / 1000, journey.state.at);
             requestAnimationFrame(loop);
