@@ -175,17 +175,17 @@
             display: grid;
             gap: 2rem;
             padding: 6rem 0;
-            font-size: clamp(1.7rem, 3.9vw, 5rem);
+            font-size: clamp(1.4rem, 2.9vw, 3.6rem);
             line-height: 1.16;
             letter-spacing: -0.02em;
         }
-        .phrase p { max-width: 9.5em; }
+        .phrase p { max-width: 11em; text-wrap: balance; }
         .phrase p:last-child { justify-self: end; text-align: right; font-style: italic; }
         .phrase--caps { text-transform: uppercase; }
         .phrase--long p:last-child { max-width: 19em; }
         .crosses { display: none; }
 
-        .js .journey { height: 750vh; }
+        .js .journey { height: 1510vh; }
         .js .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
         .js .stage::before {
             content: '';
@@ -221,6 +221,45 @@
         .crosses i::before { left: 5px; width: 1px; height: 11px; }
         .crosses i::after { top: 5px; width: 11px; height: 1px; }
 
+        /* Trocas */
+        .swaps { position: relative; overflow-x: clip; padding: 24vh var(--gutter) 14vh; }
+        .swaps__title { margin-bottom: clamp(2rem, 7vh, 4.5rem); font-size: 1.15rem; font-weight: 400; }
+        .swaps ul { list-style: none; }
+        .swap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: baseline;
+            padding: 0.16em 0;
+            font-size: clamp(2.4rem, 6vw, 7rem);
+            line-height: 1.08;
+            letter-spacing: -0.045em;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+        }
+        .swap:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
+        .swap s {
+            position: relative;
+            justify-self: start;
+            text-decoration: none;
+            color: rgba(255, 255, 255, calc(1 - 0.5 * var(--go, 1)));
+        }
+        .swap s::after {
+            content: '';
+            position: absolute;
+            left: -0.04em;
+            right: -0.08em;
+            top: 56%;
+            height: 0.055em;
+            background: #5b6cff;
+            transform: scaleX(var(--go, 1));
+            transform-origin: 0 50%;
+        }
+        .swap strong {
+            font-weight: 400;
+            font-style: italic;
+            opacity: var(--go, 1);
+            transform: translateX(calc((1 - var(--go, 1)) * 30vw));
+        }
+
         /* Contato */
         .contact {
             position: relative;
@@ -229,7 +268,7 @@
             padding: clamp(7rem, 18vh, 11rem) var(--gutter) clamp(6rem, 16vh, 10rem);
         }
         .contact__title {
-            font-size: clamp(3rem, 12vw, 15rem);
+            font-size: clamp(2.5rem, 8.6vw, 10rem);
             font-weight: 400;
             line-height: 0.98;
             letter-spacing: -0.045em;
@@ -298,7 +337,7 @@
         .footer__link {
             grid-column: 1 / -1;
             justify-self: start;
-            font-size: 24.5vw;
+            font-size: clamp(3.4rem, 11vw, 11rem);
             line-height: 1;
             letter-spacing: -0.055em;
             text-decoration: none;
@@ -318,13 +357,15 @@
             .js .phrase p:first-child { top: 6rem; }
             .js .phrase--caps p:first-child { top: 6rem; bottom: auto; }
             .contact__title .word + .word { margin-left: 0; }
+            .swap { grid-template-columns: 1fr; font-size: 11.5vw; }
+            .swap strong { justify-self: end; margin-top: -0.12em; }
             .contact__ddi { padding: 0 0.85rem; }
             .contact__field input { padding: 0 1rem; }
             .contact__body { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
         }
         /* Sem animação: a cena fica parada e discreta atrás do texto */
         html:not(.js) #scene { opacity: 0.35; }
-        html:not(.js) .mark { max-width: 100%; font-size: 22vw; }
+        html:not(.js) .mark { max-width: 100%; font-size: 19vw; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -369,11 +410,38 @@
                 <p data-i18n="line2a">A maioria usa isso aqui só como distração;</p>
                 <p data-i18n="line2b">eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática</p>
             </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="feedA">O feed não tem fim,</p>
+                <p data-i18n="feedB">mas a sua atenção tem</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="stepsA">Uma ideia aplicada hoje</p>
+                <p data-i18n="stepsB">vale mais que cem salvas para depois</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="talkA">Por trás de cada @ existe uma pessoa,</p>
+                <p data-i18n="talkB">e uma boa conversa pode mudar o seu caminho</p>
+            </div>
+            <div class="phrase phrase--long">
+                <p data-i18n="worldA">O mundo inteiro cabe na sua tela;</p>
+                <p data-i18n="worldB">escolha o que entra na sua cabeça</p>
+            </div>
             <div class="phrase">
                 <p data-i18n="line3a">Se você também quer usar a rede a seu favor em vez de só gastar tempo,</p>
                 <p data-i18n="line3b">está no lugar certo</p>
             </div>
         </div>
+    </section>
+
+    <!-- Trocas: o hábito é riscado e o novo entra -->
+    <section class="swaps">
+        <h2 class="swaps__title" data-i18n="swapsTitle">Trocas que valem a pena</h2>
+        <ul>
+            <li class="swap"><s data-i18n="swap1a">Rolar</s><strong data-i18n="swap1b">Escolher</strong></li>
+            <li class="swap"><s data-i18n="swap2a">Consumir</s><strong data-i18n="swap2b">Criar</strong></li>
+            <li class="swap"><s data-i18n="swap3a">Acumular</s><strong data-i18n="swap3b">Praticar</strong></li>
+            <li class="swap"><s data-i18n="swap4a">Comparar</s><strong data-i18n="swap4b">Conversar</strong></li>
+        </ul>
     </section>
 
     <!-- Formulário de contato: envia as respostas por email via FormSubmit -->
@@ -438,6 +506,23 @@
             line1b: 'não para alienar',
             line2a: 'A maioria usa isso aqui só como distração;',
             line2b: 'eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática',
+            feedA: 'O feed não tem fim,',
+            feedB: 'mas a sua atenção tem',
+            stepsA: 'Uma ideia aplicada hoje',
+            stepsB: 'vale mais que cem salvas para depois',
+            talkA: 'Por trás de cada @ existe uma pessoa,',
+            talkB: 'e uma boa conversa pode mudar o seu caminho',
+            worldA: 'O mundo inteiro cabe na sua tela;',
+            worldB: 'escolha o que entra na sua cabeça',
+            swapsTitle: 'Trocas que valem a pena',
+            swap1a: 'Rolar',
+            swap1b: 'Escolher',
+            swap2a: 'Consumir',
+            swap2b: 'Criar',
+            swap3a: 'Acumular',
+            swap3b: 'Praticar',
+            swap4a: 'Comparar',
+            swap4b: 'Conversar',
             line3a: 'Se você também quer usar a rede a seu favor em vez de só gastar tempo,',
             line3b: 'está no lugar certo',
             contactTitle: 'Vamos conversar',
@@ -470,6 +555,23 @@
             line1b: 'not numb us',
             line2a: 'Most people use it only as a distraction;',
             line2b: 'I prefer to use it as leverage for my own growth and to share ideas that work in practice',
+            feedA: 'The feed never ends,',
+            feedB: 'but your attention does',
+            stepsA: 'One idea put to use today',
+            stepsB: 'is worth more than a hundred saved for later',
+            talkA: 'Behind every @ there is a person,',
+            talkB: 'and a good conversation can change your path',
+            worldA: 'The whole world fits on your screen;',
+            worldB: 'choose what gets into your head',
+            swapsTitle: 'Trades worth making',
+            swap1a: 'Scroll',
+            swap1b: 'Choose',
+            swap2a: 'Consume',
+            swap2b: 'Create',
+            swap3a: 'Collect',
+            swap3b: 'Practice',
+            swap4a: 'Compare',
+            swap4b: 'Connect',
             line3a: 'If you also want the internet to work in your favor instead of just killing time,',
             line3b: 'you are in the right place',
             contactTitle: "Let's talk",
@@ -502,6 +604,23 @@
             line1b: 'no para alienarnos',
             line2a: 'La mayoría lo usa solo como distracción;',
             line2b: 'yo prefiero usarlo como palanca para mi desarrollo personal y para compartir ideas que funcionan en la práctica',
+            feedA: 'El feed no tiene fin,',
+            feedB: 'pero tu atención sí',
+            stepsA: 'Una idea aplicada hoy',
+            stepsB: 'vale más que cien guardadas para después',
+            talkA: 'Detrás de cada @ hay una persona,',
+            talkB: 'y una buena conversación puede cambiar tu camino',
+            worldA: 'El mundo entero cabe en tu pantalla;',
+            worldB: 'elige lo que entra en tu cabeza',
+            swapsTitle: 'Cambios que valen la pena',
+            swap1a: 'Deslizar',
+            swap1b: 'Elegir',
+            swap2a: 'Consumir',
+            swap2b: 'Crear',
+            swap3a: 'Acumular',
+            swap3b: 'Practicar',
+            swap4a: 'Comparar',
+            swap4b: 'Conversar',
             line3a: 'Si tú también quieres usar la red a tu favor en vez de solo perder el tiempo,',
             line3b: 'estás en el lugar correcto',
             contactTitle: 'Hablemos',
@@ -579,6 +698,7 @@
         const hint = document.getElementById('hint');
         const phrases = [...document.querySelectorAll('.phrase')];
         const contactTitle = document.getElementById('contactTitle');
+        const swaps = [...document.querySelectorAll('.swap')];
         const card = document.getElementById('contactCard');
         const footer = document.getElementById('footer');
         const bar = document.getElementById('progressBar');
@@ -586,7 +706,7 @@
         const ease = (v) => 1 - (1 - v) ** 3;
 
         // Trechos de cada frase, em telas de rolagem
-        const ranges = [[0.65, 2.45], [2.45, 4.55], [4.55, 6.5]];
+        const ranges = [[0.65, 2.45], [2.45, 4.55], [4.55, 6.45], [6.45, 8.35], [8.35, 10.25], [10.25, 12.15], [12.15, 14.1]];
         let words = [];
         let titleWords = [];
         const state = { at: 0, target: 0 };
@@ -609,7 +729,7 @@
             letters.forEach((el) => { el.style.transform = ''; });
             const width = letters.at(-1).getBoundingClientRect().right - letters[0].getBoundingClientRect().left;
             const gutter = parseFloat(getComputedStyle(mark.parentElement).paddingLeft);
-            mark.style.fontSize = `${parseFloat(getComputedStyle(mark).fontSize) * (innerWidth - 2 * gutter) / width}px`;
+            mark.style.fontSize = `${parseFloat(getComputedStyle(mark).fontSize) * (innerWidth - 2 * gutter) * 0.78 / width}px`;
             words = phrases.map((phrase) => [...phrase.children].map((p) => {
                 const spans = splitWords(p);
                 const tops = [...new Set(spans.map((s) => s.offsetTop))];
@@ -632,7 +752,7 @@
             });
             mark.style.visibility = s > 1.2 ? 'hidden' : 'visible';
             // o sombreado do texto some antes de o palco sair da tela
-            mark.parentElement.style.setProperty('--shade', 1 - clamp((s - 5.6) / 0.8));
+            mark.parentElement.style.setProperty('--shade', 1 - clamp((s - 13.2) / 0.8));
             hint.style.opacity = 1 - clamp(s / 0.25);
 
             phrases.forEach((phrase, n) => {
@@ -645,6 +765,11 @@
                     el.style.transform = `translate3d(${(1 - enter) * vw * 0.5 - leave * vw * 0.9}px, 0, 0)`;
                     el.style.opacity = enter * (1 - leave);
                 }));
+            });
+
+            swaps.forEach((row) => {
+                const go = ease(clamp((vh * 0.82 - row.getBoundingClientRect().top) / (vh * 0.34)));
+                row.style.setProperty('--go', go);
             });
 
             const rect = contactTitle.getBoundingClientRect();
@@ -732,7 +857,9 @@
             uLight: { value: new THREE.Vector3(0, 7, 0) },
             uPower: { value: 1 },
             uContour: { value: 0 },
-            uDim: { value: 1 }
+            uDim: { value: 1 },
+            uSpot: { value: new THREE.Vector3(0.5, 0.5, 0) }, // toque na tela: x, y, força
+            uRes: { value: new THREE.Vector2(1, 1) }
         };
         const noise = /* glsl */`
             #define OCT ${small ? 3 : 5}
@@ -777,7 +904,7 @@
                 void main() { vP = position; vN = normal; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
             fragmentShader: `${noise}
                 varying vec3 vP; varying vec3 vN; varying float vD;
-                uniform vec3 uLight; uniform float uPower, uContour, uDim;
+                uniform vec3 uLight, uSpot; uniform vec2 uRes; uniform float uPower, uContour, uDim;
                 void main() {
                     vec2 q = vP.xz * 1.7;
                     float e = 0.06;
@@ -796,7 +923,10 @@
                     float line = 1.0 - smoothstep(0.0, 1.6, abs(fract(h) - 0.5) / fwidth(h));
                     float near = exp(-vD * 0.018);
                     vec3 lines = mix(vec3(0.62, 0.68, 0.78), vec3(0.22, 0.31, 1.0), smoothstep(2.0, 7.0, vP.y)) * line * near;
-                    col = col * mix(1.0, 0.28, uContour) + lines * uContour * 0.8;
+                    vec2 far = (gl_FragCoord.xy / uRes - uSpot.xy) * uRes / min(uRes.x, uRes.y);
+                    float spot = exp(-dot(far, far) * 9.0) * uSpot.z;
+                    col = col * mix(1.0, 0.28, uContour) * (1.0 + spot * 1.6) + lines * uContour * 0.8;
+                    col += (vec3(0.30, 0.42, 1.0) * line * 0.9 + vec3(0.05, 0.07, 0.16) * (0.4 + n0)) * spot;
                     col = mix(vec3(0.0196, 0.0235, 0.0314), col, exp(-pow(vD * 0.0135, 2.0)));
                     gl_FragColor = vec4(col * uDim, 1.0);
                 }`
@@ -805,21 +935,78 @@
         // Partículas: três formas, misturadas pela rolagem
         const total = small ? 14000 : 34000;
         await document.fonts.load('600 300px "Host Grotesk"').catch(() => {});
-        const glyph = document.createElement('canvas');
-        glyph.width = glyph.height = 320;
-        const g = glyph.getContext('2d', { willReadFrequently: true });
-        g.font = '600 300px "Host Grotesk", Arial, sans-serif';
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.fillText('@', 160, 160);
-        const px = g.getImageData(0, 0, 320, 320).data;
-        const spots = [];
-        let minX = 320, maxX = 0, minY = 320, maxY = 0;
-        for (let y = 0; y < 320; y++) for (let x = 0; x < 320; x++) if (px[(y * 320 + x) * 4 + 3] > 128) {
-            spots.push([x, y]);
-            minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
-        }
-        const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, unit = 7.4 / (maxX - minX);
+        // Desenho em 2D vira lista de pontos centrada na origem
+        const trace = (width, draw) => {
+            const sheet = document.createElement('canvas');
+            sheet.width = sheet.height = 320;
+            const g = sheet.getContext('2d', { willReadFrequently: true });
+            draw(g);
+            const px = g.getImageData(0, 0, 320, 320).data;
+            const spots = [];
+            let minX = 320, maxX = 0, minY = 320, maxY = 0;
+            for (let y = 0; y < 320; y++) for (let x = 0; x < 320; x++) if (px[(y * 320 + x) * 4 + 3] > 128) {
+                spots.push([x, y]);
+                minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y);
+            }
+            const unit = width / (maxX - minX);
+            return () => {
+                const [x, y] = spots[Math.floor(Math.random() * spots.length)];
+                return [(x + Math.random() - (minX + maxX) / 2) * unit, ((minY + maxY) / 2 - y - Math.random()) * unit, (Math.random() - 0.5) * 1.1];
+            };
+        };
+        const onSign = trace(7.4, (g) => {
+            g.font = '600 300px "Host Grotesk", Arial, sans-serif';
+            g.textAlign = 'center';
+            g.textBaseline = 'middle';
+            g.fillText('@', 160, 160);
+        });
+        // dois balões de conversa
+        const onTalk = trace(8, (g) => {
+            const bubble = (x, y, w, h, tail) => {
+                g.beginPath();
+                g.roundRect(x, y, w, h, 30);
+                g.moveTo(tail - 16, y + h - 6);
+                g.lineTo(tail + (tail < 160 ? -22 : 22), y + h + 34);
+                g.lineTo(tail + 16, y + h - 6);
+                g.closePath();
+            };
+            bubble(14, 30, 188, 116, 62);
+            g.fill();
+            g.globalCompositeOperation = 'destination-out';
+            [68, 108, 148].forEach((x) => { g.beginPath(); g.arc(x, 88, 11, 0, 7); g.fill(); });
+            bubble(108, 134, 200, 124, 258);
+            g.lineWidth = 26;
+            g.stroke();
+            g.fill();
+            g.globalCompositeOperation = 'source-over';
+            g.lineWidth = 17;
+            g.stroke();
+            g.globalCompositeOperation = 'destination-out';
+            g.beginPath(); g.roundRect(116.5, 142.5, 183, 107, 22); g.fill();
+            g.globalCompositeOperation = 'source-over';
+            [[142, 178, 130], [142, 208, 84]].forEach(([x, y, w]) => { g.beginPath(); g.roundRect(x, y, w, 13, 6); g.fill(); });
+        });
+        // escada: cinco degraus, pontos nas faces
+        const onSteps = () => {
+            const i = Math.floor(Math.sqrt(Math.random()) * 5);
+            const size = [1.42, (i + 1) * 1.3, 2.2];
+            const at = size.map((v) => (Math.random() - 0.5) * v);
+            const side = Math.random();
+            const axis = side < 0.42 ? 2 : side < 0.72 ? 1 : 0;
+            at[axis] = (axis === 1 || Math.random() < 0.6 ? 0.5 : -0.5) * size[axis];
+            return [at[0] + (i - 2) * 1.5, at[1] + size[1] / 2 - 3.4, at[2]];
+        };
+        // globo: meridianos, paralelos e alguns pontos soltos
+        const onGlobe = () => {
+            let lat = Math.asin(2 * Math.random() - 1), lon = Math.random() * Math.PI * 2;
+            const kind = Math.random();
+            if (kind < 0.42) lat = (Math.round(lat / (Math.PI / 8)) * Math.PI) / 8;
+            else if (kind < 0.84) lon = (Math.round(lon / (Math.PI / 6)) * Math.PI) / 6;
+            const rad = 3.75 + (Math.random() - 0.5) * 0.16;
+            return [Math.cos(lat) * Math.cos(lon) * rad, Math.sin(lat) * rad, Math.cos(lat) * Math.sin(lon) * rad];
+        };
+        const array = () => new Float32Array(total * 3);
+        const loop8 = array(), steps = array(), talk = array(), globe = array();
         const cloud = new Float32Array(total * 3), sign = new Float32Array(total * 3), column = new Float32Array(total * 3), seed = new Float32Array(total * 4);
         for (let i = 0; i < total; i++) {
             const r = Math.random, a = r() * Math.PI * 2;
@@ -833,8 +1020,13 @@
                 if (clump > 0.5 + rad * 0.022 + r() * 0.05) break;
             }
             cloud.set(c, i * 3);
-            const [sx, sy] = spots[Math.floor(r() * spots.length)];
-            sign.set([(sx + r() - cx) * unit, -(sy + r() - cy) * unit, (r() - 0.5) * 1.1], i * 3);
+            sign.set(onSign(), i * 3);
+            // no oito, a posição é a fase do percurso mais o desvio dentro do tubo
+            const tube = 0.62 * Math.sqrt(r());
+            loop8.set([r() * Math.PI * 2, Math.cos(a) * tube, Math.sin(a) * tube], i * 3);
+            steps.set(onSteps(), i * 3);
+            talk.set(onTalk(), i * 3);
+            globe.set(onGlobe(), i * 3);
             const w = 0.12 + 1.1 * r() ** 3;
             column.set([Math.cos(a) * w, r(), Math.sin(a) * w], i * 3);
             seed.set([r(), r(), r(), r()], i * 4);
@@ -842,20 +1034,25 @@
         const dust = new THREE.BufferGeometry();
         dust.setAttribute('position', new THREE.BufferAttribute(cloud, 3));
         dust.setAttribute('aSign', new THREE.BufferAttribute(sign, 3));
+        dust.setAttribute('aLoop', new THREE.BufferAttribute(loop8, 3));
+        dust.setAttribute('aSteps', new THREE.BufferAttribute(steps, 3));
+        dust.setAttribute('aTalk', new THREE.BufferAttribute(talk, 3));
+        dust.setAttribute('aGlobe', new THREE.BufferAttribute(globe, 3));
         dust.setAttribute('aColumn', new THREE.BufferAttribute(column, 3));
         dust.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
         const dustUniforms = {
             ...shared,
-            uToSign: { value: 0 }, uToColumn: { value: 0 }, uTurn: { value: 0 },
-            uSize: { value: 1 }, uCalm: { value: 1 }, uMouse: { value: new THREE.Vector3(99, 99, 0) }
+            uToSign: { value: 0 }, uForm: { value: 0 }, uToColumn: { value: 0 }, uTurn: { value: 0 },
+            uSize: { value: 1 }, uCalm: { value: 1 }, uMouse: { value: new THREE.Vector3(99, 99, 0) },
+            uPush: { value: new THREE.Vector2(0, 0.7) }, uWave: { value: new THREE.Vector3(99, 99, 9) }
         };
         const points = new THREE.Points(dust, new THREE.ShaderMaterial({
             uniforms: dustUniforms,
             transparent: true,
             depthWrite: false,
             vertexShader: `
-                attribute vec3 aSign, aColumn; attribute vec4 aSeed;
-                uniform float uTime, uToSign, uToColumn, uTurn, uSize; uniform vec3 uMouse;
+                attribute vec3 aSign, aLoop, aSteps, aTalk, aGlobe, aColumn; attribute vec4 aSeed;
+                uniform float uTime, uToSign, uForm, uToColumn, uTurn, uSize; uniform vec3 uMouse, uWave; uniform vec2 uPush;
                 varying float vShade, vSpin, vBlue, vFade;
                 float late(float t, float s) { return smoothstep(0.0, 1.0, clamp(t * 1.6 - s * 0.6, 0.0, 1.0)); }
                 void main() {
@@ -864,7 +1061,15 @@
                     a += 0.42 * vec3(sin(a.y * 1.7 + t * 0.6 + aSeed.x * 3.0), sin(a.z * 1.5 + t * 0.5), sin(a.x * 1.6 + t * 0.7 + aSeed.y * 3.0));
                     float c = cos(t * 0.1), s = sin(t * 0.1);
                     a.xz = mat2(c, -s, s, c) * a.xz;
-                    vec3 b = aSign + 0.05 * sin(t * 1.4 + aSeed.xyz * 40.0);
+                    // formas em sequência: @, oito deitado, escada, conversa, globo
+                    float f1 = late(uForm, aSeed.x), f2 = late(uForm - 1.0, aSeed.y), f3 = late(uForm - 2.0, aSeed.x), f4 = late(uForm - 3.0, aSeed.y);
+                    float u = aLoop.x + t * 0.22, su = sin(u), cu = cos(u);
+                    vec3 eight = vec3(cu, su * cu * 1.25, 0.0) * 4.3 / (1.0 + su * su) + vec3(aLoop.y, aLoop.z, su * 0.9 + aLoop.y * 0.6);
+                    c = cos(t * 0.25); s = sin(t * 0.25);
+                    vec3 earth = aGlobe; earth.xz = mat2(c, -s, s, c) * earth.xz;
+                    vec3 b = mix(mix(mix(mix(aSign, eight, f1), aSteps, f2), aTalk, f3), earth, f4);
+                    float flux = f1 * (1.0 - f1) + f2 * (1.0 - f2) + f3 * (1.0 - f3) + f4 * (1.0 - f4);
+                    b += 0.05 * sin(t * 1.4 + aSeed.xyz * 40.0);
                     c = cos(uTurn); s = sin(uTurn);
                     b.xz = mat2(c, -s, s, c) * b.xz;
                     vec3 k = aColumn;
@@ -875,10 +1080,13 @@
                     k.y = lift * 34.0 - 6.4;
                     float m1 = late(uToSign, aSeed.x), m2 = late(uToColumn, aSeed.y);
                     vec3 p = mix(mix(a, b, m1), k, m2);
-                    p += sin(vec3(p.yzx) * 2.0 + aSeed.xyz * 6.28) * (m1 * (1.0 - m1) + m2 * (1.0 - m2)) * 3.4;
+                    p += sin(vec3(p.yzx) * 2.0 + aSeed.xyz * 6.28) * (m1 * (1.0 - m1) + m2 * (1.0 - m2) + flux) * 3.4;
                     vec3 world = p + vec3(0.0, 6.6, 0.0);
                     vec2 away = world.xy - uMouse.xy;
-                    world.xy += normalize(away + 0.0001) * 1.3 * exp(-dot(away, away) * 0.7);
+                    world.xy += normalize(away + 0.0001) * uPush.x * (0.55 + 0.8 * aSeed.z) * exp(-dot(away, away) * uPush.y);
+                    vec2 rip = world.xy - uWave.xy;
+                    float ring = (length(rip) - uWave.z * 9.0) / 0.9;
+                    world.xy += normalize(rip + 0.0001) * 1.5 * exp(-ring * ring) * exp(-uWave.z * 1.7);
                     vec4 mv = viewMatrix * vec4(world, 1.0);
                     gl_Position = projectionMatrix * mv;
                     float big = 0.4 + 1.5 * pow(aSeed.z, 7.0);
@@ -921,15 +1129,23 @@
 
         // Câmera: posição, alvo e estado da cena em cada tela de rolagem
         const keys = [
-            // tela, x, y, z, alvo y, @, coluna, contorno, giro, luz, desvio lateral
-            [0.0, 0, 5.2, 13.5, 6.9, 0, 0, 0, 0, 0.45, 0],
-            [1.2, 0, 4.2, 23, 4.8, 0, 0, 0, 0, 1.0, 0],
-            [2.3, -2, 3.6, 25, 5.0, 0, 0, 0, -0.5, 1.0, 0],
-            [3.1, 0, 4.4, 21, 5.6, 1, 0, 0, -0.25, 0.9, 0],
-            [4.1, 1.5, 4.8, 22, 5.6, 1, 0, 0, 0.35, 0.9, 0],
-            [5.2, 5, 9, 30, 7.2, 1, 1, 0.15, 0.6, 1.1, 1],
-            [6.4, 9, 20, 34, 4.5, 1, 1, 1, 0.6, 0.8, 1],
-            [8.2, 12, 34, 30, 0, 1, 1, 1, 0.6, 0.5, 1]
+            // tela, x, y, z, alvo y, @, forma, coluna, contorno, giro, luz, desvio lateral
+            [0.0, 0, 5.2, 13.5, 6.9, 0, 0, 0, 0, 0, 0.45, 0],
+            [1.2, 0, 4.2, 23, 4.8, 0, 0, 0, 0, 0, 1.0, 0],
+            [2.3, -2, 3.6, 25, 5.0, 0, 0, 0, 0, -0.5, 1.0, 0],
+            [3.1, 0, 4.4, 21, 5.6, 1, 0, 0, 0, -0.25, 0.9, 0],
+            [4.1, 1.5, 4.8, 22, 5.6, 1, 0, 0, 0, 0.35, 0.9, 0],
+            [5.1, 1, 4.4, 23, 5.6, 1, 1, 0, 0, 0.3, 0.9, 0],
+            [6.0, -1.5, 5.4, 22, 5.6, 1, 1, 0, 0, -0.3, 0.9, 0],
+            [7.0, -3, 8.5, 22, 5.2, 1, 2, 0, 0, -0.5, 1.0, 0],
+            [7.9, 0, 7.5, 22, 5.2, 1, 2, 0, 0, -0.15, 1.0, 0],
+            [8.9, 1, 4.6, 22, 5.6, 1, 3, 0, 0, 0.3, 0.9, 0],
+            [9.8, -1, 4.6, 22, 5.6, 1, 3, 0, 0, -0.25, 0.9, 0],
+            [10.8, 0, 3.4, 21, 5.8, 1, 4, 0, 0, 0, 1.0, 0],
+            [11.7, 2, 6, 22, 5.8, 1, 4, 0, 0, 0.4, 1.0, 0],
+            [12.8, 5, 9, 30, 7.2, 1, 4, 1, 0.15, 0.6, 1.1, 1],
+            [14.0, 9, 20, 34, 4.5, 1, 4, 1, 1, 0.6, 0.8, 1],
+            [15.8, 12, 34, 30, 0, 1, 4, 1, 1, 0.6, 0.5, 1]
         ];
         const mixKeys = (s) => {
             let i = 0;
@@ -940,13 +1156,25 @@
             return a.map((v, k) => v + (b[k] - v) * t);
         };
 
-        const pointer = { x: 0, y: 0, sx: 0, sy: 0, on: false };
-        addEventListener('pointermove', (e) => {
-            if (e.pointerType === 'touch') return;
-            pointer.x = (e.clientX / innerWidth) * 2 - 1;
-            pointer.y = 1 - (e.clientY / innerHeight) * 2;
-            pointer.on = true;
-        });
+        // Mouse e dedo: afastam as partículas, soltam uma onda e acendem o relevo
+        const pointer = { x: 0, y: 0, sx: 0, sy: 0, mx: 0, my: 0, force: 0, held: false, touch: false, wave: null };
+        const aim = (spot, touch) => {
+            pointer.x = (spot.clientX / innerWidth) * 2 - 1;
+            pointer.y = 1 - (spot.clientY / innerHeight) * 2;
+            // o efeito nasce onde tocou, sem deslizar do ponto anterior
+            if (pointer.force < 0.05) [pointer.mx, pointer.my] = [pointer.x, pointer.y];
+            pointer.held = true;
+            pointer.touch = touch;
+        };
+        addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') aim(e, false); });
+        addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') { aim(e, false); pointer.wave = 'new'; } });
+        document.documentElement.addEventListener('pointerleave', () => { if (!pointer.touch) pointer.held = false; });
+        // eventos de toque seguem chegando durante a rolagem; os de ponteiro são cancelados
+        addEventListener('touchstart', (e) => { aim(e.touches[0], true); pointer.wave = 'new'; }, { passive: true });
+        addEventListener('touchmove', (e) => aim(e.touches[0], true), { passive: true });
+        const release = (e) => { if (!e.touches.length) pointer.held = false; };
+        addEventListener('touchend', release, { passive: true });
+        addEventListener('touchcancel', release, { passive: true });
         const ray = new THREE.Raycaster();
         const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
 
@@ -959,13 +1187,14 @@
             camera.aspect = w / h;
             camera.fov = w / h > 1 ? 40 : Math.min(66, 40 / Math.sqrt(w / h) * 1.05);
             camera.updateProjectionMatrix();
+            renderer.getDrawingBufferSize(shared.uRes.value);
             dustUniforms.uSize.value = h * ratio * 0.19 * (40 / camera.fov);
         };
 
         const footer = document.getElementById('footer');
         const render = (time, s) => {
             resize();
-            const [, x, y, z, ty, sign_, column_, contour, turn, power, aside] = mixKeys(s);
+            const [, x, y, z, ty, sign_, form, column_, contour, turn, power, aside] = mixKeys(s);
             pointer.sx += (pointer.x - pointer.sx) * 0.05;
             pointer.sy += (pointer.y - pointer.sy) * 0.05;
             camera.position.set(x + pointer.sx * 0.9, y + pointer.sy * 0.4, z);
@@ -975,21 +1204,32 @@
             shared.uTime.value = time;
             shared.uPower.value = power;
             shared.uContour.value = contour;
-            shared.uDim.value = 1 - 0.45 * Math.min(1, Math.max(0, s - 6.4));
+            shared.uDim.value = 1 - 0.45 * Math.min(1, Math.max(0, s - 14.0));
             dustUniforms.uToSign.value = sign_;
+            dustUniforms.uForm.value = form;
             dustUniforms.uToColumn.value = column_;
             dustUniforms.uTurn.value = turn + pointer.sx * 0.25;
             halo.material.uniforms.uPower.value = 0.26 * power * (1 - column_ * 0.6) * shared.uDim.value;
-            const calm = 1 - 0.75 * Math.min(1, Math.max(0, s - 6.5));
+            const calm = 1 - 0.75 * Math.min(1, Math.max(0, s - 14.1));
             beam.material.uniforms.uPower.value = 0.8 * column_ * calm;
             dustUniforms.uCalm.value = calm;
             halo.quaternion.copy(camera.quaternion);
             beam.rotation.y = Math.atan2(camera.position.x, camera.position.z);
-            if (pointer.on) {
+            pointer.mx += (pointer.x - pointer.mx) * 0.22;
+            pointer.my += (pointer.y - pointer.my) * 0.22;
+            pointer.force += ((pointer.held ? 1 : 0) - pointer.force) * (pointer.held ? 0.18 : 0.045);
+            dustUniforms.uPush.value.set((pointer.touch ? 2.3 : 1.3) * pointer.force, pointer.touch ? 0.3 : 0.6);
+            shared.uSpot.value.set(pointer.mx / 2 + 0.5, pointer.my / 2 + 0.5, pointer.force);
+            if (pointer.force > 0.01) {
                 camera.updateMatrixWorld();
-                ray.setFromCamera({ x: pointer.sx, y: pointer.sy }, camera);
+                ray.setFromCamera({ x: pointer.mx, y: pointer.my }, camera);
                 ray.ray.intersectPlane(plane, dustUniforms.uMouse.value);
+                if (pointer.wave === 'new') {
+                    pointer.wave = time;
+                    dustUniforms.uWave.value.copy(dustUniforms.uMouse.value);
+                }
             }
+            dustUniforms.uWave.value.z = typeof pointer.wave === 'number' ? time - pointer.wave : 9;
             renderer.render(scene, camera);
         };
 
