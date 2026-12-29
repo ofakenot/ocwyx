@@ -11,15 +11,21 @@
     <style>
         :root {
             --night: #050608;
-            --slate: #2b2e3a;
-            --mist: #e4e6ef;
-            --field: #f0f1fa;
             --blue: #1a2ffb;
             --gutter: clamp(1.25rem, 4.6vw, 5rem);
             --ease: cubic-bezier(0.4, 0, 0.1, 1);
         }
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { background: var(--night); scrollbar-width: none; }
+        html { background: var(--night); scrollbar-width: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        /* Nada na página pode ser selecionado ou arrastado, menos o que se digita */
+        body, body * {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body input { -webkit-user-select: text; user-select: text; }
         html::-webkit-scrollbar { display: none; }
         body {
             background: var(--night);
@@ -36,7 +42,8 @@
             position: fixed;
             inset: 0;
             width: 100%;
-            height: 100%;
+            height: 100vh;
+            height: 100lvh; /* não muda quando a barra do navegador some */
             background: radial-gradient(ellipse at 50% 75%, #3a4146, #0b0d10 55%, var(--night));
         }
 
@@ -53,7 +60,7 @@
         }
         .loader span {
             padding: 0 var(--gutter) 0.5rem;
-            font-size: clamp(5rem, 15vw, 14rem);
+            font-size: clamp(3rem, 6vw, 6rem);
             line-height: 0.9;
             letter-spacing: -0.05em;
             font-variant-numeric: tabular-nums;
@@ -61,18 +68,24 @@
         .ready .loader { transform: translateY(-100%); visibility: hidden; }
 
         /* Topo */
-        .brand, .nav { position: fixed; top: 1.5rem; z-index: 50; height: 2.8rem; display: flex; align-items: center; }
-        .brand {
-            left: var(--gutter);
-            font-size: 1.3rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-            text-decoration: none;
+        .brand, .langs { position: fixed; top: 1.25rem; z-index: 50; height: 2.75rem; display: flex; align-items: center; }
+        .brand { left: var(--gutter); font-size: 1.15rem; font-weight: 600; letter-spacing: 0.02em; }
+        .brand a { color: #ffffff; text-decoration: none; }
+        .langs { right: calc(var(--gutter) - 0.6rem); }
+        .langs button {
+            height: 2.75rem;
+            padding: 0 0.6rem;
+            font: inherit;
+            font-size: 0.875rem;
+            letter-spacing: 0.04em;
             color: #ffffff;
-            transition: color 0.4s;
+            background: none;
+            border: 0;
+            opacity: 0.5;
+            cursor: pointer;
+            transition: opacity 0.3s;
         }
-        .on-light .brand { color: #000000; }
-        .nav { right: var(--gutter); gap: 0.5rem; }
+        .langs button:hover, .langs button[aria-pressed="true"] { opacity: 1; }
         .pill {
             position: relative;
             display: inline-flex;
@@ -93,8 +106,6 @@
             cursor: pointer;
             transition: color 0.4s, background-color 0.4s;
         }
-        .pill--dark { background: var(--slate); color: #ffffff; }
-        .pill--light { background: var(--mist); color: #000000; }
         .pill:hover { background: var(--blue); color: #ffffff; }
         .pill__icon { position: relative; flex: none; width: 1rem; height: 1rem; overflow: hidden; }
         .pill__icon::before {
@@ -118,9 +129,7 @@
         }
         .pill:hover .pill__icon::before { transform: translateX(1rem); }
         .pill:hover .pill__icon svg { transform: none; }
-        .lang:focus-within { outline: 2px solid #ffffff; outline-offset: 3px; }
-        .on-light .lang:focus-within, .on-light .nav :focus-visible { outline-color: #000000; }
-        .lang::after, .contact__ddi::after {
+        .contact__ddi::after {
             content: '';
             width: 0.4rem;
             height: 0.4rem;
@@ -129,7 +138,7 @@
             transform: translateY(-25%) rotate(45deg);
         }
         /* O select real fica invisível por cima, para o menu nativo abrir no toque */
-        .lang select, .contact__ddi select {
+        .contact__ddi select {
             position: absolute;
             inset: 0;
             width: 100%;
@@ -153,39 +162,27 @@
             margin-top: -3.75rem;
             border-radius: 4px;
             background: rgba(255, 255, 255, 0.16);
-            transition: opacity 0.4s;
         }
         .progress i { display: block; height: 1.75rem; border-radius: 4px; background: #ffffff; }
-        .on-light .progress { opacity: 0; }
 
         /* Palco: sem script, os textos ficam um abaixo do outro */
         .journey { position: relative; }
         .stage { position: relative; padding: 0 var(--gutter); }
-        .mark {
-            padding-top: 55vh;
-            font-size: 28vw;
-            font-weight: 600;
-            line-height: 0.76;
-            letter-spacing: -0.045em;
-            white-space: nowrap;
-        }
-        .mark span { display: inline-block; }
-        .hint { margin-top: 1.5rem; text-align: right; font-size: 0.95rem; text-transform: uppercase; }
+        .hint { margin-top: 1.5rem; font-size: 0.875rem; }
         .phrase {
             display: grid;
             gap: 2rem;
             padding: 6rem 0;
-            font-size: clamp(1.4rem, 2.9vw, 3.6rem);
-            line-height: 1.16;
-            letter-spacing: -0.02em;
+            font-size: clamp(1.3rem, 1.65vw, 2.1rem);
+            line-height: 1.25;
+            letter-spacing: -0.01em;
         }
-        .phrase p { max-width: 11em; text-wrap: balance; }
+        .phrase p { max-width: 13em; text-wrap: balance; }
         .phrase p:last-child { justify-self: end; text-align: right; font-style: italic; }
         .phrase--caps { text-transform: uppercase; }
         .phrase--long p:last-child { max-width: 19em; }
-        .crosses { display: none; }
 
-        .js .journey { height: 1510vh; }
+        .js .journey { height: 1150vh; height: 1150svh; }
         .js .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
         .js .stage::before {
             content: '';
@@ -195,44 +192,48 @@
             opacity: var(--shade, 1);
             background: linear-gradient(to top, rgba(5, 6, 8, 0.82), rgba(5, 6, 8, 0.45) 55%, transparent);
         }
-        .js .mark {
+        .js .hint {
             position: absolute;
-            left: var(--gutter);
-            bottom: clamp(3.4rem, 8vh, 5rem);
-            padding: 0;
-            transform-origin: 0 100%;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: 0;
+            display: grid;
+            justify-items: center;
+            gap: 0.75rem;
         }
-        .js .mark span { will-change: transform; transform-origin: 50% 100%; }
-        .js .hint { position: absolute; right: var(--gutter); bottom: clamp(1.25rem, 3vh, 2rem); margin: 0; }
+        .js .hint::after {
+            content: '';
+            width: 1px;
+            height: clamp(2rem, 6vh, 4rem);
+            background: #ffffff;
+            transform-origin: 50% 0;
+            animation: drip 2.4s var(--ease) infinite;
+        }
+        @keyframes drip {
+            0% { transform: scaleY(0); }
+            55% { transform: none; opacity: 1; }
+            100% { transform: none; opacity: 0; }
+        }
         .js .phrase { position: absolute; inset: 0 var(--gutter); display: block; padding: 0; visibility: hidden; }
         .js .phrase p { position: absolute; }
         .js .phrase p:first-child { left: 0; top: 7.5rem; }
-        .js .phrase p:last-child { right: 0; bottom: clamp(2rem, 6vh, 4rem); }
-        .js .phrase--caps p:first-child { top: auto; bottom: clamp(2rem, 6vh, 4rem); }
+        .js .phrase p:last-child { right: 0; bottom: clamp(2.5rem, 9vh, 5.5rem); }
+        .js .phrase--caps p:first-child { top: auto; bottom: clamp(2.5rem, 9vh, 5.5rem); }
         .word { display: inline-block; will-change: transform; }
-        .js .crosses {
-            position: absolute;
-            inset: 50% var(--gutter) auto;
-            display: flex;
-            justify-content: space-between;
-        }
-        .crosses i { position: relative; width: 11px; height: 11px; opacity: 0.65; }
-        .crosses i::before, .crosses i::after { content: ''; position: absolute; background: #ffffff; }
-        .crosses i::before { left: 5px; width: 1px; height: 11px; }
-        .crosses i::after { top: 5px; width: 11px; height: 1px; }
 
         /* Trocas */
         .swaps { position: relative; overflow-x: clip; padding: 24vh var(--gutter) 14vh; }
-        .swaps__title { margin-bottom: clamp(2rem, 7vh, 4.5rem); font-size: 1.15rem; font-weight: 400; }
+        .swaps__title { margin-bottom: clamp(1.75rem, 5vh, 3rem); font-size: 1rem; font-weight: 400; }
         .swaps ul { list-style: none; }
         .swap {
             display: grid;
             grid-template-columns: 1fr 1fr;
             align-items: baseline;
-            padding: 0.16em 0;
-            font-size: clamp(2.4rem, 6vw, 7rem);
+            padding: 0.5em 0;
+            font-size: clamp(1.7rem, 2.7vw, 3.4rem);
             line-height: 1.08;
-            letter-spacing: -0.045em;
+            letter-spacing: -0.03em;
             border-top: 1px solid rgba(255, 255, 255, 0.22);
         }
         .swap:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
@@ -264,59 +265,67 @@
         .contact {
             position: relative;
             overflow-x: clip;
+            display: grid;
+            align-items: center;
             min-height: 100vh;
-            padding: clamp(7rem, 18vh, 11rem) var(--gutter) clamp(6rem, 16vh, 10rem);
+            min-height: 100svh;
+            padding: clamp(6rem, 14vh, 9rem) var(--gutter);
         }
-        .contact__title {
-            font-size: clamp(2.5rem, 8.6vw, 10rem);
-            font-weight: 400;
-            line-height: 0.98;
-            letter-spacing: -0.045em;
-            text-transform: uppercase;
-        }
-        .contact__title .word { display: block; }
-        .contact__title .word + .word { margin-left: 1.55em; }
         .contact__body {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 31rem);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+            align-items: center;
             gap: 3rem;
-            margin-top: clamp(3rem, 9vh, 6rem);
         }
-        .contact__intro { max-width: 17rem; font-size: 1.15rem; line-height: 1.4; }
+        .contact__title {
+            font-size: clamp(2.2rem, 3.8vw, 4.6rem);
+            font-weight: 400;
+            line-height: 1.02;
+            letter-spacing: -0.035em;
+        }
+        .contact__title .word { display: block; }
+        .contact__title .word + .word { margin-left: 0.9em; }
+        .contact__intro { max-width: 23rem; margin-top: 1.75rem; font-size: 1.05rem; line-height: 1.5; color: rgba(255, 255, 255, 0.78); }
         .contact__card {
-            padding: clamp(1.5rem, 2.6vw, 2.5rem);
-            background: #ffffff;
-            color: #000000;
+            padding: clamp(1.5rem, 2.4vw, 2.25rem);
+            background: rgba(9, 11, 16, 0.62);
+            -webkit-backdrop-filter: blur(22px);
+            backdrop-filter: blur(22px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-radius: 1.1rem;
-            transform: rotate(var(--tilt, 0deg));
-            transform-origin: 100% 0;
+            transform: translateY(var(--rise, 0px));
+            opacity: var(--show, 1);
         }
-        .contact__card :focus-visible { outline-color: #000000; }
-        .contact__field { margin-bottom: 1.2rem; }
-        .contact__field label { display: block; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .contact__field { margin-bottom: 1.6rem; }
+        .contact__field label { display: block; font-size: 0.875rem; color: rgba(255, 255, 255, 0.72); }
         .contact__field input, .contact__ddi {
-            height: 3.75rem;
+            height: 3rem;
             font: inherit;
             font-size: 1.1rem;
-            color: #000000;
-            background: var(--field);
-            border: 1.5px solid transparent;
-            border-radius: 1.1rem;
-            transition: border-color 0.3s, background-color 0.3s;
+            color: #ffffff;
+            background: none;
+            border: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.34);
+            border-radius: 0;
+            transition: border-color 0.3s;
         }
-        .contact__field input { width: 100%; min-width: 0; padding: 0 1.2rem; }
-        .contact__field input::placeholder { color: #696d7d; opacity: 1; }
-        .contact__field input:hover, .contact__ddi:hover { background: var(--mist); }
-        .contact__field input:focus, .contact__ddi:focus-within { outline: none; border-color: #000000; }
-        .contact__field input[aria-invalid="true"] { border-color: #c4161c; }
-        .contact__phone { display: flex; gap: 0.5rem; }
-        .contact__ddi { position: relative; flex: none; display: flex; align-items: center; gap: 0.5rem; padding: 0 1.1rem; white-space: nowrap; }
-        .contact__error { font-size: 0.9rem; line-height: 1.4; color: #b01116; }
+        .contact__field input { width: 100%; min-width: 0; padding: 0; caret-color: #8b98ff; }
+        .contact__field input::placeholder { color: rgba(255, 255, 255, 0.5); opacity: 1; }
+        .contact__field input:-webkit-autofill {
+            -webkit-text-fill-color: #ffffff;
+            transition: background-color 99999s;
+        }
+        .contact__field input:hover, .contact__ddi:hover { border-color: rgba(255, 255, 255, 0.7); }
+        .contact__field input:focus, .contact__ddi:focus-within { outline: none; border-color: #8b98ff; box-shadow: 0 1px 0 #8b98ff; }
+        .contact__field input[aria-invalid="true"] { border-color: #ff9a9d; }
+        .contact__phone { display: flex; gap: 1rem; }
+        .contact__ddi { position: relative; flex: none; display: flex; align-items: center; gap: 0.5rem; padding-right: 0.25rem; white-space: nowrap; }
+        .contact__error { font-size: 0.9rem; line-height: 1.4; color: #ff9a9d; }
         .contact__error:not(:empty) { margin-top: 0.4rem; }
         .contact__honey { display: none; }
-        .contact__btn { width: 100%; height: 3.75rem; margin-top: 0.4rem; background: #000000; color: #ffffff; }
+        .contact__btn { width: 100%; height: 3.4rem; margin-top: 0.4rem; background: #ffffff; color: #000000; }
         .contact__btn:disabled { opacity: 0.6; cursor: wait; }
-        .contact__note { margin-top: 1rem; font-size: 0.9rem; line-height: 1.45; color: #555968; }
+        .contact__note { margin-top: 1rem; font-size: 0.9rem; line-height: 1.45; color: rgba(255, 255, 255, 0.66); }
         .contact__status { font-size: 1.4rem; line-height: 1.35; outline: none; }
         form:not([hidden]) + .contact__status:not(:empty) { margin-top: 1rem; font-size: 1rem; }
         .contact__status a { color: inherit; }
@@ -324,48 +333,40 @@
         /* Rodapé */
         .footer {
             position: relative;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            align-items: end;
-            gap: clamp(3rem, 12vh, 8rem) 2rem;
-            padding: clamp(6rem, 16vh, 10rem) var(--gutter) clamp(1.75rem, 5vh, 3rem);
-            background: #ffffff;
-            color: #000000;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 2rem;
+            margin: 0 var(--gutter);
+            padding: 1.75rem 0 clamp(1.75rem, 5vh, 2.5rem);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
         }
-        .footer a { color: inherit; }
-        .footer :focus-visible { outline-color: #000000; }
-        .footer__link {
-            grid-column: 1 / -1;
-            justify-self: start;
-            font-size: clamp(3.4rem, 11vw, 11rem);
-            line-height: 1;
-            letter-spacing: -0.055em;
-            text-decoration: none;
-            transition: color 0.4s;
-        }
-        .footer__link:hover { color: var(--blue); }
-        .footer__rights { font-size: 1rem; }
+        .footer a { color: #ffffff; }
+        .footer__link { padding: 0.6rem 0; font-size: 1.15rem; text-decoration: none; }
+        .footer__link:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+        .footer__rights { font-size: 0.875rem; color: rgba(255, 255, 255, 0.66); }
         .footer__rights::first-letter { text-transform: uppercase; }
-        .footer__top { display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: #000000; transition: background-color 0.4s; }
+        .footer__top { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgba(255, 255, 255, 0.34); border-radius: 50%; transition: background-color 0.3s; }
         .footer__top:hover { background: var(--blue); }
-        .footer__top svg { width: 1.1rem; color: #ffffff; }
+        .footer__top svg { width: 0.95rem; }
 
         @media (max-width: 760px) {
-            .brand, .nav { top: 1rem; }
-            .pill { padding: 0 1.1rem; }
+            .brand, .langs { top: 0.75rem; }
             .phrase--caps p { max-width: 11em; }
-            .js .phrase p:first-child { top: 6rem; }
-            .js .phrase--caps p:first-child { top: 6rem; bottom: auto; }
+            .js .phrase p:first-child { top: 5.5rem; }
+            .js .phrase--caps p:first-child { top: 5.5rem; bottom: auto; }
+            .js .phrase:nth-of-type(1) p:last-child { bottom: calc(clamp(2rem, 6vh, 4rem) + 4rem); }
             .contact__title .word + .word { margin-left: 0; }
-            .swap { grid-template-columns: 1fr; font-size: 11.5vw; }
-            .swap strong { justify-self: end; margin-top: -0.12em; }
-            .contact__ddi { padding: 0 0.85rem; }
-            .contact__field input { padding: 0 1rem; }
+            .footer { flex-wrap: nowrap; gap: 1rem; }
+            .footer__rights { font-size: 0.8rem; }
+            .swap { grid-template-columns: 1fr; font-size: 8vw; }
+            .swap strong { justify-self: end; margin-top: 0.1em; }
             .contact__body { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
         }
         /* Sem animação: a cena fica parada e discreta atrás do texto */
         html:not(.js) #scene { opacity: 0.35; }
-        html:not(.js) .mark { max-width: 100%; font-size: 19vw; }
+        html:not(.js) .stage { padding-top: 38vh; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { transition-duration: 0.01ms !important; }
@@ -381,17 +382,11 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="loader" aria-hidden="true"><span id="loaderCount">0</span></div>
 
-<a href="#topo" class="brand">OCWYX</a>
-<nav class="nav">
-    <a href="#contato" id="applyBtn" class="pill pill--dark"><span data-i18n="apply">Aplicar</span><span class="pill__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h12M8.5 3l5 5-5 5"/></svg></span></a>
-    <div class="pill pill--light lang">
-        <span id="langLabel" aria-hidden="true">PT</span>
-        <select id="langSelect" autocomplete="off" aria-label="Idioma" data-i18n-aria="language">
-            <option value="pt" lang="pt-BR">Português</option>
-            <option value="en" lang="en">English</option>
-            <option value="es" lang="es">Español</option>
-        </select>
-    </div>
+<h1 class="brand"><a href="#topo">OCWYX</a></h1>
+<nav class="langs" id="langs" aria-label="Idioma" data-i18n-aria="language">
+    <button type="button" lang="en" data-lang="en" aria-label="English">EN</button>
+    <button type="button" lang="pt-BR" data-lang="pt" aria-label="Português">PT</button>
+    <button type="button" lang="es" data-lang="es" aria-label="Español">ES</button>
 </nav>
 <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
 
@@ -399,56 +394,60 @@
     <!-- Percurso: a rolagem move a câmera, as partículas e os textos -->
     <section class="journey" id="journey">
         <div class="stage">
-            <div class="crosses" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <h1 class="mark" id="mark" aria-label="Ocwyx"><span>O</span><span>C</span><span>W</span><span>Y</span><span>X</span></h1>
-            <p class="hint" id="hint" data-i18n="scroll">Role para explorar</p>
+            <p class="hint" id="hint"><span data-i18n="scroll">Role</span></p>
+            <div class="phrase">
+                <p data-i18n="line0a">Alguns só passam.</p>
+                <p data-i18n="line0b">Outros descem até o fim.</p>
+            </div>
             <div class="phrase phrase--caps">
-                <p data-i18n="line1a">A internet deveria servir para nos evoluir,</p>
-                <p data-i18n="line1b">não para alienar</p>
+                <p data-i18n="line1a">O que você vê aqui é só a superfície,</p>
+                <p data-i18n="line1b">o resto não fica à mostra</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="line2a">A maioria usa isso aqui só como distração;</p>
-                <p data-i18n="line2b">eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática</p>
+                <p data-i18n="line2a">Para a maioria, isto é distração;</p>
+                <p data-i18n="line2b">para alguns, é uma alavanca</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="feedA">O feed não tem fim,</p>
-                <p data-i18n="feedB">mas a sua atenção tem</p>
+                <p data-i18n="feedA">O feed foi feito para você não sair;</p>
+                <p data-i18n="feedB">poucos perguntam quem ganha com isso</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="stepsA">Uma ideia aplicada hoje</p>
-                <p data-i18n="stepsB">vale mais que cem salvas para depois</p>
+                <p data-i18n="stepsA">Existe um próximo degrau;</p>
+                <p data-i18n="stepsB">ele não aparece para quem só assiste</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="talkA">Por trás de cada @ existe uma pessoa,</p>
-                <p data-i18n="talkB">e uma boa conversa pode mudar o seu caminho</p>
+                <p data-i18n="talkA">As conversas que mudam tudo</p>
+                <p data-i18n="talkB">não acontecem nos comentários</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="worldA">O mundo inteiro cabe na sua tela;</p>
-                <p data-i18n="worldB">escolha o que entra na sua cabeça</p>
+                <p data-i18n="worldA">Todo mundo olha para a mesma tela;</p>
+                <p data-i18n="worldB">nem todo mundo vê a mesma coisa</p>
             </div>
             <div class="phrase">
-                <p data-i18n="line3a">Se você também quer usar a rede a seu favor em vez de só gastar tempo,</p>
-                <p data-i18n="line3b">está no lugar certo</p>
+                <p data-i18n="line3a">O que eu faço, eu não explico aqui;</p>
+                <p data-i18n="line3b">quem precisa saber, pergunta</p>
             </div>
         </div>
     </section>
 
     <!-- Trocas: o hábito é riscado e o novo entra -->
     <section class="swaps">
-        <h2 class="swaps__title" data-i18n="swapsTitle">Trocas que valem a pena</h2>
+        <h2 class="swaps__title" data-i18n="swapsTitle">O que muda do outro lado</h2>
         <ul>
-            <li class="swap"><s data-i18n="swap1a">Rolar</s><strong data-i18n="swap1b">Escolher</strong></li>
-            <li class="swap"><s data-i18n="swap2a">Consumir</s><strong data-i18n="swap2b">Criar</strong></li>
-            <li class="swap"><s data-i18n="swap3a">Acumular</s><strong data-i18n="swap3b">Praticar</strong></li>
-            <li class="swap"><s data-i18n="swap4a">Comparar</s><strong data-i18n="swap4b">Conversar</strong></li>
+            <li class="swap"><s data-i18n="swap1a">Ruído</s><strong data-i18n="swap1b">Sinal</strong></li>
+            <li class="swap"><s data-i18n="swap2a">Seguir</s><strong data-i18n="swap2b">Conduzir</strong></li>
+            <li class="swap"><s data-i18n="swap3a">Aparecer</s><strong data-i18n="swap3b">Ser lembrado</strong></li>
+            <li class="swap"><s data-i18n="swap4a">Correr atrás</s><strong data-i18n="swap4b">Ser procurado</strong></li>
         </ul>
     </section>
 
     <!-- Formulário de contato: envia as respostas por email via FormSubmit -->
     <section class="contact" id="contato">
-        <h2 class="contact__title" id="contactTitle" data-i18n="contactTitle">Vamos conversar</h2>
         <div class="contact__body">
-            <p class="contact__intro" data-i18n="contactIntro">Deixe seus dados e eu entro em contato com você.</p>
+            <div class="contact__call">
+                <h2 class="contact__title" id="contactTitle" data-i18n="contactTitle">Peça acesso</h2>
+                <p class="contact__intro" data-i18n="contactIntro">Você não desceu até aqui por acaso. Se quer saber o que existe do outro lado, o próximo passo é seu.</p>
+            </div>
             <div class="contact__card" id="contactCard">
         <form id="contactForm" action="https://formsubmit.co/ocwyx@muse.ai" method="POST">
             <input type="hidden" name="_subject" value="Novo contato pelo ocwyx.digital">
@@ -478,7 +477,7 @@
                 </div>
                 <p class="contact__error" id="contactWhatsappError"></p>
             </div>
-            <button type="submit" class="pill contact__btn"><span data-i18n="send">Enviar</span><span class="pill__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h12M8.5 3l5 5-5 5"/></svg></span></button>
+            <button type="submit" class="pill contact__btn"><span data-i18n="send">Quero saber</span><span class="pill__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h12M8.5 3l5 5-5 5"/></svg></span></button>
             <p class="contact__note" data-i18n="note">Seus dados serão usados apenas para entrar em contato com você.</p>
         </form>
         <p class="contact__status" id="contactStatus" role="status" tabindex="-1"></p>
@@ -498,41 +497,42 @@
     const I18N = {
         pt: {
             locale: 'pt-BR',
-            apply: 'Aplicar',
             language: 'Idioma',
             backToTop: 'Voltar ao topo',
-            scroll: 'Role para explorar',
-            line1a: 'A internet deveria servir para nos evoluir,',
-            line1b: 'não para alienar',
-            line2a: 'A maioria usa isso aqui só como distração;',
-            line2b: 'eu prefiro usar como alavanca para o meu autodesenvolvimento e para trocar uma ideia que funciona na prática',
-            feedA: 'O feed não tem fim,',
-            feedB: 'mas a sua atenção tem',
-            stepsA: 'Uma ideia aplicada hoje',
-            stepsB: 'vale mais que cem salvas para depois',
-            talkA: 'Por trás de cada @ existe uma pessoa,',
-            talkB: 'e uma boa conversa pode mudar o seu caminho',
-            worldA: 'O mundo inteiro cabe na sua tela;',
-            worldB: 'escolha o que entra na sua cabeça',
-            swapsTitle: 'Trocas que valem a pena',
-            swap1a: 'Rolar',
-            swap1b: 'Escolher',
-            swap2a: 'Consumir',
-            swap2b: 'Criar',
-            swap3a: 'Acumular',
-            swap3b: 'Praticar',
-            swap4a: 'Comparar',
-            swap4b: 'Conversar',
-            line3a: 'Se você também quer usar a rede a seu favor em vez de só gastar tempo,',
-            line3b: 'está no lugar certo',
-            contactTitle: 'Vamos conversar',
-            contactIntro: 'Deixe seus dados e eu entro em contato com você.',
+            scroll: 'Role',
+            line0a: 'Alguns só passam.',
+            line0b: 'Outros descem até o fim.',
+            line1a: 'O que você vê aqui é só a superfície,',
+            line1b: 'o resto não fica à mostra',
+            line2a: 'Para a maioria, isto é distração;',
+            line2b: 'para alguns, é uma alavanca',
+            feedA: 'O feed foi feito para você não sair;',
+            feedB: 'poucos perguntam quem ganha com isso',
+            stepsA: 'Existe um próximo degrau;',
+            stepsB: 'ele não aparece para quem só assiste',
+            talkA: 'As conversas que mudam tudo',
+            talkB: 'não acontecem nos comentários',
+            worldA: 'Todo mundo olha para a mesma tela;',
+            worldB: 'nem todo mundo vê a mesma coisa',
+            swapsTitle: 'O que muda do outro lado',
+            swap1a: 'Ruído',
+            swap1b: 'Sinal',
+            swap2a: 'Seguir',
+            swap2b: 'Conduzir',
+            swap3a: 'Aparecer',
+            swap3b: 'Ser lembrado',
+            swap4a: 'Correr atrás',
+            swap4b: 'Ser procurado',
+            line3a: 'O que eu faço, eu não explico aqui;',
+            line3b: 'quem precisa saber, pergunta',
+            contactTitle: 'Peça acesso',
+            contactIntro: 'Você não desceu até aqui por acaso. Se quer saber o que existe do outro lado, o próximo passo é seu.',
             name: 'Nome completo',
             email: 'Email',
             emailPlaceholder: 'voce@exemplo.com',
             ddi: 'País e DDI',
             phonePlaceholder: 'Seu número',
-            send: 'Enviar',
+            send: 'Quero saber',
             sending: 'Enviando...',
             note: 'Seus dados serão usados apenas para entrar em contato com você.',
             errName: 'Digite seu nome e sobrenome.',
@@ -541,47 +541,48 @@
             errEmail: 'Confira o email. Exemplo: voce@exemplo.com',
             errPhoneBR: 'Digite o DDD e o número.',
             errPhone: 'Confira o número.',
-            success: 'Recebi seus dados. Em breve entro em contato!',
+            success: 'Recebido. Agora é comigo.',
             failure: 'Não foi possível enviar agora. Tente de novo ou me chame no',
             rights: 'todos os direitos reservados'
         },
         en: {
             locale: 'en',
-            apply: 'Apply',
             language: 'Language',
             backToTop: 'Back to top',
-            scroll: 'Scroll to explore',
-            line1a: 'The internet should help us evolve,',
-            line1b: 'not numb us',
-            line2a: 'Most people use it only as a distraction;',
-            line2b: 'I prefer to use it as leverage for my own growth and to share ideas that work in practice',
-            feedA: 'The feed never ends,',
-            feedB: 'but your attention does',
-            stepsA: 'One idea put to use today',
-            stepsB: 'is worth more than a hundred saved for later',
-            talkA: 'Behind every @ there is a person,',
-            talkB: 'and a good conversation can change your path',
-            worldA: 'The whole world fits on your screen;',
-            worldB: 'choose what gets into your head',
-            swapsTitle: 'Trades worth making',
-            swap1a: 'Scroll',
-            swap1b: 'Choose',
-            swap2a: 'Consume',
-            swap2b: 'Create',
-            swap3a: 'Collect',
-            swap3b: 'Practice',
-            swap4a: 'Compare',
-            swap4b: 'Connect',
-            line3a: 'If you also want the internet to work in your favor instead of just killing time,',
-            line3b: 'you are in the right place',
-            contactTitle: "Let's talk",
-            contactIntro: "Leave your details and I'll get in touch with you.",
+            scroll: 'Scroll',
+            line0a: 'Some just pass by.',
+            line0b: 'Others go all the way down.',
+            line1a: 'What you see here is only the surface,',
+            line1b: 'the rest is kept out of sight',
+            line2a: 'For most people, this is a distraction;',
+            line2b: 'for a few, it is leverage',
+            feedA: 'The feed was built so you never leave;',
+            feedB: 'few ask who profits from that',
+            stepsA: 'There is a next step;',
+            stepsB: 'it stays hidden from those who only watch',
+            talkA: 'The conversations that change everything',
+            talkB: 'do not happen in the comments',
+            worldA: 'Everyone looks at the same screen;',
+            worldB: 'not everyone sees the same thing',
+            swapsTitle: 'What changes on the other side',
+            swap1a: 'Noise',
+            swap1b: 'Signal',
+            swap2a: 'Follow',
+            swap2b: 'Lead',
+            swap3a: 'Be seen',
+            swap3b: 'Be remembered',
+            swap4a: 'Chase',
+            swap4b: 'Be sought after',
+            line3a: 'What I do, I do not explain here;',
+            line3b: 'those who need to know, ask',
+            contactTitle: 'Request access',
+            contactIntro: 'You did not come this far by accident. If you want to know what is on the other side, the next move is yours.',
             name: 'Full name',
             email: 'Email',
             emailPlaceholder: 'you@example.com',
             ddi: 'Country and dialing code',
             phonePlaceholder: 'Your number',
-            send: 'Send',
+            send: 'I want to know',
             sending: 'Sending...',
             note: 'Your details will only be used to contact you.',
             errName: 'Enter your first and last name.',
@@ -590,47 +591,48 @@
             errEmail: 'Check the email. Example: you@example.com',
             errPhoneBR: 'Enter the area code and number.',
             errPhone: 'Check the number.',
-            success: "I got your details. I'll be in touch soon!",
+            success: "Received. I'll take it from here.",
             failure: "Couldn't send right now. Try again or message me on",
             rights: 'all rights reserved'
         },
         es: {
             locale: 'es',
-            apply: 'Aplicar',
             language: 'Idioma',
             backToTop: 'Volver arriba',
-            scroll: 'Desliza para explorar',
-            line1a: 'Internet debería servir para hacernos evolucionar,',
-            line1b: 'no para alienarnos',
-            line2a: 'La mayoría lo usa solo como distracción;',
-            line2b: 'yo prefiero usarlo como palanca para mi desarrollo personal y para compartir ideas que funcionan en la práctica',
-            feedA: 'El feed no tiene fin,',
-            feedB: 'pero tu atención sí',
-            stepsA: 'Una idea aplicada hoy',
-            stepsB: 'vale más que cien guardadas para después',
-            talkA: 'Detrás de cada @ hay una persona,',
-            talkB: 'y una buena conversación puede cambiar tu camino',
-            worldA: 'El mundo entero cabe en tu pantalla;',
-            worldB: 'elige lo que entra en tu cabeza',
-            swapsTitle: 'Cambios que valen la pena',
-            swap1a: 'Deslizar',
-            swap1b: 'Elegir',
-            swap2a: 'Consumir',
-            swap2b: 'Crear',
-            swap3a: 'Acumular',
-            swap3b: 'Practicar',
-            swap4a: 'Comparar',
-            swap4b: 'Conversar',
-            line3a: 'Si tú también quieres usar la red a tu favor en vez de solo perder el tiempo,',
-            line3b: 'estás en el lugar correcto',
-            contactTitle: 'Hablemos',
-            contactIntro: 'Deja tus datos y me pondré en contacto contigo.',
+            scroll: 'Desliza',
+            line0a: 'Algunos solo pasan.',
+            line0b: 'Otros bajan hasta el final.',
+            line1a: 'Lo que ves aquí es solo la superficie,',
+            line1b: 'el resto no está a la vista',
+            line2a: 'Para la mayoría, esto es distracción;',
+            line2b: 'para algunos, es una palanca',
+            feedA: 'El feed fue hecho para que no salgas;',
+            feedB: 'pocos preguntan quién gana con eso',
+            stepsA: 'Existe un próximo escalón;',
+            stepsB: 'no aparece para quien solo mira',
+            talkA: 'Las conversaciones que lo cambian todo',
+            talkB: 'no ocurren en los comentarios',
+            worldA: 'Todos miran la misma pantalla;',
+            worldB: 'no todos ven lo mismo',
+            swapsTitle: 'Lo que cambia del otro lado',
+            swap1a: 'Ruido',
+            swap1b: 'Señal',
+            swap2a: 'Seguir',
+            swap2b: 'Liderar',
+            swap3a: 'Aparecer',
+            swap3b: 'Ser recordado',
+            swap4a: 'Perseguir',
+            swap4b: 'Ser buscado',
+            line3a: 'Lo que hago, no lo explico aquí;',
+            line3b: 'quien necesita saberlo, pregunta',
+            contactTitle: 'Pide acceso',
+            contactIntro: 'No bajaste hasta aquí por casualidad. Si quieres saber qué hay del otro lado, el próximo paso es tuyo.',
             name: 'Nombre completo',
             email: 'Correo electrónico',
             emailPlaceholder: 'tu@ejemplo.com',
             ddi: 'País y prefijo',
             phonePlaceholder: 'Tu número',
-            send: 'Enviar',
+            send: 'Quiero saber',
             sending: 'Enviando...',
             note: 'Tus datos se usarán únicamente para contactarte.',
             errName: 'Escribe tu nombre y apellido.',
@@ -639,15 +641,14 @@
             errEmail: 'Revisa el correo. Ejemplo: tu@ejemplo.com',
             errPhoneBR: 'Escribe el código de área y el número.',
             errPhone: 'Revisa el número.',
-            success: 'Recibí tus datos. ¡Pronto me pondré en contacto!',
+            success: 'Recibido. Ahora me toca a mí.',
             failure: 'No se pudo enviar ahora. Inténtalo de nuevo o escríbeme por',
             rights: 'todos los derechos reservados'
         }
     };
 
     const i18n = (() => {
-        const select = document.getElementById('langSelect');
-        const label = document.getElementById('langLabel');
+        const buttons = [...document.querySelectorAll('#langs button')];
 
         // Idioma já escolhido, depois o do navegador; inglês para os demais
         const detect = () => {
@@ -673,16 +674,15 @@
             document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = api.t(el.dataset.i18n); });
             document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { el.placeholder = api.t(el.dataset.i18nPlaceholder); });
             document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', api.t(el.dataset.i18nAria)); });
-            select.value = api.lang;
-            label.textContent = api.lang.toUpperCase();
+            buttons.forEach((el) => el.setAttribute('aria-pressed', String(el.dataset.lang === api.lang)));
         };
 
-        select.addEventListener('change', () => {
-            api.lang = select.value;
+        buttons.forEach((el) => el.addEventListener('click', () => {
+            api.lang = el.dataset.lang;
             try { localStorage.setItem('lang', api.lang); } catch { /* armazenamento bloqueado */ }
             apply();
             document.dispatchEvent(new Event('i18n:change'));
-        });
+        }));
         apply();
         return api;
     })();
@@ -693,22 +693,23 @@
     const journey = (() => {
         const animated = document.documentElement.classList.contains('js');
         const section = document.getElementById('journey');
-        const mark = document.getElementById('mark');
-        const letters = [...mark.children];
+        const stage = section.querySelector('.stage');
         const hint = document.getElementById('hint');
         const phrases = [...document.querySelectorAll('.phrase')];
         const contactTitle = document.getElementById('contactTitle');
         const swaps = [...document.querySelectorAll('.swap')];
         const card = document.getElementById('contactCard');
-        const footer = document.getElementById('footer');
         const bar = document.getElementById('progressBar');
         const clamp = (v) => Math.min(1, Math.max(0, v));
         const ease = (v) => 1 - (1 - v) ** 3;
 
         // Trechos de cada frase, em telas de rolagem
-        const ranges = [[0.65, 2.45], [2.45, 4.55], [4.55, 6.45], [6.45, 8.35], [8.35, 10.25], [10.25, 12.15], [12.15, 14.1]];
+        const ranges = [[-1, 0.95], [0.95, 2.45], [2.45, 4.55], [4.55, 6.45], [6.45, 8.35], [8.35, 10.25], [10.25, 12.15], [12.15, 14.1]];
         let words = [];
         let titleWords = [];
+        const LENGTH = 14.1; // percurso preso à tela, na mesma unidade dos trechos
+        let end = 1;
+        let screen = 1;
         const state = { at: 0, target: 0 };
 
         const splitWords = (el) => {
@@ -725,11 +726,9 @@
 
         // Linha de cada palavra, para as linhas entrarem em cadência
         const layout = () => {
-            mark.style.transform = '';
-            letters.forEach((el) => { el.style.transform = ''; });
-            const width = letters.at(-1).getBoundingClientRect().right - letters[0].getBoundingClientRect().left;
-            const gutter = parseFloat(getComputedStyle(mark.parentElement).paddingLeft);
-            mark.style.fontSize = `${parseFloat(getComputedStyle(mark).fontSize) * (innerWidth - 2 * gutter) * 0.78 / width}px`;
+            // medidas fixas: a barra do navegador no celular não pode mexer na cena
+            screen = stage.offsetHeight;
+            end = section.offsetHeight - screen;
             words = phrases.map((phrase) => [...phrase.children].map((p) => {
                 const spans = splitWords(p);
                 const tops = [...new Set(spans.map((s) => s.offsetTop))];
@@ -744,15 +743,8 @@
             const vw = innerWidth;
             const vh = innerHeight;
 
-            // Letras do nome tombam uma a uma
-            letters.forEach((el, i) => {
-                const t = clamp((s - 0.08 - i * 0.07) / 0.55);
-                const k = t * t;
-                el.style.transform = `translate3d(${-k * 6}vw, ${k * 70}vh, 0) rotate(${k * (i % 2 ? 28 : -32)}deg) skewX(${k * 24}deg)`;
-            });
-            mark.style.visibility = s > 1.2 ? 'hidden' : 'visible';
             // o sombreado do texto some antes de o palco sair da tela
-            mark.parentElement.style.setProperty('--shade', 1 - clamp((s - 13.2) / 0.8));
+            stage.style.setProperty('--shade', 1 - clamp((s - 13.2) / 0.8));
             hint.style.opacity = 1 - clamp(s / 0.25);
 
             phrases.forEach((phrase, n) => {
@@ -774,16 +766,16 @@
 
             const rect = contactTitle.getBoundingClientRect();
             const near = ease(clamp((vh - rect.top) / (vh * 0.8)));
-            titleWords.forEach((el, i) => { el.style.transform = `translate3d(${(1 - near) * (i % 2 ? 22 : -14)}vw, 0, 0)`; });
-            const cardIn = ease(clamp((vh - card.getBoundingClientRect().top) / (vh * 0.75)));
-            card.style.setProperty('--tilt', `${(1 - cardIn) * 9}deg`);
+            titleWords.forEach((el, i) => { el.style.transform = `translate3d(${(1 - near) * (i % 2 ? 9 : -6)}vw, 0, 0)`; });
+            const cardIn = ease(clamp((vh - card.parentElement.getBoundingClientRect().top) / (vh * 0.6)));
+            card.style.setProperty('--rise', `${(1 - cardIn) * 12}vh`);
+            card.style.setProperty('--show', cardIn);
 
             const max = document.documentElement.scrollHeight - vh;
             bar.style.transform = `translateY(${(scrollY / max) * (7.5 - 1.75)}rem)`;
-            document.documentElement.classList.toggle('on-light', footer.getBoundingClientRect().top < 60);
         };
 
-        const read = () => { state.target = scrollY / innerHeight; };
+        const read = () => { state.target = scrollY < end ? (Math.max(0, scrollY) / end) * LENGTH : LENGTH + (scrollY - end) / screen; };
 
         if (animated) {
             const refresh = () => { layout(); read(); draw(); };
@@ -802,7 +794,7 @@
             const tick = (now) => {
                 const gap = state.target - state.at;
                 if (Math.abs(gap) > 0.0002) {
-                    state.at += gap * (1 - Math.exp(-(now - last) / 130));
+                    state.at += gap * (1 - Math.exp(-(now - last) / 95));
                     draw();
                 }
                 last = now;
@@ -810,14 +802,24 @@
             };
             requestAnimationFrame(tick);
 
-            document.querySelectorAll('a[href="#contato"], a[href="#topo"]').forEach((link) => {
+            // Roda do mouse com inércia; no toque fica a rolagem nativa do aparelho
+            let lenis = null;
+            if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                import('https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs').then(({ default: Lenis }) => {
+                    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, autoRaf: true });
+                    document.addEventListener('i18n:change', () => lenis.resize());
+                }).catch(() => { /* sem a biblioteca, rolagem normal */ });
+            }
+            document.querySelectorAll('a[href="#topo"]').forEach((link) => {
                 link.addEventListener('click', (e) => {
                     e.preventDefault();
-                    const target = link.hash === '#topo' ? 0 : document.getElementById('contato').offsetTop;
-                    scrollTo({ top: target, behavior: 'smooth' });
+                    if (lenis) lenis.scrollTo(0, { duration: 2.4 });
+                    else scrollTo({ top: 0, behavior: 'smooth' });
                 });
             });
         }
+
+        document.addEventListener('dragstart', (e) => e.preventDefault());
 
         // Tela de carregamento, com limite para nunca prender o visitante
         const count = document.getElementById('loaderCount');
@@ -894,7 +896,9 @@
         for (let i = 0; i < gp.count; i++) {
             const x = gp.getX(i), z = gp.getZ(i);
             const d = Math.hypot(x * 0.85, z);
-            const rise = Math.min(1, Math.max(0, (d - 9) / 26)) ** 1.35;
+            // do lado da câmera o chão fica baixo, para nenhuma crista passar na frente
+            const front = Math.min(1, Math.max(0, (z - 4) / 10)) * Math.min(1, Math.max(0, (34 - Math.abs(x)) / 14));
+            const rise = Math.min(1, Math.max(0, (d - 9) / 26)) ** 1.35 * (1 - 0.94 * front);
             gp.setY(i, ridged(x * 0.026 + 4.2, z * 0.026 + 1.7) * 24 * rise + (vnoise(x * 0.35, z * 0.35) - 0.5) * 0.5 - rise * 3);
         }
         ground.computeVertexNormals();
@@ -1159,8 +1163,8 @@
         // Mouse e dedo: afastam as partículas, soltam uma onda e acendem o relevo
         const pointer = { x: 0, y: 0, sx: 0, sy: 0, mx: 0, my: 0, force: 0, held: false, touch: false, wave: null };
         const aim = (spot, touch) => {
-            pointer.x = (spot.clientX / innerWidth) * 2 - 1;
-            pointer.y = 1 - (spot.clientY / innerHeight) * 2;
+            pointer.x = (spot.clientX / canvas.clientWidth) * 2 - 1;
+            pointer.y = 1 - (spot.clientY / canvas.clientHeight) * 2;
             // o efeito nasce onde tocou, sem deslizar do ponto anterior
             if (pointer.force < 0.05) [pointer.mx, pointer.my] = [pointer.x, pointer.y];
             pointer.held = true;
@@ -1191,7 +1195,6 @@
             dustUniforms.uSize.value = h * ratio * 0.19 * (40 / camera.fov);
         };
 
-        const footer = document.getElementById('footer');
         const render = (time, s) => {
             resize();
             const [, x, y, z, ty, sign_, form, column_, contour, turn, power, aside] = mixKeys(s);
@@ -1199,7 +1202,7 @@
             pointer.sy += (pointer.y - pointer.sy) * 0.05;
             camera.position.set(x + pointer.sx * 0.9, y + pointer.sy * 0.4, z);
             camera.lookAt(0, ty, 0);
-            const shift = aside * (sizeW > sizeH ? 0.2 : 0.33);
+            const shift = aside * (sizeW > sizeH ? 0.2 : 0.13);
             camera.setViewOffset(sizeW, sizeH, -shift * sizeW, 0, sizeW, sizeH);
             shared.uTime.value = time;
             shared.uPower.value = power;
@@ -1249,8 +1252,7 @@
                 renderer.setPixelRatio(ratio);
                 sizeW = slow = 0;
             }
-            // com o rodapé cobrindo a tela, a cena descansa
-            if (footer.getBoundingClientRect().top > 0) render((now - began) / 1000, journey.state.at);
+            render((now - began) / 1000, journey.state.at);
             requestAnimationFrame(loop);
         };
         render(0, journey.state.at);
