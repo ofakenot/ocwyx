@@ -819,7 +819,7 @@
     })();
 </script>
 
-<!-- Cena 3D: CW, satélite, rede, hélice, cidade, globo e rastro de luz -->
+<!-- Cena 3D: CW, estrutura comum, radar, rede, hélice, cidade, globo e rastro de luz -->
 <script type="module">
     const start = async () => {
         const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js');
@@ -961,15 +961,6 @@
         const stroke = (form, a, b, t0 = 0, t1 = 1, id = rnd()) => strokes.push([form, a, b, t0, t1, id]);
         const curve = (form, at, parts) => { const id = rnd(); for (let i = 0; i < parts; i++) stroke(form, at(i / parts), at((i + 1) / parts), i / parts, (i + 1) / parts, id); };
 
-        // satélite: corpo, painéis e antena, inclinado em relação à órbita
-        const lean = (() => {
-            const [a, b, c] = [0.42, 0.5, 0.34];
-            return ([x, y, z]) => {
-                [y, z] = [y * Math.cos(b) - z * Math.sin(b), y * Math.sin(b) + z * Math.cos(b)];
-                [x, z] = [x * Math.cos(a) + z * Math.sin(a), -x * Math.sin(a) + z * Math.cos(a)];
-                return [x * Math.cos(c) - y * Math.sin(c), x * Math.sin(c) + y * Math.cos(c), z];
-            };
-        })();
         const boxEdges = (w, h, d, y0 = -h / 2) => {
             const at = (i) => [(i & 1 ? 0.5 : -0.5) * w, y0 + (i & 2 ? h : 0), (i & 4 ? 0.5 : -0.5) * d], out = [];
             for (let i = 0; i < 8; i++) [1, 2, 4].forEach((b) => { if (!(i & b)) out.push([at(i), at(i | b)]); });
@@ -980,25 +971,64 @@
             at[axis] = (rnd() < 0.5 ? 0.5 : -0.5) * [w, h, d][axis];
             return at;
         };
-        const PANEL = [1.15, 4.35, 0.78], hull = boxEdges(1.3, 1.9, 1.3); // início, fim e meia altura do painel
-        const panelLines = [];
-        [-1, 1].forEach((side) => {
-            for (let i = 0; i <= 5; i++) { const x = side * (PANEL[0] + ((PANEL[1] - PANEL[0]) * i) / 5); panelLines.push([[x, -PANEL[2], 0], [x, PANEL[2], 0]]); }
-            for (let j = -1; j <= 1; j++) panelLines.push([[side * PANEL[0], j * PANEL[2], 0], [side * PANEL[1], j * PANEL[2], 0]]);
-            panelLines.push([[side * 0.65, 0, 0], [side * PANEL[0], 0, 0]]);
+        // estrutura comum: quatro volumes diferentes, ligados à mesma base em camadas
+        const BASE = -3.7, SIDE = 5.7, plates = [BASE, BASE + 0.62, BASE + 1.24], TOP = BASE + 1.4, SEAT = 1.55, LIFT = 0.55;
+        const seats = [[-SEAT, -SEAT, 4.6, 4], [SEAT, -SEAT, 3.3, 32], [-SEAT, SEAT, 2.2, 6], [SEAT, SEAT, 1.3, 3]]; // x, z, altura, lados
+        const circle = (r, y, x = 0, z = 0) => (t) => [x + Math.cos(t * 6.2832) * r, y, z + Math.sin(t * 6.2832) * r];
+        const lines0 = [];
+        plates.forEach((y) => boxEdges(SIDE, 0.16, SIDE, y).forEach((e) => lines0.push(e)));
+        const FOOT = TOP + LIFT, WIDE = 0.98, sheer = [];
+        seats.forEach(([x, z, h, sides]) => {
+            const at = (i, y) => { const a = (i / sides) * 6.2832 + Math.PI / 4; return [x + Math.sin(a) * WIDE, FOOT + y, z + Math.cos(a) * WIDE]; };
+            const levels = Math.round(h / 0.55);
+            for (let i = 0; i < sides; i++) {
+                [0, h].forEach((y) => lines0.push([at(i, y), at(i + 1, y)]));
+                if (sides < 9 || i % 4 === 0) sheer.push([at(i, 0), at(i, h)]);
+                for (let k = 1; k < levels; k++) stroke(0, at(i, (h * k) / levels), at(i + 1, (h * k) / levels));
+            }
         });
-        const dish = (r, a) => [Math.cos(a) * r, -1.75 + 0.5 * r * r - 0.35, Math.sin(a) * r];
-        const onSat = () => {
+        // ligações: descem de cada volume e se encontram no centro da base
+        const feeds = [];
+        seats.forEach(([x, z]) => {
+            [[0, 0], [0.22, 0], [-0.22, 0]].forEach(([dx]) => feeds.push([[x + dx, FOOT, z], [x + dx, TOP, z]]));
+            feeds.push([[x, TOP, z], [x, TOP, 0]], [[x, TOP, 0], [0, TOP, 0]]);
+            feeds.push([[x * 1.7, TOP, z * 1.7], [x * 1.7, BASE + 0.16, z * 1.7]]);
+        });
+        const onStack = () => {
             const k = rnd();
-            if (k < 0.2) return lean(onBox(1.3, 1.9, 1.3));
-            if (k < 0.3) return lean(near(lerp(...pick(hull), rnd()), 0.05));
-            if (k < 0.78) return lean(near(lerp(...pick(panelLines), rnd()), 0.03));
-            if (k < 0.85) return lean([(rnd() < 0.5 ? -1 : 1) * (PANEL[0] + rnd() * (PANEL[1] - PANEL[0])), (rnd() * 2 - 1) * PANEL[2], 0]);
-            if (k < 0.97) { const r = 0.95 * Math.sqrt(rnd()); return lean(dish(k < 0.89 ? 0.95 : r, rnd() * 6.283)); }
-            return lean(near([0, -1 - rnd() * 1.1, 0], 0.06));
+            if (k < 0.24) return near(lerp(...pick(lines0.slice(0, 36)), rnd()), 0.03);
+            if (k < 0.5) return near(lerp(...pick(lines0.slice(36)), rnd()), 0.03);
+            if (k < 0.76) return near(lerp(...pick(sheer), rnd()), 0.03);
+            if (k < 0.9) return near(lerp(...pick(feeds), rnd()), 0.04);
+            if (k < 0.94) return near(circle(0.42, TOP)(rnd()), 0.04);
+            const cell = () => (Math.floor(rnd() * 13) - 6) * 0.44;
+            return [cell(), TOP + 0.02, cell()];
         };
-        hull.concat(panelLines).forEach(([a, b]) => stroke(0, lean(a), lean(b)));
-        [[8.6, 0.3], [9.4, 0.34]].forEach(([r, tilt]) => curve(0, (t) => { const a = t * 6.2832; return [Math.cos(a) * r, Math.sin(a) * r * tilt + Math.cos(a) * 2.2, Math.sin(a) * r]; }, 120));
+        lines0.concat(sheer).forEach(([a, b]) => stroke(0, a, b));
+        feeds.forEach(([a, b]) => { for (let i = 0; i < 2; i++) stroke(0, a, b); });
+        const solids0 = plates.map((y) => new THREE.BoxGeometry(SIDE, 0.16, SIDE).translate(0, y + 0.08, 0));
+        seats.forEach(([x, z, h, sides]) => solids0.push(new THREE.CylinderGeometry(WIDE, WIDE, h, sides, 1, false, Math.PI / 4).translate(x, FOOT + h / 2, z)));
+
+        // radar: só aparece o que a varredura alcança
+        const DISH = 4.8, SEA = -2.6, blip = dice(31), targets = [];
+        for (let i = 0; i < 15; i++) { const a = blip() * 6.2832, r = (0.25 + 0.68 * Math.sqrt(blip())) * DISH; targets.push([Math.cos(a) * r, SEA + 0.5 + blip() * Math.sqrt(1 - (r / DISH) ** 2) * 3.4, Math.sin(a) * r]); }
+        const arch = (i) => (t) => { const a = t * Math.PI, b = (i * Math.PI) / 6; return [Math.cos(a) * Math.cos(b) * DISH, SEA + Math.sin(a) * DISH * 0.82, Math.cos(a) * Math.sin(b) * DISH]; };
+        const tier = (i) => { const a = (i * Math.PI) / 8; return circle(Math.cos(a) * DISH, SEA + Math.sin(a) * DISH * 0.82); };
+        const onRadar = () => {
+            const k = rnd();
+            if (k < 0.3) return near(circle((DISH * (1 + Math.floor(rnd() * 5))) / 5, SEA)(rnd()), 0.035);
+            if (k < 0.38) { const a = Math.floor(rnd() * 72) / 72, r = DISH * (1 + 0.05 * rnd()); return near(circle(r, SEA)(a), 0.02); }
+            if (k < 0.5) return near(circle(DISH * Math.sqrt(rnd()), SEA)(Math.floor(rnd() * 12) / 12), 0.03);
+            if (k < 0.66) { const v = pick(targets), u = rnd() * 2 - 1, a = rnd() * 6.283, q = Math.sqrt(1 - u * u) * 0.17; return [v[0] + Math.cos(a) * q, v[1] + u * 0.17, v[2] + Math.sin(a) * q]; }
+            if (k < 0.73) { const v = pick(targets); return near([v[0], SEA + rnd() * (v[1] - SEA), v[2]], 0.02); }
+            if (k < 0.87) return near(arch(Math.floor(rnd() * 6))(rnd()), 0.03);
+            return near(tier(1 + Math.floor(rnd() * 3))(rnd()), 0.03);
+        };
+        for (let i = 1; i <= 5; i++) curve(1, circle((DISH * i) / 5, SEA), 90);
+        for (let i = 0; i < 12; i++) curve(1, (t) => circle(DISH * t, SEA)(i / 12), 6);
+        for (let i = 0; i < 6; i++) curve(1, arch(i), 40);
+        for (let i = 1; i < 4; i++) curve(1, tier(i), 80);
+        targets.forEach((v) => stroke(1, [v[0], SEA, v[2]], v));
 
         // rede: nós ligados aos vizinhos e a três centros
         const throwNet = dice(77), nodes = [[-2.3, 0.8, 0.4], [2.2, 1.4, -0.5], [0.5, -2.1, 0.6]];
@@ -1025,7 +1055,7 @@
             const u = rnd() * 2 - 1, a = rnd() * 6.283, q = Math.sqrt(1 - u * u), r = big ? 0.62 : 0.13 + (i % 4) * 0.045;
             return [nodes[i][0] + Math.cos(a) * q * r, nodes[i][1] + u * r, nodes[i][2] + Math.sin(a) * q * r];
         };
-        links.forEach(([a, b]) => stroke(1, nodes[a], nodes[b]));
+        links.forEach(([a, b]) => stroke(2, nodes[a], nodes[b]));
 
         // hélice dupla
         const strand = (t, side) => { const a = t * 6.2832 * 1.9 + side * 2.5; return [Math.cos(a) * 1.75, (t - 0.5) * 9, Math.sin(a) * 1.75]; };
@@ -1036,8 +1066,8 @@
             const t = (Math.floor(rnd() * RUNGS) + 0.5) / RUNGS;
             return near(lerp(strand(t, 0), strand(t, 1), rnd()), 0.07);
         };
-        [0, 1].forEach((side) => curve(2, (t) => strand(t, side), 90));
-        for (let i = 0; i < RUNGS; i++) stroke(2, strand((i + 0.5) / RUNGS, 0), strand((i + 0.5) / RUNGS, 1));
+        [0, 1].forEach((side) => curve(3, (t) => strand(t, side), 90));
+        for (let i = 0; i < RUNGS; i++) stroke(3, strand((i + 0.5) / RUNGS, 0), strand((i + 0.5) / RUNGS, 1));
 
         // cidade: quadras em volta de um centro, cortadas por um rio
         const build = dice(2024), blocks = [], CITY = 5, FLOOR = -3.6;
@@ -1064,11 +1094,11 @@
             const a = rnd() * 6.283;
             return [Math.cos(a) * CITY, FLOOR, Math.sin(a) * CITY];
         };
-        blocks.forEach((b) => b.edges.forEach(([a, c]) => stroke(3, a, c)));
+        blocks.forEach((b) => b.edges.forEach(([a, c]) => stroke(4, a, c)));
         for (let i = -7; i < 7; i++) {
             const v = (i + 0.5) * 0.7, half = Math.sqrt(CITY * CITY - v * v);
-            stroke(3, [v, FLOOR, -half], [v, FLOOR, half]);
-            stroke(3, [-half, FLOOR, v], [half, FLOOR, v]);
+            stroke(4, [v, FLOOR, -half], [v, FLOOR, half]);
+            stroke(4, [-half, FLOOR, v], [half, FLOOR, v]);
         }
 
         // globo: continentes (Natural Earth, domínio público) em malha de 2 graus, rotas e órbita
@@ -1095,12 +1125,12 @@
             if (k < 0.95) return near(pick(cities), 0.16);
             return near(orbit(rnd()), 0.05);
         };
-        routes.forEach((r) => curve(4, (t) => route(r, t), 24));
-        curve(4, orbit, 120);
-        for (let i = 0; i < 12; i++) curve(4, (t) => onSphere((t - 0.5) * Math.PI, (i * Math.PI) / 6, R - 0.03), 30);
-        for (let i = -2; i <= 2; i++) curve(4, (t) => onSphere((i * Math.PI) / 6, t * 6.2832, R - 0.03), 60);
+        routes.forEach((r) => curve(5, (t) => route(r, t), 24));
+        curve(5, orbit, 120);
+        for (let i = 0; i < 12; i++) curve(5, (t) => onSphere((t - 0.5) * Math.PI, (i * Math.PI) / 6, R - 0.03), 30);
+        for (let i = -2; i <= 2; i++) curve(5, (t) => onSphere((i * Math.PI) / 6, t * 6.2832, R - 0.03), 60);
         const array = () => new Float32Array(total * 3);
-        const sat = array(), net = array(), helix = array(), city = array(), globe = array(), mark = array();
+        const stack = array(), radar = array(), net = array(), helix = array(), city = array(), globe = array(), mark = array();
         const cloud = new Float32Array(total * 3), column = new Float32Array(total * 3), seed = new Float32Array(total * 4);
         for (let i = 0; i < total; i++) {
             const r = Math.random, a = r() * Math.PI * 2;
@@ -1114,7 +1144,8 @@
                 if (clump > 0.5 + rad * 0.022 + r() * 0.05) break;
             }
             cloud.set(c, i * 3);
-            sat.set(onSat(), i * 3);
+            stack.set(onStack(), i * 3);
+            radar.set(onRadar(), i * 3);
             net.set(onNet(), i * 3);
             helix.set(onHelix(), i * 3);
             city.set(onCity(), i * 3);
@@ -1127,7 +1158,8 @@
         }
         const dust = new THREE.BufferGeometry();
         dust.setAttribute('position', new THREE.BufferAttribute(cloud, 3));
-        dust.setAttribute('aSat', new THREE.BufferAttribute(sat, 3));
+        dust.setAttribute('aStack', new THREE.BufferAttribute(stack, 3));
+        dust.setAttribute('aRadar', new THREE.BufferAttribute(radar, 3));
         dust.setAttribute('aMark', new THREE.BufferAttribute(mark, 3));
         dust.setAttribute('aNet', new THREE.BufferAttribute(net, 3));
         dust.setAttribute('aHelix', new THREE.BufferAttribute(helix, 3));
@@ -1145,13 +1177,14 @@
         const motion = /* glsl */`
             vec3 spinY(vec3 v, float a) { float c = cos(a), s = sin(a); v.xz = mat2(c, -s, s, c) * v.xz; return v; }
             vec3 twist(vec3 v, float t) { v = spinY(v, t * 0.4); float c = cos(0.42), s = sin(0.42); v.xy = mat2(c, -s, s, c) * v.xy; return v; }
+            float sweep(vec3 v, float t) { return 0.13 + 1.1 * pow(fract((atan(v.z, v.x) - t * 0.8) / 6.28318), 3.0); }
             vec3 earthSpin(vec3 v, float t) { v = spinY(v, sin(t * 0.13) * 0.45 - 0.87); float c = cos(0.3), s = sin(0.3); v.xy = mat2(c, -s, s, c) * v.xy; return v; }
         `;
         const points = new THREE.Points(dust, new THREE.ShaderMaterial({
             uniforms: dustUniforms,
             transparent: true,
             vertexShader: `${motion}
-                attribute vec3 aMark, aSat, aNet, aHelix, aCity, aGlobe, aColumn; attribute vec4 aSeed;
+                attribute vec3 aMark, aStack, aRadar, aNet, aHelix, aCity, aGlobe, aColumn; attribute vec4 aSeed;
                 uniform float uTime, uMark, uMarkScale, uSway, uToSign, uForm, uToColumn, uTurn, uSize; uniform vec3 uMouse, uWave; uniform vec2 uPush, uBend;
                 varying float vShade, vSpin, vBlue, vFade;
                 float late(float t, float s) { return smoothstep(0.0, 1.0, clamp(t * 1.6 - s * 0.6, 0.0, 1.0)); }
@@ -1167,10 +1200,10 @@
                     cw.xz = mat2(c, -s, s, c) * cw.xz;
                     float m0 = late(uMark, aSeed.z);
                     a = mix(a, cw, m0) + sin(a.yzx * 1.4 + aSeed.xyz * 6.28) * m0 * (1.0 - m0) * 3.0;
-                    // formas em sequência: satélite, rede, hélice, cidade, globo
-                    float f1 = late(uForm, aSeed.x), f2 = late(uForm - 1.0, aSeed.y), f3 = late(uForm - 2.0, aSeed.x), f4 = late(uForm - 3.0, aSeed.y);
-                    vec3 b = mix(mix(mix(mix(aSat, spinY(aNet, sin(t * 0.17) * 0.5), f1), twist(aHelix, t), f2), aCity, f3), earthSpin(aGlobe, t), f4);
-                    float flux = f1 * (1.0 - f1) + f2 * (1.0 - f2) + f3 * (1.0 - f3) + f4 * (1.0 - f4);
+                    // formas em sequência: estrutura, radar, rede, hélice, cidade, globo
+                    float f1 = late(uForm, aSeed.x), f2 = late(uForm - 1.0, aSeed.y), f3 = late(uForm - 2.0, aSeed.x), f4 = late(uForm - 3.0, aSeed.y), f5 = late(uForm - 4.0, aSeed.x);
+                    vec3 b = mix(mix(mix(mix(mix(aStack, aRadar, f1), spinY(aNet, sin(t * 0.17) * 0.5), f2), twist(aHelix, t), f3), aCity, f4), earthSpin(aGlobe, t), f5);
+                    float flux = f1 * (1.0 - f1) + f2 * (1.0 - f2) + f3 * (1.0 - f3) + f4 * (1.0 - f4) + f5 * (1.0 - f5);
                     b += 0.018 * sin(t * 1.4 + aSeed.xyz * 40.0);
                     c = cos(uTurn); s = sin(uTurn);
                     b.xz = mat2(c, -s, s, c) * b.xz;
@@ -1193,7 +1226,7 @@
                     vec4 mv = viewMatrix * vec4(world, 1.0);
                     gl_Position = projectionMatrix * mv;
                     float big = 0.4 + 1.5 * pow(aSeed.z, 7.0);
-                    gl_PointSize = uSize * big * mix(1.0, 0.62, m0 * (1.0 - m1)) * mix(1.0, 0.56 - 0.14 * f3 * (1.0 - f4), m1 * (1.0 - m2)) / -mv.z;
+                    gl_PointSize = uSize * big * mix(1.0, 0.62, m0 * (1.0 - m1)) * mix(1.0, 0.56 - 0.14 * (f4 * (1.0 - f5) + (1.0 - f2)), m1 * (1.0 - m2)) / -mv.z;
                     vSpin = aSeed.w * 6.28 + t * (aSeed.x - 0.5) * 1.6;
                     vec3 out_ = normalize(p + 0.001);
                     vShade = 0.22 + 0.78 * clamp(dot(out_, normalize(vec3(-0.3, 0.75, 0.6))) * 0.6 + 0.45, 0.0, 1.0) * (0.55 + 0.45 * aSeed.y);
@@ -1202,7 +1235,8 @@
                     vFade = mix(1.0, smoothstep(0.0, 0.06, lift) * (1.0 - smoothstep(0.7, 1.0, lift)), m2) * smoothstep(0.4, 3.0, -mv.z);
                     // o lado de trás do globo quase some, para os continentes ficarem legíveis
                     float front = dot(normalize(b), normalize(cameraPosition - vec3(0.0, 6.6, 0.0)));
-                    vFade *= mix(1.0, mix(0.07, 1.0, smoothstep(-0.05, 0.3, front)), f4 * m1 * (1.0 - m2));
+                    vFade *= mix(1.0, mix(0.07, 1.0, smoothstep(-0.05, 0.3, front)), f5 * m1 * (1.0 - m2));
+                    vFade *= mix(1.0, sweep(aRadar, t), m1 * f1 * (1.0 - f2));
                 }`,
             fragmentShader: `
                 varying float vShade, vSpin, vBlue, vFade; uniform float uCalm;
@@ -1243,11 +1277,12 @@
                 void main() {
                     float form = aInfo.x, t = uTime;
                     vec3 v = position;
-                    if (form > 3.5) v = earthSpin(v, t); else if (form > 2.5) v.y = mix(-3.6, v.y, 1.0 - smoothstep(0.05, 0.5, abs(uForm - 3.0))); else if (form > 1.5) v = twist(v, t); else if (form > 0.5) v = spinY(v, sin(t * 0.17) * 0.5);
+                    if (form > 4.5) v = earthSpin(v, t); else if (form > 3.5) v.y = mix(-3.6, v.y, 1.0 - smoothstep(0.05, 0.5, abs(uForm - 4.0))); else if (form > 2.5) v = twist(v, t); else if (form > 1.5) v = spinY(v, sin(t * 0.17) * 0.5);
                     v = spinY(v, uTurn);
                     vShow = (1.0 - smoothstep(0.02, 0.4, abs(uForm - form))) * smoothstep(0.7, 1.0, uToSign) * (1.0 - smoothstep(0.0, 0.35, uToColumn));
                     float front = dot(normalize(v), normalize(cameraPosition - vec3(0.0, 6.6, 0.0)));
-                    if (form > 3.5) vShow *= mix(0.1, 1.0, smoothstep(-0.05, 0.3, front));
+                    if (form > 0.5 && form < 1.5) vShow *= 0.35 + sweep(position, t);
+                    if (form > 4.5) vShow *= mix(0.1, 1.0, smoothstep(-0.05, 0.3, front));
                     vAlong = aInfo.y; vId = aInfo.z;
                     vec3 world = v + vec3(0.0, 6.6, 0.0);
                     vec2 away = world.xy - uMouse.xy;
@@ -1265,37 +1300,56 @@
                 }`
         }));
         // volumes escuros dos prédios: sobem do chão e escondem o que está atrás
-        const solid = [], face = [];
-        blocks.forEach((b) => {
-            const box = new THREE.BoxGeometry(b.w, b.h, b.d).toNonIndexed();
-            const at = box.attributes.position, n = box.attributes.normal;
-            for (let i = 0; i < at.count; i++) { solid.push(at.getX(i) + b.x, at.getY(i) + b.h / 2 + FLOOR, at.getZ(i) + b.z); face.push(n.getX(i), n.getY(i), n.getZ(i)); }
-            box.dispose();
-        });
-        const towers = new THREE.BufferGeometry();
-        towers.setAttribute('position', new THREE.BufferAttribute(new Float32Array(solid), 3));
-        towers.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(face), 3));
-        const skyline = new THREE.Mesh(towers, new THREE.ShaderMaterial({
-            uniforms: dustUniforms,
-            polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2,
-            vertexShader: `${motion}
-                uniform float uTurn, uForm; varying vec3 vN; varying float vH;
+        const volumes = (parts, form, floor, stripes, gain) => {
+            const solid = [], face = [];
+            parts.forEach((part) => {
+                const flat_ = part.index ? part.toNonIndexed() : part;
+                solid.push(...flat_.attributes.position.array); face.push(...flat_.attributes.normal.array);
+            });
+            const body = new THREE.BufferGeometry();
+            body.setAttribute('position', new THREE.BufferAttribute(new Float32Array(solid), 3));
+            body.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(face), 3));
+            const mesh = new THREE.Mesh(body, new THREE.ShaderMaterial({
+                uniforms: dustUniforms,
+                polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2,
+                vertexShader: `${motion}
+                    uniform float uTurn, uForm, uToSign; varying vec3 vN; varying float vH;
+                    void main() {
+                        float up = (1.0 - smoothstep(0.04, 0.34, abs(uForm - ${form.toFixed(1)}))) * smoothstep(0.72, 1.0, uToSign);
+                        vec3 v = position; vH = v.y - (${floor.toFixed(1)}); v.y = ${floor.toFixed(1)} + vH * up; v.xz *= smoothstep(0.0, 0.4, up);
+                        v = spinY(v, uTurn); vN = spinY(normal, uTurn);
+                        gl_Position = projectionMatrix * viewMatrix * vec4(v + vec3(0.0, 6.6, 0.0), 1.0);
+                    }`,
+                fragmentShader: `
+                    varying vec3 vN; varying float vH;
+                    void main() {
+                        float lit = 0.25 + 0.75 * max(dot(normalize(vN), normalize(vec3(-0.5, 0.7, 0.5))), 0.0);
+                        float floors = 1.0 - ${stripes.toFixed(2)} * step(fract(vH * 7.0), 0.5) * (1.0 - abs(vN.y));
+                        gl_FragColor = vec4(mix(vec3(0.012, 0.018, 0.04), vec3(0.07, 0.10, 0.19), clamp(vH / 3.5, 0.0, 1.0)) * lit * floors * ${gain.toFixed(2)}, 1.0);
+                    }`
+            }));
+            mesh.frustumCulled = false;
+            scene.add(mesh);
+            return mesh;
+        };
+        const skyline = volumes(blocks.map((b) => new THREE.BoxGeometry(b.w, b.h, b.d).translate(b.x, b.h / 2 + FLOOR, b.z)), 4, FLOOR, 0.2, 1.6);
+        const base = volumes(solids0, 0, BASE, 0, 0.8);
+
+        // facho do radar
+        const scan = new THREE.Mesh(new THREE.CircleGeometry(DISH, 72).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+            uniforms: dustUniforms, side: THREE.DoubleSide,
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            vertexShader: `${motion} uniform float uTurn; varying vec3 vP;
+                void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(spinY(position, uTurn) + vec3(0.0, ${(6.6 + SEA).toFixed(2)}, 0.0), 1.0); }`,
+            fragmentShader: `uniform float uTime, uForm; varying vec3 vP;
                 void main() {
-                    float up = 1.0 - smoothstep(0.05, 0.5, abs(uForm - 3.0));
-                    vec3 v = position; vH = v.y - (${FLOOR.toFixed(1)}); v.y = ${FLOOR.toFixed(1)} + vH * up;
-                    v = spinY(v, uTurn); vN = spinY(normal, uTurn);
-                    gl_Position = projectionMatrix * viewMatrix * vec4(v + vec3(0.0, 6.6, 0.0), 1.0);
-                }`,
-            fragmentShader: `
-                varying vec3 vN; varying float vH;
-                void main() {
-                    float lit = 0.25 + 0.75 * max(dot(vN, normalize(vec3(-0.5, 0.7, 0.5))), 0.0);
-                    float floors = 0.8 + 0.2 * step(0.5, fract(vH * 7.0)) * (1.0 - abs(vN.y));
-                    gl_FragColor = vec4(mix(vec3(0.012, 0.018, 0.04), vec3(0.07, 0.10, 0.19), clamp(vH / 3.5, 0.0, 1.0)) * lit * floors * 1.6, 1.0);
+                    float a = fract((atan(vP.z, vP.x) - uTime * 0.8) / 6.28318);
+                    float show = 1.0 - smoothstep(0.05, 0.45, abs(uForm - 1.0));
+                    gl_FragColor = vec4(vec3(0.16, 0.28, 0.85) * pow(a, 5.0) * 0.3 + vec3(0.5, 0.65, 1.0) * smoothstep(0.994, 1.0, a) * 0.8, show);
                 }`
         }));
-        skyline.frustumCulled = false;
-        scene.add(skyline);
+        scan.frustumCulled = false;
+        scene.add(scan);
         lines.frustumCulled = false;
         scene.add(lines);
 
@@ -1318,21 +1372,22 @@
         const keys = [
             // tela, x, y, z, alvo y, figura, forma, coluna, contorno, giro, luz, desvio lateral
             [0.0, 0, 5.2, 13.5, 6.9, 0, 0, 0, 0, 0, 0.45, 0],
-            [1.2, 0, 4.2, 23, 4.8, 0, 0, 0, 0, 0, 1.0, 0],
-            [2.3, -2, 3.6, 25, 5.0, 0, 0, 0, 0, -0.5, 1.0, 0],
-            [3.1, 0, 4.4, 21, 5.6, 1, 0, 0, 0, -0.25, 0.9, 0],
-            [4.1, 1.5, 4.8, 22, 5.6, 1, 0, 0, 0, 0.35, 0.9, 0],
-            [5.1, 1, 4.4, 23, 5.6, 1, 1, 0, 0, 0.3, 0.9, 0],
-            [6.0, -1.5, 5.4, 22, 5.6, 1, 1, 0, 0, -0.3, 0.9, 0],
-            [7.0, -3, 8.5, 22, 5.2, 1, 2, 0, 0, -0.5, 1.0, 0],
-            [7.9, 0, 7.5, 22, 5.2, 1, 2, 0, 0, -0.15, 1.0, 0],
-            [8.9, 1, 16, 16, 3.6, 1, 3, 0, 0.45, 0.75, 0.8, 0],
-            [9.8, -1, 14, 17, 3.6, 1, 3, 0, 0.45, 0.35, 0.8, 0],
-            [10.8, 0, 3.4, 21, 5.8, 1, 4, 0, 0, 0, 1.0, 0],
-            [11.7, 2, 6, 22, 5.8, 1, 4, 0, 0, 0.4, 1.0, 0],
-            [12.8, 5, 9, 30, 7.2, 1, 4, 1, 0.15, 0.6, 1.1, 1],
-            [14.0, 9, 20, 34, 4.5, 1, 4, 1, 1, 0.6, 0.8, 1],
-            [15.8, 12, 34, 30, 0, 1, 4, 1, 1, 0.6, 0.5, 1]
+            [0.35, 0, 5.2, 13.9, 6.8, 0, 0, 0, 0, 0, 0.5, 0],
+            [1.3, 0, 12, 20, 5.4, 1, 0, 0, 0.2, 0.2, 0.9, 0],
+            [2.3, -1.5, 10.5, 20.5, 5.4, 1, 0, 0, 0.2, 0.62, 0.9, 0],
+            [3.1, 0, 12.5, 19, 5.2, 1, 1, 0, 0.3, 0.6, 0.7, 0],
+            [4.1, 1.5, 11, 20, 5.2, 1, 1, 0, 0.3, 0.2, 0.7, 0],
+            [5.1, 1, 4.4, 23, 5.6, 1, 2, 0, 0, 0.3, 0.9, 0],
+            [6.0, -1.5, 5.4, 22, 5.6, 1, 2, 0, 0, -0.3, 0.9, 0],
+            [7.0, -3, 8.5, 22, 5.2, 1, 3, 0, 0, -0.5, 1.0, 0],
+            [7.9, 0, 7.5, 22, 5.2, 1, 3, 0, 0, -0.15, 1.0, 0],
+            [8.9, 1, 16, 16, 3.6, 1, 4, 0, 0.45, 0.75, 0.8, 0],
+            [9.8, -1, 14, 17, 3.6, 1, 4, 0, 0.45, 0.35, 0.8, 0],
+            [10.8, 0, 3.4, 21, 5.8, 1, 5, 0, 0, 0, 1.0, 0],
+            [11.7, 2, 6, 22, 5.8, 1, 5, 0, 0, 0.4, 1.0, 0],
+            [12.8, 5, 9, 30, 7.2, 1, 5, 1, 0.15, 0.6, 1.1, 1],
+            [14.0, 9, 20, 34, 4.5, 1, 5, 1, 1, 0.6, 0.8, 1],
+            [15.8, 12, 34, 30, 0, 1, 5, 1, 1, 0.6, 0.5, 1]
         ];
         const mixKeys = (s) => {
             let i = 0;
@@ -1455,7 +1510,9 @@
             dustUniforms.uToSign.value = sign_;
             dustUniforms.uForm.value = form;
             dustUniforms.uToColumn.value = column_;
-            skyline.visible = Math.abs(form - 3) < 0.5 && column_ < 0.01;
+            skyline.visible = Math.abs(form - 4) < 0.34 && column_ < 0.01;
+            base.visible = form < 0.34 && sign_ > 0.72;
+            scan.visible = Math.abs(form - 1) < 0.45;
             dustUniforms.uTurn.value = turn + pointer.sx * 0.25;
             halo.material.uniforms.uPower.value = 0.26 * power * (1 - column_ * 0.6) * shared.uDim.value;
             // no celular a coluna some antes do formulário, para não passar atrás do texto
