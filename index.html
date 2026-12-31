@@ -907,7 +907,7 @@
                     float wet = pow(max(dot(n, normalize(normalize(toL) + toEye)), 0.0), 70.0) * 210.0 / (20.0 + d2);
                     col += vec3(0.66, 0.80, 1.0) * wet * uPower * (0.5 + n0) * mix(1.0, 0.35, uContour);
                     float h = vP.y * 1.5 + n0 * 0.35;
-                    float line = 1.0 - smoothstep(0.0, 1.6, abs(fract(h) - 0.5) / fwidth(h));
+                    float line = 1.0 - smoothstep(0.0, 1.6, abs(fract(h) - 0.5) / max(fwidth(h), 0.0001));
                     float near = exp(-vD * 0.018);
                     vec3 lines = mix(vec3(0.62, 0.68, 0.78), vec3(0.22, 0.31, 1.0), smoothstep(2.0, 7.0, vP.y)) * line * near;
                     vec2 far = (gl_FragCoord.xy / uRes - uSpot.xy) * uRes / min(uRes.x, uRes.y);
@@ -1025,7 +1025,7 @@
             return near(tier(1 + Math.floor(rnd() * 3))(rnd()), 0.03);
         };
         for (let i = 1; i <= 5; i++) curve(1, circle((DISH * i) / 5, SEA), 90);
-        for (let i = 0; i < 12; i++) curve(1, (t) => circle(DISH * t, SEA)(i / 12), 6);
+        for (let i = 0; i < 12; i++) curve(1, (t) => circle(DISH * (0.04 + 0.96 * t), SEA)(i / 12), 6); // longe do centro: ali o ângulo não existe e o iPhone pinta de preto
         for (let i = 0; i < 6; i++) curve(1, arch(i), 40);
         for (let i = 1; i < 4; i++) curve(1, tier(i), 80);
         targets.forEach((v) => stroke(1, [v[0], SEA, v[2]], v));
@@ -1177,7 +1177,7 @@
         const motion = /* glsl */`
             vec3 spinY(vec3 v, float a) { float c = cos(a), s = sin(a); v.xz = mat2(c, -s, s, c) * v.xz; return v; }
             vec3 twist(vec3 v, float t) { v = spinY(v, t * 0.4); float c = cos(0.42), s = sin(0.42); v.xy = mat2(c, -s, s, c) * v.xy; return v; }
-            float sweep(vec3 v, float t) { return 0.13 + 1.1 * pow(fract((atan(v.z, v.x) - t * 0.8) / 6.28318), 3.0); }
+            float sweep(vec3 v, float t) { return 0.13 + 1.1 * pow(fract((atan(v.z, abs(v.x) + abs(v.z) < 0.001 ? 0.001 : v.x) - t * 0.8) / 6.28318), 3.0); }
             vec3 earthSpin(vec3 v, float t) { v = spinY(v, sin(t * 0.13) * 0.45 - 0.87); float c = cos(0.3), s = sin(0.3); v.xy = mat2(c, -s, s, c) * v.xy; return v; }
         `;
         const points = new THREE.Points(dust, new THREE.ShaderMaterial({
@@ -1292,9 +1292,10 @@
             fragmentShader: `
                 varying float vShow, vAlong, vId; uniform float uTime, uCalm;
                 void main() {
-                    if (vShow < 0.01) discard;
+                    if (!(vShow > 0.01)) discard;
                     float run = fract(uTime * (0.12 + vId * 0.14) + vId * 7.0) * 1.5 - 0.25;
-                    float pulse = exp(-pow((vAlong - run) * 9.0, 2.0));
+                    float d = (vAlong - run) * 9.0;
+                    float pulse = exp(-d * d);
                     vec3 col = mix(vec3(0.34, 0.46, 0.78), vec3(0.75, 0.86, 1.3), pulse);
                     gl_FragColor = vec4(col, vShow * uCalm * (0.26 + pulse * 0.9));
                 }`
@@ -1343,7 +1344,7 @@
                 void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(spinY(position, uTurn) + vec3(0.0, ${(6.6 + SEA).toFixed(2)}, 0.0), 1.0); }`,
             fragmentShader: `uniform float uTime, uForm; varying vec3 vP;
                 void main() {
-                    float a = fract((atan(vP.z, vP.x) - uTime * 0.8) / 6.28318);
+                    float a = fract((atan(vP.z, abs(vP.x) + abs(vP.z) < 0.001 ? 0.001 : vP.x) - uTime * 0.8) / 6.28318);
                     float show = 1.0 - smoothstep(0.05, 0.45, abs(uForm - 1.0));
                     gl_FragColor = vec4(vec3(0.16, 0.28, 0.85) * pow(a, 5.0) * 0.3 + vec3(0.5, 0.65, 1.0) * smoothstep(0.994, 1.0, a) * 0.8, show);
                 }`
