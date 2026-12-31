@@ -235,23 +235,7 @@
             border-top: 1px solid rgba(255, 255, 255, 0.22);
         }
         .swap:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
-        .swap s {
-            position: relative;
-            justify-self: start;
-            text-decoration: none;
-            color: rgba(255, 255, 255, calc(1 - 0.5 * var(--go, 1)));
-        }
-        .swap s::after {
-            content: '';
-            position: absolute;
-            left: -0.04em;
-            right: -0.08em;
-            top: 56%;
-            height: 0.055em;
-            background: #5b6cff;
-            transform: scaleX(var(--go, 1));
-            transform-origin: 0 50%;
-        }
+        .swap span { color: rgba(255, 255, 255, 0.6); }
         .swap strong {
             font-weight: 400;
             font-style: italic;
@@ -391,48 +375,48 @@
         <div class="stage">
             <p class="hint" id="hint"><span data-i18n="scroll">Role</span></p>
             <div class="phrase">
-                <p data-i18n="line0a">Pense nesta página</p>
-                <p data-i18n="line0b">como o tapume de uma obra.</p>
+                <p data-i18n="line0a">OCWYX é o ponto em comum</p>
+                <p data-i18n="line0b">entre empresas que operam em setores diferentes.</p>
             </div>
             <div class="phrase">
-                <p data-i18n="line1a">Quem nos acompanha pela rede</p>
-                <p data-i18n="line1b">escuta o barulho e imagina o resto.</p>
+                <p data-i18n="line1a">Cada uma atende o próprio mercado.</p>
+                <p data-i18n="line1b">Todas dividem a mesma estrutura.</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="line2a">Do lado de dentro tem um time</p>
-                <p data-i18n="line2b">levantando mais de uma empresa ao mesmo tempo.</p>
+                <p data-i18n="line2a">Este perfil é público.</p>
+                <p data-i18n="line2b">A maior parte da operação não é.</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="feedA">Em uma delas, o trabalho continua</p>
-                <p data-i18n="feedB">depois que todo mundo vai dormir.</p>
+                <p data-i18n="feedA">Há informação que só tem valor</p>
+                <p data-i18n="feedB">depois de organizada, cruzada e lida por quem decide.</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="stepsA">Outra é de tijolo mesmo,</p>
-                <p data-i18n="stepsB">com porta, chave e endereço.</p>
+                <p data-i18n="stepsA">Há produtos que entram na rotina</p>
+                <p data-i18n="stepsB">de quem cuida do próprio corpo.</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="talkA">Tem uma que atende gente</p>
-                <p data-i18n="talkB">que nunca vai saber o nosso nome.</p>
+                <p data-i18n="talkA">Há serviços que precisam funcionar para todos,</p>
+                <p data-i18n="talkB">inclusive para quem nunca ouviu falar de nós.</p>
             </div>
             <div class="phrase phrase--long">
-                <p data-i18n="worldA">Ainda não colocamos placa na frente,</p>
-                <p data-i18n="worldB">preferimos abrir quando estiver de pé.</p>
+                <p data-i18n="worldA">O que se aprende em uma operação</p>
+                <p data-i18n="worldB">passa a servir às outras.</p>
             </div>
             <div class="phrase">
-                <p data-i18n="line3a">Até lá, quem tem um motivo</p>
-                <p data-i18n="line3b">entra pela porta do lado.</p>
+                <p data-i18n="line3a">Não listamos nomes nem projetos nesta página.</p>
+                <p data-i18n="line3b">Apresentamos a quem tem interesse concreto.</p>
             </div>
         </div>
     </section>
 
-    <!-- Trocas: o hábito é riscado e o novo entra -->
+    <!-- Como funciona o contato: etapa à esquerda, detalhe à direita -->
     <section class="swaps">
-        <h2 class="swaps__title" data-i18n="swapsTitle">O que acontece com o seu contato</h2>
+        <h2 class="swaps__title" data-i18n="swapsTitle">Como funciona o contato</h2>
         <ul>
-            <li class="swap"><s data-i18n="swap1a">Disparo em massa</s><strong data-i18n="swap1b">Alguém do time lê</strong></li>
-            <li class="swap"><s data-i18n="swap2a">Resposta de robô</s><strong data-i18n="swap2b">Resposta de gente</strong></li>
-            <li class="swap"><s data-i18n="swap3a">Grupo de vendas</s><strong data-i18n="swap3b">Conversa a dois</strong></li>
-            <li class="swap"><s data-i18n="swap4a">Dados à venda</s><strong data-i18n="swap4b">Só para responder</strong></li>
+            <li class="swap"><span data-i18n="swap1a">Envio</span><strong data-i18n="swap1b">Nome e contato</strong></li>
+            <li class="swap"><span data-i18n="swap2a">Leitura</span><strong data-i18n="swap2b">Feita por nós</strong></li>
+            <li class="swap"><span data-i18n="swap3a">Retorno</span><strong data-i18n="swap3b">Email ou WhatsApp</strong></li>
+            <li class="swap"><span data-i18n="swap4a">Conversa</span><strong data-i18n="swap4b">Direta e reservada</strong></li>
         </ul>
     </section>
 
@@ -440,8 +424,8 @@
     <section class="contact" id="contato">
         <div class="contact__body">
             <div class="contact__call">
-                <h2 class="contact__title" id="contactTitle" data-i18n="contactTitle">A porta do lado</h2>
-                <p class="contact__intro" data-i18n="contactIntro">Deixe seu nome e um contato. Alguém do time lê, escreve de volta e pergunta o que trouxe você até aqui.</p>
+                <h2 class="contact__title" id="contactTitle" data-i18n="contactTitle">Fale com os sócios</h2>
+                <p class="contact__intro" data-i18n="contactIntro">Deixe seu nome e seus contatos. Se houver interesse dos dois lados, marcamos uma conversa.</p>
             </div>
             <div class="contact__card" id="contactCard">
         <form id="contactForm" action="https://formsubmit.co/ocwyx@muse.ai" method="POST">
@@ -472,7 +456,7 @@
                 </div>
                 <p class="contact__error" id="contactWhatsappError"></p>
             </div>
-            <button type="submit" class="pill contact__btn"><span data-i18n="send">Bater na porta</span><span class="pill__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h12M8.5 3l5 5-5 5"/></svg></span></button>
+            <button type="submit" class="pill contact__btn"><span data-i18n="send">Enviar</span><span class="pill__icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1.5 8h12M8.5 3l5 5-5 5"/></svg></span></button>
             <p class="contact__note" data-i18n="note">Seus dados serão usados apenas para entrar em contato com você.</p>
         </form>
         <p class="contact__status" id="contactStatus" role="status" tabindex="-1"></p>
@@ -495,39 +479,39 @@
             language: 'Idioma',
             backToTop: 'Voltar ao topo',
             scroll: 'Role',
-            line0a: 'Pense nesta página',
-            line0b: 'como o tapume de uma obra.',
-            line1a: 'Quem nos acompanha pela rede',
-            line1b: 'escuta o barulho e imagina o resto.',
-            line2a: 'Do lado de dentro tem um time',
-            line2b: 'levantando mais de uma empresa ao mesmo tempo.',
-            feedA: 'Em uma delas, o trabalho continua',
-            feedB: 'depois que todo mundo vai dormir.',
-            stepsA: 'Outra é de tijolo mesmo,',
-            stepsB: 'com porta, chave e endereço.',
-            talkA: 'Tem uma que atende gente',
-            talkB: 'que nunca vai saber o nosso nome.',
-            worldA: 'Ainda não colocamos placa na frente,',
-            worldB: 'preferimos abrir quando estiver de pé.',
-            swapsTitle: 'O que acontece com o seu contato',
-            swap1a: 'Disparo em massa',
-            swap1b: 'Alguém do time lê',
-            swap2a: 'Resposta de robô',
-            swap2b: 'Resposta de gente',
-            swap3a: 'Grupo de vendas',
-            swap3b: 'Conversa a dois',
-            swap4a: 'Dados à venda',
-            swap4b: 'Só para responder',
-            line3a: 'Até lá, quem tem um motivo',
-            line3b: 'entra pela porta do lado.',
-            contactTitle: 'A porta do lado',
-            contactIntro: 'Deixe seu nome e um contato. Alguém do time lê, escreve de volta e pergunta o que trouxe você até aqui.',
+            line0a: 'OCWYX é o ponto em comum',
+            line0b: 'entre empresas que operam em setores diferentes.',
+            line1a: 'Cada uma atende o próprio mercado.',
+            line1b: 'Todas dividem a mesma estrutura.',
+            line2a: 'Este perfil é público.',
+            line2b: 'A maior parte da operação não é.',
+            feedA: 'Há informação que só tem valor',
+            feedB: 'depois de organizada, cruzada e lida por quem decide.',
+            stepsA: 'Há produtos que entram na rotina',
+            stepsB: 'de quem cuida do próprio corpo.',
+            talkA: 'Há serviços que precisam funcionar para todos,',
+            talkB: 'inclusive para quem nunca ouviu falar de nós.',
+            worldA: 'O que se aprende em uma operação',
+            worldB: 'passa a servir às outras.',
+            swapsTitle: 'Como funciona o contato',
+            swap1a: 'Envio',
+            swap1b: 'Nome e contato',
+            swap2a: 'Leitura',
+            swap2b: 'Feita por nós',
+            swap3a: 'Retorno',
+            swap3b: 'Email ou WhatsApp',
+            swap4a: 'Conversa',
+            swap4b: 'Direta e reservada',
+            line3a: 'Não listamos nomes nem projetos nesta página.',
+            line3b: 'Apresentamos a quem tem interesse concreto.',
+            contactTitle: 'Fale com os sócios',
+            contactIntro: 'Deixe seu nome e seus contatos. Se houver interesse dos dois lados, marcamos uma conversa.',
             name: 'Nome completo',
             email: 'Email',
             emailPlaceholder: 'voce@exemplo.com',
             ddi: 'País e DDI',
             phonePlaceholder: 'Seu número',
-            send: 'Bater na porta',
+            send: 'Enviar',
             sending: 'Enviando...',
             note: 'Seus dados serão usados apenas para entrar em contato com você.',
             errName: 'Digite seu nome e sobrenome.',
@@ -536,7 +520,7 @@
             errEmail: 'Confira o email. Exemplo: voce@exemplo.com',
             errPhoneBR: 'Digite o DDD e o número.',
             errPhone: 'Confira o número.',
-            success: 'Ouvimos. Alguém do time vai escrever para você.',
+            success: 'Recebemos seu contato. O retorno é feito por email ou WhatsApp.',
             failure: 'Não foi possível enviar agora. Tente de novo ou me chame no',
             rights: 'todos os direitos reservados'
         },
@@ -545,39 +529,39 @@
             language: 'Language',
             backToTop: 'Back to top',
             scroll: 'Scroll',
-            line0a: 'Think of this page',
-            line0b: 'as the fence around a building site.',
-            line1a: 'Anyone following us online',
-            line1b: 'hears the noise and imagines the rest.',
-            line2a: 'Inside there is a team',
-            line2b: 'putting up more than one company at once.',
-            feedA: 'In one of them, the work goes on',
-            feedB: 'after everyone has gone to bed.',
-            stepsA: 'Another is actual brick,',
-            stepsB: 'with a door, a key and an address.',
-            talkA: 'There is one that serves people',
-            talkB: 'who will never know our name.',
-            worldA: 'There is no sign out front yet,',
-            worldB: 'we would rather open once it is standing.',
-            swapsTitle: 'What happens to your contact',
-            swap1a: 'Mass mailing',
-            swap1b: 'Our team reads it',
-            swap2a: 'Bot reply',
-            swap2b: 'A person replies',
-            swap3a: 'Sales group',
-            swap3b: 'One to one',
-            swap4a: 'Data for sale',
-            swap4b: 'Only to reply',
-            line3a: 'Until then, anyone with a reason',
-            line3b: 'comes in through the side door.',
-            contactTitle: 'The side door',
-            contactIntro: 'Leave your name and a contact. Someone on the team reads it, writes back and asks what brought you here.',
+            line0a: 'OCWYX is the common point',
+            line0b: 'between companies operating in different sectors.',
+            line1a: 'Each one serves its own market.',
+            line1b: 'All of them share the same structure.',
+            line2a: 'This profile is public.',
+            line2b: 'Most of the operation is not.',
+            feedA: 'There is information that only has value',
+            feedB: 'once it is organized, cross-checked and read by those who decide.',
+            stepsA: 'There are products that become part of the routine',
+            stepsB: 'of people who take care of their bodies.',
+            talkA: 'There are services that have to work for everyone,',
+            talkB: 'including those who have never heard of us.',
+            worldA: 'What is learned in one operation',
+            worldB: 'is put to use in the others.',
+            swapsTitle: 'How contact works',
+            swap1a: 'You send',
+            swap1b: 'Name and contact',
+            swap2a: 'We read',
+            swap2b: 'By us',
+            swap3a: 'We reply',
+            swap3b: 'Email or WhatsApp',
+            swap4a: 'We talk',
+            swap4b: 'Direct and private',
+            line3a: 'We do not list names or projects on this page.',
+            line3b: 'We present them to those with a concrete interest.',
+            contactTitle: 'Talk to the partners',
+            contactIntro: 'Leave your name and contact details. If there is interest on both sides, we schedule a conversation.',
             name: 'Full name',
             email: 'Email',
             emailPlaceholder: 'you@example.com',
             ddi: 'Country and dialing code',
             phonePlaceholder: 'Your number',
-            send: 'Knock on the door',
+            send: 'Send',
             sending: 'Sending...',
             note: 'Your details will only be used to contact you.',
             errName: 'Enter your first and last name.',
@@ -586,7 +570,7 @@
             errEmail: 'Check the email. Example: you@example.com',
             errPhoneBR: 'Enter the area code and number.',
             errPhone: 'Check the number.',
-            success: 'We heard you. Someone on the team will write to you.',
+            success: 'We have your contact. Replies are sent by email or WhatsApp.',
             failure: "Couldn't send right now. Try again or message me on",
             rights: 'all rights reserved'
         },
@@ -595,39 +579,39 @@
             language: 'Idioma',
             backToTop: 'Volver arriba',
             scroll: 'Desliza',
-            line0a: 'Piensa en esta página',
-            line0b: 'como la valla de una obra.',
-            line1a: 'Quien nos sigue por las redes',
-            line1b: 'escucha el ruido e imagina el resto.',
-            line2a: 'Del lado de adentro hay un equipo',
-            line2b: 'levantando más de una empresa a la vez.',
-            feedA: 'En una de ellas, el trabajo sigue',
-            feedB: 'cuando todos se van a dormir.',
-            stepsA: 'Otra es de ladrillo de verdad,',
-            stepsB: 'con puerta, llave y dirección.',
-            talkA: 'Hay una que atiende a gente',
-            talkB: 'que nunca sabrá nuestro nombre.',
-            worldA: 'Todavía no pusimos cartel al frente,',
-            worldB: 'preferimos abrir cuando esté en pie.',
-            swapsTitle: 'Qué pasa con tu contacto',
-            swap1a: 'Envío masivo',
-            swap1b: 'Lo lee el equipo',
-            swap2a: 'Respuesta de robot',
-            swap2b: 'Responde alguien',
-            swap3a: 'Grupo de ventas',
-            swap3b: 'Charla de a dos',
-            swap4a: 'Datos en venta',
-            swap4b: 'Solo para responder',
-            line3a: 'Hasta entonces, quien tiene un motivo',
-            line3b: 'entra por la puerta de al lado.',
-            contactTitle: 'La puerta de al lado',
-            contactIntro: 'Deja tu nombre y un contacto. Alguien del equipo lo lee, te escribe y te pregunta qué te trajo hasta aquí.',
+            line0a: 'OCWYX es el punto en común',
+            line0b: 'entre empresas que operan en sectores diferentes.',
+            line1a: 'Cada una atiende su propio mercado.',
+            line1b: 'Todas comparten la misma estructura.',
+            line2a: 'Este perfil es público.',
+            line2b: 'La mayor parte de la operación no lo es.',
+            feedA: 'Hay información que solo tiene valor',
+            feedB: 'después de organizada, cruzada y leída por quien decide.',
+            stepsA: 'Hay productos que entran en la rutina',
+            stepsB: 'de quien cuida su propio cuerpo.',
+            talkA: 'Hay servicios que deben funcionar para todos,',
+            talkB: 'incluso para quien nunca oyó hablar de nosotros.',
+            worldA: 'Lo que se aprende en una operación',
+            worldB: 'pasa a servir a las demás.',
+            swapsTitle: 'Cómo funciona el contacto',
+            swap1a: 'Envío',
+            swap1b: 'Nombre y contacto',
+            swap2a: 'Lectura',
+            swap2b: 'Hecha por nosotros',
+            swap3a: 'Respuesta',
+            swap3b: 'Email o WhatsApp',
+            swap4a: 'Conversación',
+            swap4b: 'Directa y reservada',
+            line3a: 'No publicamos nombres ni proyectos en esta página.',
+            line3b: 'Los presentamos a quien tiene un interés concreto.',
+            contactTitle: 'Habla con los socios',
+            contactIntro: 'Deja tu nombre y tus datos de contacto. Si hay interés de ambas partes, agendamos una conversación.',
             name: 'Nombre completo',
             email: 'Correo electrónico',
             emailPlaceholder: 'tu@ejemplo.com',
             ddi: 'País y prefijo',
             phonePlaceholder: 'Tu número',
-            send: 'Tocar la puerta',
+            send: 'Enviar',
             sending: 'Enviando...',
             note: 'Tus datos se usarán únicamente para contactarte.',
             errName: 'Escribe tu nombre y apellido.',
@@ -636,7 +620,7 @@
             errEmail: 'Revisa el correo. Ejemplo: tu@ejemplo.com',
             errPhoneBR: 'Escribe el código de área y el número.',
             errPhone: 'Revisa el número.',
-            success: 'Te escuchamos. Alguien del equipo te va a escribir.',
+            success: 'Recibimos tu contacto. La respuesta llega por email o WhatsApp.',
             failure: 'No se pudo enviar ahora. Inténtalo de nuevo o escríbeme por',
             rights: 'todos los derechos reservados'
         }
