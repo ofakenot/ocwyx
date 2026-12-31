@@ -375,12 +375,12 @@
         <div class="stage">
             <p class="hint" id="hint"><span data-i18n="scroll">Scroll</span></p>
             <div class="phrase">
-                <p data-i18n="line0a">I am part of several businesses</p>
-                <p data-i18n="line0b">in sectors that rarely meet.</p>
+                <p data-i18n="line0a">My work runs</p>
+                <p data-i18n="line0b">through sectors that rarely meet.</p>
             </div>
             <div class="phrase">
-                <p data-i18n="line1a">Each one runs its own operation.</p>
-                <p data-i18n="line1b">I am part of all of them.</p>
+                <p data-i18n="line1a">Each one has its own operation.</p>
+                <p data-i18n="line1b">What they have in common is rarely mentioned.</p>
             </div>
             <div class="phrase phrase--long">
                 <p data-i18n="line2a">This profile is public.</p>
@@ -479,10 +479,10 @@
             language: 'Idioma',
             backToTop: 'Voltar ao topo',
             scroll: 'Role',
-            line0a: 'Participo de vários negócios',
-            line0b: 'em setores que quase nunca se encontram.',
+            line0a: 'Meu trabalho passa',
+            line0b: 'por setores que quase nunca se encontram.',
             line1a: 'Cada um tem a própria operação.',
-            line1b: 'Eu faço parte de todos.',
+            line1b: 'O ponto em comum raramente é citado.',
             line2a: 'Este perfil é público.',
             line2b: 'A maior parte do que faço não é.',
             feedA: 'Parte do meu trabalho é com dados:',
@@ -529,10 +529,10 @@
             language: 'Language',
             backToTop: 'Back to top',
             scroll: 'Scroll',
-            line0a: 'I am part of several businesses',
-            line0b: 'in sectors that rarely meet.',
-            line1a: 'Each one runs its own operation.',
-            line1b: 'I am part of all of them.',
+            line0a: 'My work runs',
+            line0b: 'through sectors that rarely meet.',
+            line1a: 'Each one has its own operation.',
+            line1b: 'What they have in common is rarely mentioned.',
             line2a: 'This profile is public.',
             line2b: 'Most of what I do is not.',
             feedA: 'Part of my work is with data:',
@@ -579,10 +579,10 @@
             language: 'Idioma',
             backToTop: 'Volver arriba',
             scroll: 'Desliza',
-            line0a: 'Participo en varios negocios',
-            line0b: 'en sectores que casi nunca se encuentran.',
+            line0a: 'Mi trabajo pasa',
+            line0b: 'por sectores que casi nunca se encuentran.',
             line1a: 'Cada uno tiene su propia operación.',
-            line1b: 'Yo formo parte de todos.',
+            line1b: 'Lo que tienen en común rara vez se menciona.',
             line2a: 'Este perfil es público.',
             line2b: 'La mayor parte de lo que hago no lo es.',
             feedA: 'Parte de mi trabajo es con datos:',
@@ -1270,7 +1270,7 @@
                     vec3 v = position;
                     if (form > 4.5) v = earthSpin(v, t); else if (form > 3.5) v.y = mix(-3.6, v.y, 1.0 - smoothstep(0.05, 0.5, abs(uForm - 4.0))); else if (form > 2.5) v = twist(v, t); else if (form > 1.5) v = spinY(v, sin(t * 0.17) * 0.5); else if (form < 0.5) v = gyro(v, t);
                     v = spinY(v, uTurn);
-                    vShow = (1.0 - smoothstep(0.02, 0.4, abs(uForm - form))) * smoothstep(0.7, 1.0, uToSign) * (1.0 - smoothstep(0.0, 0.35, uToColumn));
+                    vShow = (1.0 - smoothstep(0.02, 0.4, abs(uForm - form))) * smoothstep(0.93, 1.0, uToSign) * (1.0 - smoothstep(0.0, 0.35, uToColumn));
                     float front = dot(normalize(v), normalize(cameraPosition - vec3(0.0, 6.6, 0.0)));
                     if (form > 0.5 && form < 1.5) vShow *= 0.35 + sweep(position, t);
                     if (form > 4.5) vShow *= mix(0.1, 1.0, smoothstep(-0.05, 0.3, front));
