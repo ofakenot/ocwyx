@@ -849,33 +849,25 @@
             u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
             return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v;
         };
-        // Mar de pontos: uma malha que ondula devagar até sumir no horizonte
-        const across = small ? 170 : 240, deep = small ? 150 : 180, sea = new Float32Array(across * deep * 3);
-        for (let i = 0; i < across; i++) for (let j = 0; j < deep; j++) sea.set([(i / (across - 1) - 0.5) * 120, 0, 34 - (j / (deep - 1)) * 104], (i * deep + j) * 3);
-        const swell = new THREE.BufferGeometry();
-        swell.setAttribute('position', new THREE.BufferAttribute(sea, 3));
-        const waves = new THREE.Points(swell, new THREE.ShaderMaterial({
-            uniforms: shared, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-            vertexShader: `uniform float uTime, uContour; uniform vec2 uRes; uniform vec3 uSpot; varying float vA, vH;
+        // Espelho: piso preto polido que reflete as figuras, com um fio de luz no horizonte
+        const horizon = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+            uniforms: { ...shared, uLine: { value: 0.5 } }, depthTest: false, depthWrite: false,
+            vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.999, 1.0); }',
+            fragmentShader: `varying vec2 vUv; uniform float uLine, uDim, uContour, uPower; uniform vec2 uRes; uniform vec3 uSpot;
                 void main() {
-                    vec3 p = position; float t = uTime * 0.5;
-                    float h = sin(p.x * 0.16 + t) * 0.8 + sin(p.z * 0.21 - t * 0.8 + p.x * 0.07) * 0.9 + sin((p.x + p.z) * 0.33 + t * 1.3) * 0.35;
-                    float r = length(p.xz);
-                    p.y = h * (0.35 + smoothstep(8.0, 45.0, r) * 2.2) - 0.6;
-                    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-                    gl_Position = projectionMatrix * mv;
-                    vec2 far = (gl_Position.xy / gl_Position.w * 0.5 + 0.5 - uSpot.xy) * uRes / min(uRes.x, uRes.y);
-                    float spot = exp(-dot(far, far) * 9.0) * uSpot.z;
-                    vH = clamp(h * 0.28 + 0.5, 0.0, 1.0) + spot * 0.6;
-                    float d = -mv.z;
-                    vA = exp(-d * d * 0.00034) * smoothstep(2.0, 9.0, d) * (0.42 + 1.0 * vH * vH) * mix(1.0, 0.6, uContour) + spot * 0.5;
-                    gl_PointSize = clamp(uRes.y * 0.075 / d, 2.0, uRes.y * 0.0055) * (0.7 + 0.6 * vH);
-                }`,
-            fragmentShader: `uniform float uDim; varying float vA, vH;
-                void main() { vec2 p = gl_PointCoord * 2.0 - 1.0; float a = 1.0 - smoothstep(0.4, 1.0, dot(p, p)); gl_FragColor = vec4(mix(vec3(0.20, 0.30, 0.62), vec3(0.72, 0.82, 1.05), vH) * uDim, a * vA); }`
+                    float y = (vUv.y - uLine), x = (vUv.x - 0.5) * min(1.6, uRes.x / uRes.y) ;
+                    float wide = exp(-x * x * 5.0);
+                    float up = y > 0.0 ? exp(-y * 7.0) : exp(y * 16.0) * 0.55;
+                    vec3 col = vec3(0.0196, 0.0235, 0.0314) * (y > 0.0 ? 1.0 : 0.72);
+                    col += vec3(0.07, 0.12, 0.34) * up * wide * uPower;
+                    col += vec3(0.55, 0.72, 1.1) * exp(-abs(y) * uRes.y * 0.45 / (uRes.y / 900.0)) * wide * 0.5;
+                    vec2 far = (vUv - uSpot.xy) * uRes / min(uRes.x, uRes.y);
+                    col += vec3(0.05, 0.09, 0.26) * exp(-dot(far, far) * 9.0) * uSpot.z;
+                    gl_FragColor = vec4(col * uDim, 1.0);
+                }`
         }));
-        waves.frustumCulled = false;
-        scene.add(waves);
+        horizon.frustumCulled = false; horizon.renderOrder = -5;
+        scene.add(horizon);
 
         // Partículas: formas em sequência, misturadas pela rolagem
         const total = small ? 22000 : 44000;
@@ -1109,7 +1101,7 @@
         dust.setAttribute('aSeed', new THREE.BufferAttribute(seed, 4));
         const dustUniforms = {
             ...shared,
-            uMark: { value: 0 }, uMarkScale: { value: 1 }, uSway: { value: 0 }, uToSign: { value: 0 }, uForm: { value: 0 }, uToColumn: { value: 0 }, uTurn: { value: 0 }, uBend: { value: new THREE.Vector2(1, 0) },
+            uMark: { value: 0 }, uMarkScale: { value: 1 }, uSway: { value: 0 }, uToSign: { value: 0 }, uForm: { value: 0 }, uToColumn: { value: 0 }, uFlip: { value: 1 }, uTurn: { value: 0 }, uBend: { value: new THREE.Vector2(1, 0) },
             uSize: { value: 1 }, uCalm: { value: 1 }, uMouse: { value: new THREE.Vector3(99, 99, 0) },
             uPush: { value: new THREE.Vector2(0, 0.7) }, uWave: { value: new THREE.Vector3(99, 99, 9) }
         };
@@ -1134,7 +1126,7 @@
             transparent: true,
             vertexShader: `${motion}
                 attribute vec3 aMark, aRings, aRadar, aNet, aHelix, aCity, aGlobe, aColumn; attribute vec4 aSeed;
-                uniform float uTime, uMark, uMarkScale, uSway, uToSign, uForm, uToColumn, uTurn, uSize; uniform vec3 uMouse, uWave; uniform vec2 uPush, uBend;
+                uniform float uTime, uMark, uMarkScale, uSway, uToSign, uForm, uToColumn, uTurn, uSize; uniform vec3 uMouse, uWave; uniform vec2 uPush, uBend; uniform float uFlip;
                 varying float vShade, vSpin, vBlue, vFade;
                 float late(float t, float s) { return smoothstep(0.0, 1.0, clamp(t * 1.6 - s * 0.6, 0.0, 1.0)); }
                 void main() {
@@ -1172,6 +1164,8 @@
                     vec2 rip = world.xy - uWave.xy;
                     float ring = (length(rip) - uWave.z * 9.0) / 0.9;
                     world.xy += normalize(rip + 0.0001) * 1.5 * exp(-ring * ring) * exp(-uWave.z * 1.7);
+                    float tall = world.y;
+                    if (uFlip < 0.0) { world.y = 2.8 - max(world.y, 1.4); world.x += sin(world.y * 5.0 + t * 1.2) * 0.05 + (aSeed.w - 0.5) * 0.16; }
                     vec4 mv = viewMatrix * vec4(world, 1.0);
                     gl_Position = projectionMatrix * mv;
                     float big = 0.4 + 1.5 * pow(aSeed.z, 7.0);
@@ -1185,6 +1179,7 @@
                     // o lado de trás do globo quase some, para os continentes ficarem legíveis
                     float front = dot(normalize(b), normalize(cameraPosition - vec3(0.0, 6.6, 0.0)));
                     vFade *= mix(1.0, mix(0.07, 1.0, smoothstep(-0.05, 0.3, front)), f5 * m1 * (1.0 - m2));
+                    if (uFlip < 0.0) vFade *= 0.44 * exp(-max(tall - 1.4, 0.0) * 0.13);
                     vFade *= mix(1.0, sweep(aRadar, t), m1 * f1 * (1.0 - f2));
                 }`,
             fragmentShader: `
@@ -1211,6 +1206,9 @@
         }));
         points.frustumCulled = false;
         scene.add(points);
+        const mirror = new THREE.Points(dust, new THREE.ShaderMaterial({ uniforms: { ...dustUniforms, uFlip: { value: -1 } }, transparent: true, depthWrite: false, vertexShader: points.material.vertexShader, fragmentShader: points.material.fragmentShader }));
+        mirror.frustumCulled = false; mirror.renderOrder = -2;
+        scene.add(mirror);
 
         // Traços finos sobre as formas, com um pulso de luz que corre por eles
         const wire = new THREE.BufferGeometry();
@@ -1324,8 +1322,8 @@
             [0.35, 0, 5.2, 13.9, 6.8, 0, 0, 0, 0, 0, 0.5, 0],
             [1.3, 0, 5.6, 21.5, 5.8, 1, 0, 0, 0, 0.1, 0.9, 0],
             [2.3, -1.5, 6.4, 21.5, 5.8, 1, 0, 0, 0, 0.5, 0.9, 0],
-            [3.1, 0, 12.5, 19, 5.2, 1, 1, 0, 0.3, 0.6, 0.7, 0],
-            [4.1, 1.5, 11, 20, 5.2, 1, 1, 0, 0.3, 0.2, 0.7, 0],
+            [3.1, 0, 8.6, 20, 5.2, 1, 1, 0, 0.3, 0.6, 0.7, 0],
+            [4.1, 1.5, 7.8, 21, 5.2, 1, 1, 0, 0.3, 0.2, 0.7, 0],
             [5.1, 1, 4.4, 23, 5.6, 1, 2, 0, 0, 0.3, 0.9, 0],
             [6.0, -1.5, 5.4, 22, 5.6, 1, 2, 0, 0, -0.3, 0.9, 0],
             [7.0, -3, 8.5, 22, 5.2, 1, 3, 0, 0, -0.5, 1.0, 0],
@@ -1488,6 +1486,9 @@
                 }
             }
             dustUniforms.uWave.value.z = typeof pointer.wave === 'number' ? time - pointer.wave : 9;
+            camera.updateMatrixWorld();
+            const deep = new THREE.Vector3(0, camera.position.y, 0).sub(new THREE.Vector3(camera.position.x, 0, camera.position.z)).setY(0).normalize().multiplyScalar(4000);
+            horizon.material.uniforms.uLine.value = deep.add(new THREE.Vector3(camera.position.x, 0, camera.position.z)).project(camera).y * 0.5 + 0.5;
             renderer.setRenderTarget(frame);
             renderer.render(scene, camera);
             develop();
