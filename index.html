@@ -842,17 +842,6 @@
             uSpot: { value: new THREE.Vector3(0.5, 0.5, 0) }, // toque na tela: x, y, força
             uRes: { value: new THREE.Vector2(1, 1) }
         };
-        const noise = /* glsl */`
-            #define OCT ${small ? 4 : 5}
-            float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-            float vnoise(vec2 p) {
-                vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
-                return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
-            }
-            float fbm(vec2 p) { float a = 0.5, s = 0.0; for (int i = 0; i < OCT; i++) { s += a * vnoise(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }
-        `;
-
-        // Relevo: clareira no centro, cristas em volta
         const hash = (x, y) => { const v = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return v - Math.floor(v); };
         const vnoise = (x, y) => {
             const i = Math.floor(x), j = Math.floor(y);
@@ -860,64 +849,114 @@
             u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v);
             return (hash(i, j) * (1 - u) + hash(i + 1, j) * u) * (1 - v) + (hash(i, j + 1) * (1 - u) + hash(i + 1, j + 1) * u) * v;
         };
-        const ridged = (x, y) => {
-            let sum = 0, amp = 0.55;
-            for (let o = 0; o < 6; o++) {
-                sum += amp * (1 - Math.abs(2 * vnoise(x, y) - 1)) ** 2;
-                [x, y] = [x * 1.62 + y * 1.18 + 7.3, -x * 1.18 + y * 1.62 + 3.1];
-                amp *= 0.42;
-            }
-            return sum;
-        };
-        const seg = small ? 170 : 260;
-        const ground = new THREE.PlaneGeometry(130, 130, seg, seg).rotateX(-Math.PI / 2);
-        const gp = ground.attributes.position;
-        for (let i = 0; i < gp.count; i++) {
-            const x = gp.getX(i), z = gp.getZ(i);
-            const d = Math.hypot(x * 0.85, z);
-            // do lado da câmera o chão fica baixo, para nenhuma crista passar na frente
-            const front = Math.min(1, Math.max(0, (z - 4) / 10)) * Math.min(1, Math.max(0, (34 - Math.abs(x)) / 14));
-            const rise = Math.min(1, Math.max(0, (d - 9) / 26)) ** 1.35 * (1 - 0.94 * front);
-            gp.setY(i, ridged(x * 0.026 + 4.2, z * 0.026 + 1.7) * 24 * rise + (vnoise(x * 0.35, z * 0.35) - 0.5) * 0.5 - rise * 3);
-        }
-        ground.computeVertexNormals();
-        scene.add(new THREE.Mesh(ground, new THREE.ShaderMaterial({
+        const mist = 'exp(-pow(vD * 0.0165, 2.0))'; // o fundo some na distância
+        const scatter = 'float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }';
+
+        // Piso: placas polidas com trilhas de circuito, por onde correm pulsos de luz
+        const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(420, 420).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
             uniforms: shared,
-            vertexShader: `varying vec3 vP; varying vec3 vN; varying float vD;
-                void main() { vP = position; vN = normal; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
-            fragmentShader: `${noise}
-                varying vec3 vP; varying vec3 vN; varying float vD;
-                uniform vec3 uLight, uSpot; uniform vec2 uRes; uniform float uPower, uContour, uDim;
+            vertexShader: `varying vec3 vP; varying float vD;
+                void main() { vP = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vD = -mv.z; gl_Position = projectionMatrix * mv; }`,
+            fragmentShader: `${scatter}
+                varying vec3 vP; varying float vD;
+                uniform vec3 uLight, uSpot; uniform vec2 uRes; uniform float uPower, uContour, uDim, uTime;
+                // linha fina com borda suave, que some antes de virar ruído ao longe
+                float rule(float v, float size, float thick, float fw) {
+                    float d = abs(fract(v / size + 0.5) - 0.5) * size;
+                    return (1.0 - smoothstep(thick, thick + fw * 1.4, d)) * (1.0 - smoothstep(0.12, 0.5, fw / size));
+                }
+                // trilhas paralelas: x é o brilho do traço, y o pulso que passa nele
+                vec2 tracks(vec2 q, float seed, vec2 fw) {
+                    const float gap = 0.42;
+                    float lane = floor(q.y / gap), r = hash(vec2(lane, seed));
+                    float size = 3.0 + floor(r * 5.0) * 1.7, along = q.x / size + r * 9.0, piece = floor(along), f = fract(along);
+                    float on = step(0.74, hash(vec2(piece + 0.5, lane + seed * 3.0)));
+                    float across = abs(fract(q.y / gap) - 0.5) * gap;
+                    float ends = 0.06 + 0.2 * hash(vec2(lane, piece));
+                    float body = step(ends, f) * step(f, 1.0 - ends) * (1.0 - smoothstep(0.012, 0.012 + fw.y * 1.4, across));
+                    vec2 tip = vec2(min(abs(f - ends), abs(f - 1.0 + ends)) * size, across);
+                    float pad = 1.0 - smoothstep(0.02, 0.02 + fw.x + fw.y, abs(length(tip) - 0.075));
+                    float run = fract(uTime * (0.10 + r * 0.16) + hash(vec2(piece, lane)) * 5.0) * 1.6 - 0.3;
+                    float gone = (f - run) * 7.0;
+                    float fade = 1.0 - smoothstep(0.1, 0.45, fw.y / gap);
+                    return vec2(max(body, pad), body * exp(-gone * gone)) * on * fade;
+                }
                 void main() {
-                    vec2 q = vP.xz * 1.7;
-                    float e = 0.06;
-                    float n0 = fbm(q), nx = fbm(q + vec2(e, 0.0)), nz = fbm(q + vec2(0.0, e));
-                    vec3 n = normalize(vN + vec3(n0 - nx, 0.0, n0 - nz) * 6.5);
-                    vec3 toL = uLight - vP;
+                    vec2 q = vP.xz, fw = fwidth(q) + 0.0001;
+                    float r2 = dot(q, q);
+                    vec2 tile = floor(q / 2.1 + 0.5);
+                    float tone = hash(tile + 0.5);
+                    vec3 n = normalize(vec3((hash(tile + 3.1) - 0.5) * 0.014, 1.0, (hash(tile + 7.7) - 0.5) * 0.014));
+                    vec3 toL = uLight - vP, toEye = normalize(cameraPosition - vP);
                     float d2 = dot(toL, toL);
-                    float key = max(dot(n, normalize(toL)), 0.0) * 62.0 / (18.0 + d2);
-                    float pool = exp(-dot(vP.xz, vP.xz) * 0.022);
-                    float rim = max(dot(n, normalize(vec3(-0.5, 0.45, -0.7))), 0.0) * 0.42;
-                    rim *= smoothstep(9.0, 26.0, length(vP.xz));
-                    float light = (key * uPower + pool * 0.34 * uPower + rim) * (0.55 + 0.6 * n0);
-                    vec3 col = mix(vec3(0.10, 0.115, 0.14), vec3(0.80, 0.86, 0.88), clamp(light, 0.0, 1.0)) * light;
-                    col = pow(col, vec3(0.74)) * 0.95;
-                    // brilho molhado: reflexo da luz nas irregularidades
-                    vec3 toEye = normalize(cameraPosition - vP);
-                    float wet = pow(max(dot(n, normalize(normalize(toL) + toEye)), 0.0), 70.0) * 210.0 / (20.0 + d2);
-                    col += vec3(0.66, 0.80, 1.0) * wet * uPower * (0.5 + n0) * mix(1.0, 0.35, uContour);
-                    float h = vP.y * 1.5 + n0 * 0.35;
-                    float line = 1.0 - smoothstep(0.0, 1.6, abs(fract(h) - 0.5) / max(fwidth(h), 0.0001));
-                    float near = exp(-vD * 0.018);
-                    vec3 lines = mix(vec3(0.62, 0.68, 0.78), vec3(0.22, 0.31, 1.0), smoothstep(2.0, 7.0, vP.y)) * line * near;
+                    float key = max(dot(n, normalize(toL)), 0.0) * 30.0 / (18.0 + d2);
+                    float shine = pow(max(dot(n, normalize(normalize(toL) + toEye)), 0.0), 90.0) * 80.0 / (30.0 + d2);
+                    vec3 col = vec3(0.30, 0.38, 0.62) * key * (0.35 + 0.5 * tone) * uPower * 0.42;
+                    col += vec3(0.55, 0.70, 1.0) * shine * uPower * (0.75 + tone * 0.4) * mix(0.55, 0.2, uContour);
                     vec2 far = (gl_FragCoord.xy / uRes - uSpot.xy) * uRes / min(uRes.x, uRes.y);
                     float spot = exp(-dot(far, far) * 9.0) * uSpot.z;
-                    col = col * mix(1.0, 0.28, uContour) * (1.0 + spot * 1.6) + lines * uContour * 0.8;
-                    col += (vec3(0.30, 0.42, 1.0) * line * 0.9 + vec3(0.05, 0.07, 0.16) * (0.4 + n0)) * spot;
-                    col = mix(vec3(0.0196, 0.0235, 0.0314), col, exp(-pow(vD * 0.0135, 2.0)));
+                    float seam = max(rule(q.x + 1.05, 2.1, 0.008, fw.x), rule(q.y + 1.05, 2.1, 0.008, fw.y));
+                    vec2 a = tracks(q, 1.0, fw), b = tracks(q.yx + 0.21, 2.0, fw.yx);
+                    float wire = max(a.x, b.x), pulse = max(a.y, b.y);
+                    float calm = 0.35 + 0.65 * smoothstep(2.0, 60.0, r2);
+                    float lift = 0.6 + uContour * 0.1 + spot * 2.2;
+                    col += vec3(0.11, 0.16, 0.32) * seam * 0.42 * lift;
+                    col += vec3(0.17, 0.25, 0.52) * wire * 0.52 * lift * calm;
+                    col += vec3(0.50, 0.66, 1.1) * pulse * (0.55 + spot) * (0.75 + 0.25 * calm);
+                    col += vec3(0.05, 0.08, 0.20) * spot;
+                    col = mix(vec3(0.0196, 0.0235, 0.0314), col, ${mist});
                     gl_FragColor = vec4(col * uDim, 1.0);
                 }`
-        })));
+        }));
+        scene.add(floorMesh);
+
+        // Horizonte: arcos de barras que sobem e descem como leitura de dados
+        const arcs = small ? [[34, 74], [43, 84]] : [[34, 92], [43, 112], [53, 128]];
+        const bars = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0), new THREE.ShaderMaterial({
+            uniforms: shared,
+            vertexShader: `attribute vec4 aBar; varying vec3 vN, vL; varying float vD, vTall, vId; uniform float uTime;
+                void main() {
+                    float wave = 0.5 + 0.5 * sin(aBar.x * 9.0 + uTime * 0.45 + aBar.w * 2.0) * sin(aBar.x * 23.0 - uTime * 0.3);
+                    vTall = aBar.y * (0.55 + 0.6 * wave); vId = aBar.z;
+                    vec3 p = position; p.y *= vTall; vL = vec3(position.x + 0.5, p.y, position.z);
+                    vN = normal;
+                    vec4 mv = modelViewMatrix * instanceMatrix * vec4(p, 1.0); vD = -mv.z;
+                    gl_Position = projectionMatrix * mv;
+                }`,
+            fragmentShader: `${scatter}
+                varying vec3 vN, vL; varying float vD, vTall, vId; uniform float uTime, uDim, uContour;
+                void main() {
+                    float up = clamp(vL.y / vTall, 0.0, 1.0);
+                    vec3 col = mix(vec3(0.008, 0.012, 0.028), vec3(0.040, 0.066, 0.165), up * up) * (0.5 + 0.5 * abs(vN.z));
+                    float row = floor(vL.y / 0.42), cell = floor(vL.x * 3.0);
+                    float lit = step(0.80, hash(vec2(row + floor(uTime * 0.35 + vId * 9.0), cell + floor(vId * 97.0))));
+                    vec2 in_ = vec2(fract(vL.x * 3.0), fract(vL.y / 0.42));
+                    lit *= step(0.18, in_.x) * step(in_.x, 0.82) * step(0.38, in_.y) * step(in_.y, 0.62) * abs(vN.z);
+                    col += vec3(0.20, 0.31, 0.68) * lit * 0.6;
+                    col += vec3(0.42, 0.56, 0.95) * smoothstep(vTall - 0.16, vTall - 0.05, vL.y) * 0.5;
+                    col = mix(vec3(0.0196, 0.0235, 0.0314), col, ${mist} * mix(1.15, 0.45, min(1.0, uContour * 2.2)));
+                    gl_FragColor = vec4(col * uDim, 1.0);
+                }`
+        }), arcs.reduce((n, [, count]) => n + count, 0));
+        const barInfo = new Float32Array(bars.count * 4), pose = new THREE.Object3D();
+        let bar = 0;
+        arcs.forEach(([radius, count], ring) => {
+            for (let i = 0; i < count; i++) {
+                // só atrás e dos lados, para nada passar na frente da câmera
+                const a = Math.PI * (1.03 + (0.94 * i) / (count - 1));
+                pose.position.set(Math.cos(a) * radius, 0, Math.sin(a) * radius);
+                pose.rotation.y = -a - Math.PI / 2;
+                pose.scale.set(((Math.PI * 0.94 * radius) / count) * 0.62, 1, 0.5);
+                pose.updateMatrix();
+                bars.setMatrixAt(bar, pose.matrix);
+                const swell = vnoise(i * 0.16 + ring * 9, ring * 5.3) * 0.7 + hash(i, ring + 2) * 0.3;
+                barInfo.set([i / count, (1.2 + swell ** 1.6 * 8.5) * (1 + ring * 0.3), hash(i + 0.5, ring), ring], bar * 4);
+                bar++;
+            }
+        });
+        bars.geometry.setAttribute('aBar', new THREE.InstancedBufferAttribute(barInfo, 4));
+        bars.frustumCulled = false;
+        scene.add(bars);
 
         // Partículas: formas em sequência, misturadas pela rolagem
         const total = small ? 22000 : 44000;
@@ -1495,7 +1534,7 @@
             shared.uTime.value = time;
             shared.uPower.value = power;
             shared.uContour.value = contour;
-            shared.uDim.value = 1 - 0.45 * Math.min(1, Math.max(0, s - 14.0));
+            shared.uDim.value = 1 - 0.6 * Math.min(1, Math.max(0, s - 14.0));
             dustUniforms.uMark.value = gathered * (1 - Math.min(1, Math.max(0, (s - 0.3) / 0.95)));
             dustUniforms.uSway.value = Math.sin(time * 0.45) * 0.16 + pointer.sx * 0.22;
             dustUniforms.uToSign.value = sign_;
